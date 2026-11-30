@@ -250,7 +250,7 @@
 <body>
 
 <svg class="iris" aria-hidden="true"></svg>
-<div class="segredo" aria-hidden="true"><p>Entre um quadro e outro existe um escuro que ninguém vê. É nele que a imagem aprende a nascer.<small>Do caderno do estúdio</small></p></div>
+<div class="segredo" aria-hidden="true"><p><span class="verso">Entre um quadro e outro existe um escuro que ninguém vê. É nele que a imagem aprende a nascer.</span><small>Do caderno do estúdio</small></p></div>
 <div class="luz" aria-hidden="true"><i class="l-sol"></i><i class="l-lua"></i><i class="l-eclipse"></i></div>
 
 <div class="topo">
@@ -466,13 +466,44 @@
     var voltou=guarda('nyo-visto');guarda('nyo-visto','1');
     setTimeout(function(){anima(0,maxAbertura(),Math.PI/6,-Math.PI/6,voltou?480:820,esconde)},voltou?60:180);
   }
+  /* versos do escuro: um sorteado a cada vez que a cortina fecha, sem repetir o anterior (obras em domínio público) */
+  var VERSOS=[
+    ['Entre um quadro e outro existe um escuro que ninguém vê. É nele que a imagem aprende a nascer.','Do caderno do estúdio'],
+    ['Não sou nada. Nunca serei nada. Não posso querer ser nada. À parte isso, tenho em mim todos os sonhos do mundo.','Álvaro de Campos, Tabacaria'],
+    ['Tudo vale a pena se a alma não é pequena.','Fernando Pessoa, Mar Português'],
+    ['O mito é o nada que é tudo.','Fernando Pessoa, Mensagem'],
+    ['Sou um guardador de rebanhos. O rebanho é os meus pensamentos.','Alberto Caeiro, O Guardador de Rebanhos'],
+    ['Para ser grande, sê inteiro: nada teu exclui ou exagera. Sê todo em cada coisa.','Ricardo Reis'],
+    ['Ora (direis) ouvir estrelas! Certo perdeste o senso!','Olavo Bilac, Via Láctea'],
+    ['Só quem ama pode ter ouvido capaz de ouvir e de entender estrelas.','Olavo Bilac, Via Láctea'],
+    ['Eu, filho do carbono e do amoníaco, monstro de escuridão e rutilância.','Augusto dos Anjos, Psicologia de um Vencido'],
+    ['Ó Formas alvas, brancas, Formas claras de luares, de neves, de neblinas!','Cruz e Sousa, Antífona'],
+    ['\u2019Stamos em pleno mar... Doudo no espaço brinca o luar, dourada borboleta.','Castro Alves, O Navio Negreiro'],
+    ['Minha terra tem palmeiras, onde canta o Sabiá.','Gonçalves Dias, Canção do Exílio'],
+    ['Transforma-se o amador na cousa amada, por virtude do muito imaginar.','Luís de Camões'],
+    ['Ao verme que primeiro roeu as frias carnes do meu cadáver dedico como saudosa lembrança estas memórias póstumas.','Machado de Assis, Memórias Póstumas de Brás Cubas'],
+    ['Ao vencedor, as batatas!','Machado de Assis, Quincas Borba'],
+    ['O sertanejo é, antes de tudo, um forte.','Euclides da Cunha, Os Sertões'],
+    ['Eu sou trezentos, sou trezentos-e-cincoenta.','Mário de Andrade, Eu sou trezentos'],
+    ['Tupi, or not tupi, that is the question.','Oswald de Andrade, Manifesto Antropófago'],
+    ['Somos feitos da mesma matéria dos sonhos, e a nossa pequena vida se completa com um sono.','William Shakespeare, A Tempestade'],
+    ['Ser ou não ser, eis a questão.','William Shakespeare, Hamlet'],
+    ['Deixai toda esperança, vós que entrais.','Dante Alighieri, Inferno'],
+    ['Que é a vida? Uma ilusão, uma sombra, uma ficção; e o maior bem é pequeno, que toda a vida é sonho, e os sonhos, sonhos são.','Calderón de la Barca, A Vida é Sonho'],
+    ['Eu é um outro.','Arthur Rimbaud']
+  ];
+  var versoEl=segredo.querySelector('.verso'), autorEl=segredo.querySelector('small'), ultimoVerso=0;
+  function sorteiaVerso(){
+    var i;do{i=Math.floor(Math.random()*VERSOS.length)}while(VERSOS.length>1&&i===ultimoVerso);
+    ultimoVerso=i;versoEl.textContent=VERSOS[i][0];autorEl.textContent=VERSOS[i][1];
+  }
   var seg={t:null,x:0,y:0,fechado:false,ativo:false};
   function podeSegurar(e){return e.button===0&&!e.target.closest('a,button,iframe,input,textarea,video,.toca,.agora,[role=tab]')}
   doc.addEventListener('pointerdown',function(e){
     if(!podeSegurar(e))return;
     seg.x=e.clientX;seg.y=e.clientY;doc.body.classList.add('segurando');
     seg.t=setTimeout(function(){
-      seg.ativo=true;iris.style.visibility='visible';
+      seg.ativo=true;iris.style.visibility='visible';sorteiaVerso();
       if(calmo){desenha(0,0);seg.fechado=true;segredo.classList.add('on');return}
       if(abertura<10)desenha(maxAbertura(),-Math.PI/6);
       anima(abertura,0,giro,giro+Math.PI/3,1500,function(){seg.fechado=true;segredo.classList.add('on')});
