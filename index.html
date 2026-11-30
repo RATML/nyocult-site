@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NyoCult Studios</title>
+<meta name="description" content="NyoCult Studios: estúdio de videoclipes, lyric videos e animação em código, de Jessé Luz.">
+<meta property="og:title" content="NyoCult Studios">
+<meta property="og:description" content="Videoclipes, lyric videos e animação em código.">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--tinta:#17131C;--tinta2:#211C28;--prata:#C9CCD3;--papel:#F4EEE3;--ouro:#B8945A;--muted:#8E8A96}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--tinta);color:var(--prata);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .label{font-family:"Josefin Sans",Arial,sans-serif;font-weight:300;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+  header{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 24px 48px}
+  header img{width:min(230px,52vw);height:auto;animation:fade 1.4s ease both}
+  header p.tag{margin-top:36px;font-style:italic;font-size:clamp(20px,2.6vw,26px);color:var(--papel);opacity:.9;max-width:620px;animation:fade 1.4s .3s ease both}
+  header nav{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap;justify-content:center;animation:fade 1.4s .6s ease both}
+  header nav a{text-decoration:none;font-family:"Josefin Sans",sans-serif;font-weight:300;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--prata);border-bottom:1px solid transparent;padding-bottom:4px;transition:border-color .3s}
+  header nav a:hover{border-color:var(--ouro)}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  section{padding:88px 0;border-top:1px solid rgba(201,204,211,.12)}
+  h2{font-family:"Josefin Sans",sans-serif;font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:var(--prata);margin-bottom:36px}
+  .sobre{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .sobre p{color:var(--papel);opacity:.88;margin-bottom:18px}
+  .sobre ul{list-style:none}
+  .sobre li{padding:14px 0;border-bottom:1px solid rgba(201,204,211,.12);display:flex;justify-content:space-between;gap:16px}
+  .sobre li span:last-child{color:var(--muted);font-size:16px;text-align:right}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .clip{text-decoration:none;display:block}
+  .clip .thumb{aspect-ratio:16/9;overflow:hidden;background:var(--tinta2);position:relative}
+  .clip img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85);transition:transform .6s ease,filter .6s}
+  .clip:hover img{transform:scale(1.04);filter:saturate(1)}
+  .clip .thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(201,204,211,.12)}
+  .clip h3{font-weight:500;font-size:19px;color:var(--papel);margin-top:12px;line-height:1.3}
+  .clip p{font-size:15px;color:var(--muted)}
+  .contato{text-align:center}
+  .contato a.mail{display:inline-block;font-size:clamp(24px,4vw,36px);color:var(--papel);text-decoration:none;border-bottom:1px solid var(--ouro);padding-bottom:4px;margin:8px 0 28px}
+  .contato .redes{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+  .contato .redes a{text-decoration:none;font-family:"Josefin Sans",sans-serif;font-weight:300;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--prata)}
+  .contato .redes a:hover{color:var(--ouro)}
+  footer{padding:40px 0 56px;text-align:center;color:var(--muted);font-size:14px}
+  footer img{width:28px;opacity:.6;margin-bottom:10px}
+  @media (max-width:820px){.sobre{grid-template-columns:1fr;gap:24px}.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}section{padding:64px 0}body{font-size:18px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo.svg" alt="NyoCult Studios" width="230" height="276">
+  <p class="tag">Imagem, som e poesia. Videoclipes, lyric videos e animação feitos em código.</p>
+  <nav><a href="#estudio">Estúdio</a><a href="#clipes">Clipes</a><a href="#contato">Contato</a></nav>
+</header>
+
+<section id="estudio">
+  <div class="wrap sobre">
+    <div>
+      <h2>Estúdio</h2>
+      <p>O NyoCult Studios é o estúdio de Jessé Luz. Faz videoclipes, lyric videos, loops e motion graphics, quase tudo animado em código, com IA de vídeo só onde a cena pede.</p>
+      <p>A produção principal é a trilogia <em>Alucinália</em>: poemas da língua portuguesa transformados em canção e em imagem, finalista do AI Creative Festival 2026.</p>
+    </div>
+    <ul>
+      <li><span>Videoclipes</span><span>direção, animação, montagem</span></li>
+      <li><span>Lyric videos</span><span>tipografia cinética</span></li>
+      <li><span>Recortes</span><span>Reels, Shorts, Spotify Canvas</span></li>
+      <li><span>Identidade</span><span>capas, logos, miniaturas</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="clipes">
+  <div class="wrap">
+    <h2>Clipes</h2>
+    <div class="grid">
+      <a class="clip" href="https://youtu.be/OvFwQ8xfPZc" target="_blank" rel="noopener"><div class="thumb"><img src="img/OvFwQ8xfPZc.jpg" alt="" loading="lazy"></div><h3>Alguém com um Nariz Vermelho</h3><p>Alucinália</p></a>
+      <a class="clip" href="https://youtu.be/7fgCzdWAuIw" target="_blank" rel="noopener"><div class="thumb"><img src="img/7fgCzdWAuIw.jpg" alt="" loading="lazy"></div><h3>Versos Íntimos</h3><p>Alucinália</p></a>
+      <a class="clip" href="https://youtu.be/eCz_Crufrqo" target="_blank" rel="noopener"><div class="thumb"><img src="img/eCz_Crufrqo.jpg" alt="" loading="lazy"></div><h3>Chuva de Estrelas</h3><p>Alucinália</p></a>
+      <a class="clip" href="https://youtu.be/dndCjGi97HM" target="_blank" rel="noopener"><div class="thumb"><img src="img/dndCjGi97HM.jpg" alt="" loading="lazy"></div><h3>Quase</h3><p>Alucinália</p></a>
+      <a class="clip" href="https://youtu.be/4Rihj5VyADE" target="_blank" rel="noopener"><div class="thumb"><img src="img/4Rihj5VyADE.jpg" alt="" loading="lazy"></div><h3>O Berço do Sol</h3><p>Alucinália</p></a>
+      <a class="clip" href="https://youtu.be/CJtNlWlMbzQ" target="_blank" rel="noopener"><div class="thumb"><img src="img/CJtNlWlMbzQ.jpg" alt="" loading="lazy"></div><h3>Inconstância das Coisas do Mundo</h3><p>Alucinália</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contato">
+  <div class="wrap">
+    <h2>Contato</h2>
+    <p class="label">projetos, imprensa e parcerias</p>
+    <a class="mail" href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+    <div class="redes">
+      <a href="https://www.youtube.com/@alucinalia" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/alucinalia" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://soundcloud.com/yishay-or" target="_blank" rel="noopener">SoundCloud</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/simbolo.svg" alt=""><br>
+  NyoCult Studios · Jessé Luz
+</footer>
+</body>
+</html>
