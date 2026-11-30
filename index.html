@@ -4,149 +4,370 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NyoCult Studios</title>
-<meta name="description" content="NyoCult Studios: estúdio audiovisual independente. Música, videoclipe, animação e identidade visual.">
+<meta name="description" content="NyoCult Studios: estúdio audiovisual independente. Música, filme, animação e identidade visual, da primeira nota ao último quadro.">
 <meta property="og:title" content="NyoCult Studios">
-<meta property="og:description" content="Estúdio audiovisual independente. Música, videoclipe, animação e identidade visual.">
+<meta property="og:description" content="Onde o verso ganha som, e o som ganha imagem. Estúdio audiovisual independente.">
 <meta property="og:image" content="https://nyocult.com/img/og.png">
 <meta property="og:url" content="https://nyocult.com/">
+<meta name="theme-color" content="#17131C">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  :root{--tinta:#17131C;--tinta2:#211C28;--prata:#C9CCD3;--papel:#F4EEE3;--ouro:#B8945A;--muted:#8E8A96}
+  :root{
+    --tinta:#17131C; --tinta-2:#1E1925; --tinta-3:#272031;
+    --prata:#C9CCD3; --papel:#F4EEE3; --papel-2:#E9E1D2;
+    --ouro:#C9A66B; --ouro-escuro:#7A5A22;
+    --suave:#A8A3B0; --suave-claro:#5D5665;
+    --linha:rgba(201,204,211,.14); --linha-clara:rgba(23,19,28,.16);
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:"Josefin Sans","Helvetica Neue",Arial,sans-serif;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--tinta);color:var(--prata);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--tinta);color:var(--prata);font-family:var(--serif);font-size:20px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  .label{font-family:"Josefin Sans",Arial,sans-serif;font-weight:300;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--muted)}
-  header{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 24px 48px}
-  header img{width:min(230px,52vw);height:auto;animation:fade 1.4s ease both}
-  header p.tag{margin-top:36px;font-style:italic;font-size:clamp(20px,2.6vw,26px);color:var(--papel);opacity:.9;max-width:620px;animation:fade 1.4s .3s ease both}
-  header nav{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap;justify-content:center;animation:fade 1.4s .6s ease both}
-  header nav a{text-decoration:none;font-family:"Josefin Sans",sans-serif;font-weight:300;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--prata);border-bottom:1px solid transparent;padding-bottom:4px;transition:border-color .3s}
-  header nav a:hover{border-color:var(--ouro)}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  section{padding:88px 0;border-top:1px solid rgba(201,204,211,.12)}
-  h2{font-family:"Josefin Sans",sans-serif;font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:var(--prata);margin-bottom:36px}
-  .sobre{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
-  .sobre p{color:var(--papel);opacity:.88;margin-bottom:18px}
-  .sobre ul{list-style:none}
-  .sobre li{padding:14px 0;border-bottom:1px solid rgba(201,204,211,.12);display:flex;justify-content:space-between;gap:16px}
-  .sobre li span:last-child{color:var(--muted);font-size:16px;text-align:right}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .clip{text-decoration:none;display:block}
-  .clip .thumb{aspect-ratio:16/9;overflow:hidden;background:var(--tinta2);position:relative}
-  .clip img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85);transition:transform .6s ease,filter .6s}
-  .clip:hover img{transform:scale(1.04);filter:saturate(1)}
-  .clip .thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(201,204,211,.12)}
-  .clip h3{font-weight:500;font-size:19px;color:var(--papel);margin-top:12px;line-height:1.3}
-  .clip p{font-size:15px;color:var(--muted)}
-  .contato{text-align:center}
-  .contato a.mail{display:inline-block;font-size:clamp(24px,4vw,36px);color:var(--papel);text-decoration:none;border-bottom:1px solid var(--ouro);padding-bottom:4px;margin:8px 0 28px}
-  .contato .redes{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
-  .contato .redes a{text-decoration:none;font-family:"Josefin Sans",sans-serif;font-weight:300;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--prata)}
-  .contato .redes a:hover{color:var(--ouro)}
-  footer{padding:40px 0 56px;text-align:center;color:var(--muted);font-size:14px}
-  footer img{width:28px;opacity:.6;margin-bottom:10px}
-  .pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-  .pilar{border-top:1px solid var(--ouro);padding-top:18px}
-  .pilar .n{font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:12px;letter-spacing:.24em;color:var(--ouro)}
-  .pilar h3{font-weight:500;font-size:22px;color:var(--papel);margin:8px 0 10px;line-height:1.25}
-  .pilar p{font-size:16px;color:var(--muted);line-height:1.55}
-  .intro{max-width:760px;font-size:clamp(21px,2.4vw,26px);color:var(--papel);line-height:1.5;margin-bottom:56px}
-  .destaque{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:56px}
-  .num{border:1px solid rgba(201,204,211,.14);padding:26px 22px}
-  .num b{display:block;font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:40px;color:var(--papel);letter-spacing:.04em;line-height:1}
-  .num span{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
-  .proc{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:p}
-  .proc div{font-size:16px;color:var(--muted)}
-  .proc div b{display:block;color:var(--papel);font-weight:500;font-size:19px;margin-bottom:6px}
-  .proc div b::before{counter-increment:p;content:counter(p,decimal-leading-zero) "  ";font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:12px;letter-spacing:.2em;color:var(--ouro)}
-  @media (max-width:820px){.pilares,.proc{grid-template-columns:repeat(2,1fr)}.destaque{grid-template-columns:1fr}}
-  @media (max-width:520px){.pilares,.proc{grid-template-columns:1fr}}
-  @media (max-width:820px){.sobre{grid-template-columns:1fr;gap:24px}.grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:520px){.grid{grid-template-columns:1fr}section{padding:64px 0}body{font-size:18px}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  img{max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .rotulo{font-family:var(--sans);font-weight:400;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--ouro)}
+  section{padding:112px 0;position:relative}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.12;color:var(--papel);letter-spacing:-.005em;margin:14px 0 0;text-wrap:balance}
+  h2 em{font-style:italic;color:var(--ouro)}
+  .lead{font-size:clamp(20px,2vw,23px);color:var(--suave);max-width:640px;margin-top:22px;text-wrap:pretty}
+
+  /* barra do topo */
+  .topo{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(23,19,28,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+  .topo .marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--sans);font-weight:300;letter-spacing:.34em;font-size:13px;color:var(--prata)}
+  .topo .marca img{width:28px;height:28px}
+  .topo nav{display:flex;gap:28px}
+  .topo nav a{text-decoration:none;font-family:var(--sans);font-weight:400;letter-spacing:.22em;text-transform:uppercase;font-size:11.5px;color:var(--suave);padding:6px 0;transition:color .25s}
+  .topo nav a:hover,.topo nav a:focus-visible{color:var(--papel)}
+  .topo nav a.cta{color:var(--ouro)}
+
+  /* abertura */
+  .abertura{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 28px 88px;overflow:hidden;
+    background:
+      radial-gradient(520px 520px at 50% 40%, rgba(201,166,107,.13), rgba(201,166,107,0) 70%),
+      radial-gradient(900px 600px at 50% 110%, rgba(201,204,211,.07), rgba(201,204,211,0) 70%),
+      var(--tinta)}
+  .abertura .logo{width:min(250px,56vw);height:auto;animation:surgir 1.5s ease both}
+  .abertura h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(30px,4.4vw,52px);line-height:1.18;color:var(--papel);max-width:800px;margin-top:44px;text-wrap:balance;animation:surgir 1.5s .25s ease both}
+  .abertura h1 span{color:var(--ouro)}
+  .abertura .sub{margin-top:22px;font-family:var(--sans);font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--suave);animation:surgir 1.5s .45s ease both}
+  .acoes{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:surgir 1.5s .65s ease both}
+  .botao{display:inline-block;text-decoration:none;font-family:var(--sans);font-weight:400;letter-spacing:.24em;text-transform:uppercase;font-size:12px;padding:17px 30px 15px;border:1px solid var(--prata);color:var(--papel);transition:background .3s,color .3s,border-color .3s}
+  .botao:hover,.botao:focus-visible{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+  .botao.cheio{background:var(--ouro);border-color:var(--ouro);color:var(--tinta)}
+  .botao.cheio:hover,.botao.cheio:focus-visible{background:var(--papel);border-color:var(--papel)}
+  @keyframes surgir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* estúdio */
+  .estudio{border-top:1px solid var(--linha)}
+  .duas{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:start}
+  .verso{font-style:italic;font-size:clamp(26px,3vw,36px);line-height:1.32;color:var(--papel);text-wrap:balance}
+  .verso::before{content:"";display:block;width:56px;height:1px;background:var(--ouro);margin-bottom:28px}
+  .prosa p{color:var(--prata);margin-bottom:20px;text-wrap:pretty}
+  .prosa p:last-child{margin-bottom:0;color:var(--suave)}
+  .marcos{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  .marco{padding:34px 30px 32px}
+  .marco + .marco{border-left:1px solid var(--linha)}
+  .marco b{display:block;font-family:var(--sans);font-weight:300;font-size:clamp(24px,2.6vw,31px);letter-spacing:.06em;color:var(--papel);line-height:1.15}
+  .marco span{display:block;margin-top:12px;font-size:18px;line-height:1.45;color:var(--suave)}
+
+  /* ofícios, em papel */
+  .oficios{background:var(--papel);color:var(--tinta)}
+  .oficios .rotulo{color:var(--ouro-escuro)}
+  .oficios h2{color:var(--tinta)}
+  .oficios h2 em{color:var(--ouro-escuro)}
+  .oficios .lead{color:var(--suave-claro)}
+  .grade-oficios{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:64px;border-top:1px solid var(--linha-clara)}
+  .oficio{padding:40px 40px 44px 0;border-bottom:1px solid var(--linha-clara);display:grid;grid-template-columns:54px 1fr;column-gap:8px}
+  .oficio:nth-child(even){padding-left:40px;padding-right:0;border-left:1px solid var(--linha-clara)}
+  .oficio .n{font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.2em;color:var(--ouro-escuro);padding-top:12px}
+  .oficio h3{font-weight:500;font-size:32px;line-height:1.1;color:var(--tinta)}
+  .oficio .frase{font-style:italic;font-size:21px;color:var(--suave-claro);margin:8px 0 18px}
+  .oficio ul{list-style:none}
+  .oficio li{font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.5;color:#3B3443;padding:9px 0 7px;border-top:1px solid var(--linha-clara)}
+
+  /* ouvir */
+  .ouvir{background:var(--tinta-2);border-top:1px solid var(--linha)}
+  .cols-ouvir{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+  .abas{display:flex;flex-direction:column;margin-top:40px;border-top:1px solid var(--linha)}
+  .aba{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:18px;padding:18px 0 16px;border-bottom:1px solid var(--linha);color:var(--suave);transition:color .25s}
+  .aba .v{font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.24em;text-transform:uppercase;min-width:52px}
+  .aba .t{font-size:23px;line-height:1.2}
+  .aba:hover,.aba:focus-visible{color:var(--papel)}
+  .aba[aria-selected="true"]{color:var(--papel)}
+  .aba[aria-selected="true"] .v{color:var(--ouro)}
+  .aba[aria-selected="true"] .t{font-style:italic}
+  .toca{background:var(--tinta);border:1px solid var(--linha);padding:10px}
+  .toca iframe{display:block;width:100%;height:452px;border:0;border-radius:12px;background:var(--tinta-3)}
+  .lojas{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px}
+  .lojas a{text-decoration:none;font-family:var(--sans);font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;color:var(--prata);border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .25s,color .25s}
+  .lojas a:hover,.lojas a:focus-visible{color:var(--papel);border-color:var(--ouro)}
+
+  /* assistir */
+  .assistir{border-top:1px solid var(--linha)}
+  .cabeca{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+  .grade-clipes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 24px;margin-top:56px}
+  .clipe{text-decoration:none;display:block}
+  .clipe.destaque{grid-column:span 2;grid-row:span 2}
+  .clipe .quadro{aspect-ratio:16/9;overflow:hidden;background:var(--tinta-3);position:relative}
+    .clipe img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+  .clipe:hover img,.clipe:focus-visible img{transform:scale(1.035)}
+  .clipe .quadro::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--linha);pointer-events:none}
+  .clipe .play{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,238,227,.85);background:rgba(23,19,28,.55);display:grid;place-items:center;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s}
+  .clipe .play::before{content:"";border-left:11px solid var(--papel);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+  .clipe:hover .play,.clipe:focus-visible .play,.clipe.destaque .play{opacity:1;transform:none}
+  .clipe h3{font-weight:500;font-size:22px;color:var(--papel);margin-top:14px;line-height:1.25}
+  .clipe.destaque h3{font-size:30px}
+  .clipe .desc{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;letter-spacing:0;text-transform:none;color:var(--prata);margin-top:8px;max-width:560px;line-height:1.4}
+  .clipe p{font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);margin-top:4px}
+
+  /* processo */
+  .processo{background:var(--tinta-2);border-top:1px solid var(--linha)}
+  .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;counter-reset:passo}
+  .passo{padding:0 28px 0 0;position:relative}
+  .passo::before{counter-increment:passo;content:counter(passo,decimal-leading-zero);display:block;font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.2em;color:var(--ouro);padding-bottom:20px;border-bottom:1px solid var(--linha);margin-bottom:24px}
+  .passo h3{font-weight:500;font-size:27px;color:var(--papel);line-height:1.15}
+  .passo .frase{font-style:italic;color:var(--prata);margin:8px 0 12px;font-size:20px;line-height:1.35}
+  .passo p.t{font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.6;color:var(--suave)}
+
+  /* contato */
+  .contato{text-align:center;border-top:1px solid var(--linha);padding:128px 0 120px;
+    background:radial-gradient(640px 420px at 50% 100%, rgba(201,166,107,.10), rgba(201,166,107,0) 70%),var(--tinta)}
+  .contato h2{max-width:720px;margin-left:auto;margin-right:auto}
+  .contato .mail{display:inline-block;margin:40px 0 14px;font-size:clamp(26px,4.4vw,44px);color:var(--papel);text-decoration:none;border-bottom:1px solid var(--ouro);padding-bottom:6px;transition:color .25s}
+  .contato .mail:hover,.contato .mail:focus-visible{color:var(--ouro)}
+  .contato .nota{font-family:var(--sans);font-weight:300;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--suave)}
+  .contato .lojas{justify-content:center;margin-top:48px}
+
+  footer{border-top:1px solid var(--linha);padding:34px 28px 44px;display:flex;align-items:center;justify-content:center;gap:14px;font-family:var(--sans);font-weight:300;letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;color:var(--suave)}
+  footer img{width:24px;height:24px;opacity:.75}
+
+  :focus-visible{outline:2px solid var(--ouro);outline-offset:4px}
+
+  /* revelar ao rolar */
+  .js .rev{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .js .rev.visto{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    section{padding:88px 0}
+    .duas,.cols-ouvir{grid-template-columns:1fr;gap:44px}
+    .passos{grid-template-columns:repeat(2,1fr);row-gap:48px}
+    .grade-clipes{grid-template-columns:repeat(2,1fr)}
+    .clipe.destaque{grid-column:span 2;grid-row:auto}
+  }
+  @media (max-width:680px){
+    body{font-size:19px}
+    .wrap{padding:0 20px}
+    .topo{padding:12px 20px}
+    .topo nav{gap:18px}
+    .topo nav a:not(.cta):not(.fica){display:none}
+    .topo .marca span{display:none}
+    .marcos{grid-template-columns:1fr}
+    .marco{padding:26px 0}
+    .marco + .marco{border-left:0;border-top:1px solid var(--linha)}
+    .grade-oficios{grid-template-columns:1fr}
+    .oficio,.oficio:nth-child(even){padding:32px 0 34px;border-left:0}
+    .grade-clipes{grid-template-columns:1fr}
+    .clipe.destaque{grid-column:auto}
+    .passos{grid-template-columns:1fr}
+    .toca iframe{height:420px}
+    .aba .t{font-size:21px}
+    footer{flex-direction:column;gap:10px;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .js .rev{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
-<header>
-  <img src="img/logo.svg" alt="NyoCult Studios" width="230" height="276">
-  <p class="tag">Estúdio audiovisual independente. Música, imagem e movimento a serviço da palavra.</p>
-  <nav><a href="#estudio">Estúdio</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#contato">Contato</a></nav>
+
+<div class="topo">
+  <a class="marca" href="#inicio" aria-label="NyoCult Studios, início"><img src="img/simbolo.svg" alt="" width="28" height="28"><span>NYOCULT</span></a>
+  <nav aria-label="Seções">
+    <a href="#estudio">Estúdio</a>
+    <a href="#oficios">Ofícios</a>
+    <a class="fica" href="#ouvir">Ouvir</a>
+    <a class="fica" href="#assistir">Assistir</a>
+    <a class="cta" href="#contato">Contato</a>
+  </nav>
+</div>
+
+<header class="abertura" id="inicio">
+  <img class="logo" src="img/logo.svg" alt="NyoCult Studios" width="250" height="300">
+  <h1>Onde o verso ganha som, <span>e o som ganha imagem.</span></h1>
+  <p class="sub">Estúdio audiovisual independente</p>
+  <div class="acoes">
+    <a class="botao cheio" href="#ouvir">Ouvir</a>
+    <a class="botao" href="#assistir">Assistir</a>
+  </div>
 </header>
 
-<section id="estudio">
+<main>
+<section class="estudio" id="estudio">
   <div class="wrap">
-    <h2>Estúdio</h2>
-    <p class="intro">O NyoCult Studios cria obras completas, do som à imagem: compõe e produz a música, dirige o videoclipe, anima e entrega cada peça pronta para todas as plataformas. Trabalhamos com inteligência artificial como instrumento, sob direção autoral e processo documentado.</p>
-    <div class="destaque">
-      <div class="num"><b style="font-size:30px">Alucinália</b><span>projeto autoral: poesia da língua portuguesa transformada em música e imagem</span></div>
-      <div class="num"><b style="font-size:30px">2025 · 2026</b><span>finalista do AI Creative Festival em duas edições seguidas, com três obras</span></div>
-      <div class="num"><b style="font-size:30px">Portugal · Brasil</b><span>poetas clássicos e contemporâneos dos dois lados do Atlântico, adaptados em canção</span></div>
+    <p class="rotulo rev">O estúdio</p>
+    <div class="duas" style="margin-top:36px">
+      <p class="verso rev">Todo poema guarda uma música que ainda não foi tocada e um filme que ainda não foi visto. O estúdio existe para revelar os dois.</p>
+      <div class="prosa rev">
+        <p>O NyoCult Studios conduz a obra inteira, da primeira nota ao último quadro: composição e produção musical, mixagem e masterização, roteiro, direção, animação e finalização.</p>
+        <p>A inteligência artificial entra como instrumento, nunca como autora. Cada decisão passa por direção autoral, por tempos medidos na própria faixa e por revisão quadro a quadro, num processo documentado do briefing à entrega.</p>
+      </div>
+    </div>
+    <div class="marcos rev">
+      <div class="marco"><b>Alucinália</b><span>Projeto autoral em que a poesia da língua portuguesa se torna música e imagem.</span></div>
+      <div class="marco"><b>2025 · 2026</b><span>Finalista do AI Creative Festival em duas edições consecutivas.</span></div>
+      <div class="marco"><b>Portugal · Brasil</b><span>Poetas clássicos e contemporâneos das duas margens do Atlântico.</span></div>
     </div>
   </div>
 </section>
 
-<section id="servicos">
+<section class="oficios" id="oficios">
   <div class="wrap">
-    <h2>Serviços</h2>
-    <div class="pilares">
-      <div class="pilar"><span class="n">01</span><h3>Música</h3><p>Composição, letra e adaptação de poesia, produção com IA, mixagem, masterização e preparação para distribuição.</p></div>
-      <div class="pilar"><span class="n">02</span><h3>Videoclipe</h3><p>Roteiro, decupagem, direção e montagem, com cortes sincronizados à batida e à palavra.</p></div>
-      <div class="pilar"><span class="n">03</span><h3>Animação</h3><p>Lyric videos, motion graphics e tipografia cinética animados em código, em 60 quadros por segundo.</p></div>
-      <div class="pilar"><span class="n">04</span><h3>Identidade</h3><p>Capas de álbum, logotipos, miniaturas, recortes verticais e Spotify Canvas.</p></div>
+    <p class="rotulo rev">Ofícios</p>
+    <h2 class="rev">Quatro ofícios, <em>uma só obra.</em></h2>
+    <p class="lead rev">Som, filme, movimento e identidade nascem juntos, no mesmo estúdio e sob a mesma direção. É isso que mantém a obra inteira.</p>
+    <div class="grade-oficios">
+      <article class="oficio rev"><span class="n">01</span><div>
+        <h3>Música</h3>
+        <p class="frase">A palavra encontra a melodia que já trazia dentro.</p>
+        <ul>
+          <li>Composição, letra e adaptação de poesia</li>
+          <li>Produção musical com IA sob direção autoral</li>
+          <li>Mixagem e masterização no padrão de cada plataforma</li>
+          <li>Entrega em WAV 24 bits, 48 kHz, pronta para distribuição</li>
+        </ul></div></article>
+      <article class="oficio rev"><span class="n">02</span><div>
+        <h3>Filme</h3>
+        <p class="frase">Cada corte cai onde a música respira.</p>
+        <ul>
+          <li>Roteiro, tratamento e storyboard</li>
+          <li>Direção, decupagem e continuidade</li>
+          <li>Montagem sincronizada à batida e à sílaba</li>
+          <li>Finalização em 1080p e 4K</li>
+        </ul></div></article>
+      <article class="oficio rev"><span class="n">03</span><div>
+        <h3>Animação</h3>
+        <p class="frase">Movimento escrito em código, quadro a quadro.</p>
+        <ul>
+          <li>Lyric videos e tipografia cinética</li>
+          <li>Motion graphics e pintura generativa</li>
+          <li>60 quadros por segundo, com desfoque de movimento</li>
+          <li>Cenas presas ao tempo medido de cada palavra</li>
+        </ul></div></article>
+      <article class="oficio rev"><span class="n">04</span><div>
+        <h3>Identidade</h3>
+        <p class="frase">O rosto que a obra mostra ao mundo.</p>
+        <ul>
+          <li>Capas de álbum e direção de arte</li>
+          <li>Logotipos e sistemas visuais</li>
+          <li>Miniaturas e peças para redes</li>
+          <li>Recortes verticais e Spotify Canvas</li>
+        </ul></div></article>
     </div>
   </div>
 </section>
 
-<section id="trabalhos">
-  <div class="wrap">
-    <h2>Trabalhos selecionados</h2>
-    <div class="grid">
-      <a class="clip" href="https://youtu.be/4UlWioICRTE" target="_blank" rel="noopener"><div class="thumb"><img src="img/4UlWioICRTE.jpg" alt="" loading="lazy"></div><h3>Dolências</h3><p>Videoclipe · Alucinália</p></a>
-      <a class="clip" href="https://youtu.be/OvFwQ8xfPZc" target="_blank" rel="noopener"><div class="thumb"><img src="img/OvFwQ8xfPZc.jpg" alt="" loading="lazy"></div><h3>Alguém com um Nariz Vermelho</h3><p>Videoclipe · Alucinália</p></a>
-      <a class="clip" href="https://youtu.be/7fgCzdWAuIw" target="_blank" rel="noopener"><div class="thumb"><img src="img/7fgCzdWAuIw.jpg" alt="" loading="lazy"></div><h3>Versos Íntimos</h3><p>Videoclipe · Alucinália</p></a>
-      <a class="clip" href="https://youtu.be/eCz_Crufrqo" target="_blank" rel="noopener"><div class="thumb"><img src="img/eCz_Crufrqo.jpg" alt="" loading="lazy"></div><h3>Chuva de Estrelas</h3><p>Videoclipe · Alucinália</p></a>
-      <a class="clip" href="https://youtu.be/dndCjGi97HM" target="_blank" rel="noopener"><div class="thumb"><img src="img/dndCjGi97HM.jpg" alt="" loading="lazy"></div><h3>Quase</h3><p>Videoclipe · Alucinália</p></a>
-      <a class="clip" href="https://youtu.be/4Rihj5VyADE" target="_blank" rel="noopener"><div class="thumb"><img src="img/4Rihj5VyADE.jpg" alt="" loading="lazy"></div><h3>O Berço do Sol</h3><p>Videoclipe · Alucinália</p></a>
+<section class="ouvir" id="ouvir">
+  <div class="wrap cols-ouvir">
+    <div>
+      <p class="rotulo rev">Ouvir</p>
+      <h2 class="rev"><em>Alucinália</em></h2>
+      <p class="lead rev">Versos de Portugal e do Brasil atravessados por rock psicodélico, folk e ritmos brasileiros. Três volumes lançados, e a obra segue em criação.</p>
+      <div class="abas rev" role="tablist" aria-label="Volumes">
+        <button class="aba" role="tab" aria-selected="true" data-album="5lCIFv4mDuWpss9tzzBogv"><span class="v">Vol. 1</span><span class="t">O Céu dos Sóis Crescentes</span></button>
+        <button class="aba" role="tab" aria-selected="false" data-album="4GScvWC8d0dFApzyyguyI4"><span class="v">Vol. 2</span><span class="t">A Noite das Luas Negras</span></button>
+        <button class="aba" role="tab" aria-selected="false" data-album="2drVewYafIxHA2lxF08Bph"><span class="v">Vol. 3</span><span class="t">Nas Terras dos Pálidos Eclipses</span></button>
+      </div>
+      <div class="lojas rev">
+        <a href="https://open.spotify.com/artist/3NI0k6gN8YJKeqlPeqbBTH" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/artist/6837555579" target="_blank" rel="noopener">Apple Music</a>
+        <a href="https://soundcloud.com/alucinalia" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://www.youtube.com/@alucinalia" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="toca rev">
+      <iframe id="tocador" title="Alucinália no Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/album/5lCIFv4mDuWpss9tzzBogv?theme=0"></iframe>
     </div>
   </div>
 </section>
 
-<section id="processo">
+<section class="assistir" id="assistir">
   <div class="wrap">
-    <h2>Processo</h2>
-    <div class="proc">
-      <div><b>Escuta</b>Briefing, leitura da letra e medição da faixa: batidas, seções e o tempo de cada palavra.</div>
-      <div><b>Tratamento</b>O filme num documento: conceito, linguagem visual e storyboard aprovado antes de produzir.</div>
-      <div><b>Produção</b>Quadro de teste, folha de contato e revisão plano a plano antes do render final.</div>
-      <div><b>Entrega</b>Versões para YouTube, Reels, Shorts, TikTok e Canvas, com áudio no padrão de cada plataforma.</div>
+    <div class="cabeca">
+      <div>
+        <p class="rotulo rev">Assistir</p>
+        <h2 class="rev">Filmes para <em>canções.</em></h2>
+      </div>
+      <p class="lead rev" style="margin-top:0;max-width:440px">Cada clipe nasce da letra medida palavra por palavra, e cada imagem responde a um verso.</p>
+    </div>
+    <div class="grade-clipes">
+      <a class="clipe destaque rev" href="https://youtu.be/4UlWioICRTE" target="_blank" rel="noopener"><div class="quadro"><img src="img/4UlWioICRTE-max.jpg" alt="Quadro do clipe Dolências" loading="lazy"><span class="play"></span></div><h3>Dolências</h3><p>Videoclipe · Alucinália</p><p class="desc">Quem matou a Lua? Um noir de chuva, lampião e luar.</p></a>
+      <a class="clipe rev" href="https://youtu.be/OvFwQ8xfPZc" target="_blank" rel="noopener"><div class="quadro"><img src="img/OvFwQ8xfPZc.jpg" alt="Quadro do clipe Alguém com um Nariz Vermelho" loading="lazy"><span class="play"></span></div><h3>Alguém com um Nariz Vermelho</h3><p>Videoclipe · Alucinália</p></a>
+      <a class="clipe rev" href="https://youtu.be/7fgCzdWAuIw" target="_blank" rel="noopener"><div class="quadro"><img src="img/7fgCzdWAuIw.jpg" alt="Quadro do clipe Versos Íntimos" loading="lazy"><span class="play"></span></div><h3>Versos Íntimos</h3><p>Videoclipe · Alucinália</p></a>
+      <a class="clipe rev" href="https://youtu.be/eCz_Crufrqo" target="_blank" rel="noopener"><div class="quadro"><img src="img/eCz_Crufrqo.jpg" alt="Quadro do clipe Chuva de Estrelas" loading="lazy"><span class="play"></span></div><h3>Chuva de Estrelas</h3><p>Videoclipe · Alucinália</p></a>
+      <a class="clipe rev" href="https://youtu.be/dndCjGi97HM" target="_blank" rel="noopener"><div class="quadro"><img src="img/dndCjGi97HM.jpg" alt="Quadro do clipe Quase" loading="lazy"><span class="play"></span></div><h3>Quase</h3><p>Videoclipe · Alucinália</p></a>
+      <a class="clipe rev" href="https://youtu.be/4Rihj5VyADE" target="_blank" rel="noopener"><div class="quadro"><img src="img/4Rihj5VyADE.jpg" alt="Quadro do clipe O Berço do Sol" loading="lazy"><span class="play"></span></div><h3>O Berço do Sol</h3><p>Videoclipe · Alucinália</p></a>
     </div>
   </div>
 </section>
 
-<section id="contato" class="contato">
+<section class="processo" id="processo">
   <div class="wrap">
-    <h2>Contato</h2>
-    <p class="label">projetos, imprensa e parcerias</p>
-    <a class="mail" href="mailto:contato@nyocult.com">contato@nyocult.com</a>
-    <div class="redes">
+    <p class="rotulo rev">Processo</p>
+    <h2 class="rev">Do metrônomo <em>ao último quadro.</em></h2>
+    <p class="lead rev">Nada é produzido antes de ser medido, escrito e aprovado. O método protege a emoção da obra.</p>
+    <div class="passos">
+      <div class="passo rev"><h3>Escuta</h3><p class="frase">Antes da imagem, o pulso.</p><p class="t">Briefing, leitura da letra e medição da faixa: batidas, seções e o instante exato de cada palavra.</p></div>
+      <div class="passo rev"><h3>Tratamento</h3><p class="frase">O filme escrito antes de existir.</p><p class="t">Conceito, linguagem visual, paleta e storyboard, aprovados antes de qualquer cena.</p></div>
+      <div class="passo rev"><h3>Produção</h3><p class="frase">Um quadro, depois todos.</p><p class="t">Quadro de teste, folha de contato e revisão plano a plano antes do render final.</p></div>
+      <div class="passo rev"><h3>Entrega</h3><p class="frase">Uma obra, todos os formatos.</p><p class="t">YouTube em 16:9, verticais em 9:16 e Spotify Canvas, com áudio a <span style="white-space:nowrap">−14 LUFS</span> e loop conferido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <p class="rotulo rev">Contato</p>
+    <h2 class="rev">Toda obra começa <em>com uma conversa.</em></h2>
+    <a class="mail rev" href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+    <p class="nota rev">Projetos · imprensa · parcerias</p>
+    <div class="lojas rev">
       <a href="https://www.youtube.com/@alucinalia" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.instagram.com/alucinalia" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://soundcloud.com/yishay-or" target="_blank" rel="noopener">SoundCloud</a>
+      <a href="https://www.instagram.com/alucinalia/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://open.spotify.com/artist/3NI0k6gN8YJKeqlPeqbBTH" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://soundcloud.com/alucinalia" target="_blank" rel="noopener">SoundCloud</a>
       <a href="https://suno.com/@alucinalia" target="_blank" rel="noopener">Suno</a>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <img src="img/simbolo.svg" alt=""><br>
-  © 2026 NyoCult Studios · Brasil
+  <img src="img/simbolo.svg" alt="" width="24" height="24">
+  <span>© 2026 NyoCult Studios · Brasil</span>
 </footer>
+
+<script>
+(function(){
+  var abas=[].slice.call(document.querySelectorAll('.aba')), tocador=document.getElementById('tocador');
+  abas.forEach(function(a){a.addEventListener('click',function(){
+    abas.forEach(function(b){b.setAttribute('aria-selected', b===a ? 'true':'false')});
+    tocador.src='https://open.spotify.com/embed/album/'+a.dataset.album+'?theme=0';
+  })});
+  var rev=[].slice.call(document.querySelectorAll('.rev'));
+  if(!('IntersectionObserver' in window)){rev.forEach(function(e){e.classList.add('visto')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  rev.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
