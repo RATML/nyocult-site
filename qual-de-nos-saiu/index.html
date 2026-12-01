@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual de nós saiu? · NyoCult Studios</title>
+<meta name="description" content="Quatro moram no quarto. Um espelho, quatro xales. Cada noite, um sai. Limpe o vidro e descubra quem.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Qual de nós saiu?">
+<meta property="og:description" content="Quatro moram no quarto. Cada noite, um sai. Limpe o espelho e descubra quem.">
+<meta property="og:image" content="https://nyocult.com/qual-de-nos-saiu/img/og.jpg">
+<meta name="theme-color" content="#17131C">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tinta:#17131C; --tinta-2:#1E1925; --tinta-3:#272031;
+    --prata:#C9CCD3; --papel:#F4EEE3; --ouro:#C9A66B; --ouro-escuro:#7A5A22;
+    --suave:#A8A3B0; --linha:rgba(201,204,211,.14); --candeeiro:#E6A24A;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:"Josefin Sans","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{background:var(--tinta);color:var(--prata);font-family:var(--serif);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:1px solid var(--ouro);outline-offset:4px}
+  .rotulo{font-family:var(--sans);font-weight:400;letter-spacing:.3em;text-transform:uppercase;font-size:11.5px;color:var(--ouro)}
+
+  .topo{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,40px)}
+  .topo a{text-decoration:none;font-family:var(--sans);font-weight:300;letter-spacing:.34em;font-size:12px;color:var(--suave)}
+  .topo a:hover{color:var(--papel)}
+  .som{font-family:var(--sans);font-weight:300;letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--suave);display:flex;gap:8px;align-items:center}
+  .som[aria-pressed="true"]{color:var(--ouro)}
+
+  main{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 64px}
+  .cabeca{text-align:center;margin:8px auto 22px;max-width:640px}
+  h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(34px,5.4vw,58px);line-height:1.1;color:var(--papel);margin-top:10px}
+
+  /* ---------- o quarto ---------- */
+  .quarto{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,3vw,40px);padding:clamp(18px,3vw,34px) clamp(10px,3vw,34px) 26px;border:1px solid var(--linha);background:
+      radial-gradient(60% 70% at 50% 62%,rgba(230,162,74,.10),transparent 70%),
+      linear-gradient(180deg,#1B1622,#141018 70%,#100D14);overflow:hidden}
+  .quarto::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
+  .escuro{position:absolute;inset:0;background:#07060A;opacity:0;pointer-events:none;transition:opacity 1.1s ease;z-index:5;display:grid;place-items:center}
+  .escuro p{font-style:italic;color:var(--suave);font-size:clamp(18px,2.4vw,24px);opacity:.8}
+  .quarto.noite .escuro{opacity:1}
+
+  .ganchos{justify-self:end;display:flex;gap:clamp(6px,1.2vw,14px);align-items:flex-start}
+  .xale{width:clamp(26px,3.6vw,40px);transition:opacity 1s ease,transform 1.4s ease;transform-origin:50% 6%}
+  .xale svg{display:block;width:100%;height:auto}
+  .xale.vazio .renda{opacity:0}
+  .xale.balanca{animation:balanca 2.4s ease-in-out}
+  @keyframes balanca{0%,100%{transform:rotate(0)}25%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}}
+
+  .espelho-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .moldura{position:relative;width:clamp(220px,32vw,340px);aspect-ratio:4/5;border-radius:50%;padding:10px;background:conic-gradient(from 200deg,#5b4318,#C9A66B,#7A5A22,#E1C48C,#5b4318,#a8823f,#5b4318);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),0 0 60px rgba(230,162,74,.12)}
+  .moldura canvas{display:block;width:100%;height:100%;border-radius:50%;background:#0c0a10;touch-action:none;cursor:crosshair}
+  .moldura .nome{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-family:var(--sans);letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--papel);text-shadow:0 1px 8px #000;pointer-events:none;transition:opacity .4s}
+  .comoda{width:clamp(220px,32vw,340px);height:30px;border-top:3px solid #3a2a1c;background:linear-gradient(#2a1e15,#1a120c);position:relative;display:flex;justify-content:center;align-items:flex-end}
+  .objeto{position:absolute;bottom:22px;left:62%;width:40px;height:40px;opacity:0;transition:opacity .9s ease;color:var(--papel);filter:drop-shadow(0 0 6px rgba(230,162,74,.45))}
+  .objeto.on{opacity:1}
+  .candeeiro{position:absolute;bottom:22px;left:16%;width:22px;height:40px}
+  .chama{transform-origin:50% 100%;animation:chama 3.2s ease-in-out infinite}
+  @keyframes chama{0%,100%{transform:scale(1,1)}40%{transform:scale(.92,1.08)}70%{transform:scale(1.05,.95)}}
+
+  .janela{justify-self:start;width:clamp(70px,10vw,120px)}
+  .janela svg{display:block;width:100%;height:auto}
+
+  .folego{width:clamp(180px,26vw,260px);height:3px;background:var(--linha);position:relative;overflow:hidden}
+  .folego i{position:absolute;inset:0;background:var(--prata);transform-origin:0 50%;transition:transform .2s linear}
+  .folego-rot{font-family:var(--sans);font-weight:300;letter-spacing:.24em;text-transform:uppercase;font-size:10.5px;color:var(--suave)}
+
+  /* ---------- texto e escolhas ---------- */
+  .verso{text-align:center;min-height:3.2em;margin:24px auto 6px;max-width:620px;font-style:italic;font-size:clamp(20px,2.6vw,26px);color:var(--papel);line-height:1.35;transition:opacity .6s}
+  .fala{text-align:center;max-width:560px;margin:0 auto;font-family:var(--sans);font-weight:300;font-size:14.5px;letter-spacing:.04em;color:var(--suave);min-height:2.6em}
+  .acoes{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:20px 0 6px}
+  .botao{font-family:var(--sans);font-weight:400;letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;padding:15px 26px 13px;border:1px solid var(--prata);color:var(--papel);transition:background .3s,color .3s,border-color .3s}
+  .botao:hover{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+  .botao[hidden]{display:none}
+  .quem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:720px;margin:18px auto 0}
+  .quem button{border:1px solid var(--linha);padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:border-color .25s,background .25s,opacity .4s}
+  .quem button:hover:not(:disabled){border-color:var(--ouro);background:rgba(201,166,107,.06)}
+  .quem button:disabled{cursor:default;opacity:.35}
+  .quem button.certo{border-color:var(--ouro);opacity:1;background:rgba(201,166,107,.10)}
+  .quem button.errado{border-color:#8a3b3b;opacity:1}
+  .quem svg{width:30px;height:30px;color:var(--papel)}
+  .quem b{font-family:var(--sans);font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:10.5px;color:var(--papel)}
+  .quem span{font-size:13px;font-style:italic;color:var(--suave);line-height:1.2}
+  .placar{display:flex;justify-content:center;gap:28px;margin-top:26px;font-family:var(--sans);font-weight:300;letter-spacing:.2em;text-transform:uppercase;font-size:10.5px;color:var(--suave)}
+  .placar b{color:var(--papel);font-weight:400}
+
+  .rodape{margin-top:54px;padding-top:22px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.08em;color:var(--suave)}
+  .rodape a{color:var(--prata)}
+
+  @media (max-width:700px){
+    body{font-size:17px}
+    .quarto{grid-template-columns:1fr 1fr;grid-template-areas:"g j" "e e";row-gap:16px}
+    .ganchos{grid-area:g;justify-self:start}
+    .janela{grid-area:j;justify-self:end;width:64px}
+    .espelho-col{grid-area:e}
+    .moldura,.comoda{width:min(78vw,300px)}
+    .quem{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<header class="topo">
+  <a href="../">NYOCULT</a>
+  <button class="som" type="button" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5h3l4-3v10L5 9H2z" fill="currentColor"/></svg><span>Ouvir enquanto joga</span></button>
+</header>
+
+<main>
+  <div class="cabeca">
+    <p class="rotulo">Um jogo da Alucinália</p>
+    <h1>Qual de nós saiu?</h1>
+  </div>
+
+  <section class="quarto" aria-label="O quarto">
+    <div class="ganchos" aria-label="Quatro ganchos de xale"></div>
+
+    <div class="espelho-col">
+      <div class="moldura">
+        <canvas aria-label="O espelho. Arraste para limpar o vidro embaçado."></canvas>
+        <span class="nome" aria-live="polite"></span>
+      </div>
+      <div class="comoda" aria-hidden="true">
+        <svg class="candeeiro" viewBox="0 0 22 40"><path d="M7 38h8l-1-8H8z" fill="#5b4318"/><path d="M5 30h12c0-7-3-10-6-10s-6 3-6 10z" fill="rgba(233,223,198,.18)" stroke="#7A5A22" stroke-width=".8"/><path class="chama" d="M11 14c-2 3-3 5-1 8 1 1 3 1 3-2 0-2-1-3-2-6z" fill="#E6A24A"/></svg>
+        <span class="objeto"></span>
+      </div>
+      <div class="folego-rot" aria-hidden="true">fôlego</div>
+      <div class="folego" role="progressbar" aria-label="Fôlego para limpar o vidro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+    </div>
+
+    <div class="janela" aria-hidden="true">
+      <svg viewBox="0 0 120 170"><rect x="4" y="4" width="112" height="162" fill="#0d0b16" stroke="#3a2a1c" stroke-width="6"/><line x1="60" y1="4" x2="60" y2="166" stroke="#3a2a1c" stroke-width="4"/><line x1="4" y1="86" x2="116" y2="86" stroke="#3a2a1c" stroke-width="4"/><circle cx="82" cy="44" r="17" fill="#05070B"/><circle cx="82" cy="44" r="18.5" fill="none" stroke="#E9DFC6" stroke-width="1.2" opacity=".7"/><g fill="#E9DFC6" opacity=".5"><circle cx="24" cy="22" r=".9"/><circle cx="40" cy="60" r=".7"/><circle cx="98" cy="112" r=".8"/><circle cx="30" cy="128" r=".6"/></g></svg>
+    </div>
+
+    <div class="escuro"><p>o candeeiro se apaga.</p></div>
+  </section>
+
+  <p class="verso" aria-live="polite"></p>
+  <p class="fala" aria-live="polite"></p>
+
+  <div class="acoes">
+    <button class="botao" id="apagar" type="button">Apagar o candeeiro</button>
+    <button class="botao" id="outra" type="button" hidden>Mais uma noite</button>
+    <button class="botao" id="partilhar" type="button" hidden>Partilhar</button>
+  </div>
+
+  <div class="quem" role="group" aria-label="Quem saiu?"></div>
+
+  <div class="placar" aria-live="polite">
+    <span>Noite <b id="noite">1</b></span>
+    <span>Lembradas <b id="seguidas">0</b></span>
+    <span>Recorde <b id="recorde">0</b></span>
+  </div>
+
+  <footer class="rodape">
+    <span>Versos de Fernando Pessoa, «Não sei quantas almas tenho» (domínio público).</span>
+    <span>Alucinália · <a href="../">NyoCult Studios</a></span>
+  </footer>
+</main>
+
+<audio id="trilha" src="../audio/quantas-almas.mp3" loop preload="none"></audio>
+
+<script>
+(function(){
+  'use strict';
+  var doc=document, calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- os quatro: o rosto muda, o sinal fica ---------- */
+  var ICONES={
+    artefato:'<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M15 3v5M15 22v5M3 15h5M22 15h5M6.5 6.5l3.5 3.5M20 20l3.5 3.5M23.5 6.5L20 10M10 20l-3.5 3.5"/></g></svg>',
+    esmaecido:'<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 11c2-2 5-2 7 0M16 11c2-2 5-2 7 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M10 13c0 4-1 6-1 9 0 1.4 2 1.4 2 0 0-3-1-5-1-9z" fill="currentColor"/><path d="M20 13c0 3-.6 4.5-.6 6.6 0 1 1.4 1 1.4 0 0-2.1-.8-3.6-.8-6.6z" fill="currentColor"/></svg>',
+    pluma:'<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 26C9 17 14 8 24 4c-1 9-6 15-14 19" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 26c3-6 7-11 13-17" fill="none" stroke="currentColor" stroke-width=".9"/><g stroke="currentColor" stroke-width=".8"><path d="M12 19l-3-1M14 16l-3-2M16 13l-2-3M19 10l-1-3M13 20l2 2M15 17l3 1M18 14l3 0"/></g></svg>',
+    monolito:'<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M9 4h12v22H9z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M15 4l-2 6 3 4-3 5 2 7M13 10l-4 2M16 14l5-1M13 19l-4 1" fill="none" stroke="currentColor" stroke-width=".9"/></svg>'
+  };
+  var Q=[
+    {id:'artefato', nome:'O Artefato', sinal:'metal e sol no peito', obj:'um raio de sol, de metal'},
+    {id:'esmaecido',nome:'O Esmaecido',sinal:'lágrimas negras, renda', obj:'um lenço de renda manchado de rímel'},
+    {id:'pluma',    nome:'A Pluma',    sinal:'plumas e hibisco',      obj:'uma pluma caída'},
+    {id:'monolito', nome:'O Monólito', sinal:'mármore rachado',       obj:'uma lasca de mármore'}
+  ];
+  var IMG={};
+  Q.forEach(function(q){var im=new Image();im.decoding='async';im.src='img/'+q.id+'.webp';IMG[q.id]=im});
+
+  /* ---------- versos: só os que não contam o filme ---------- */
+  var VERSOS={
+    chamada:['Não sei quantas almas tenho.','Cada momento mudei.','Continuamente me estranho.','Nunca me vi nem achei.'],
+    noite:['De tanto ser, só tenho alma.','Quem tem alma não tem calma.','Não sei sentir-me onde estou.'],
+    manha:['Quem vê é só o que vê,<br>quem sente não é quem é.','Atento ao que sou e vejo,<br>torno-me eles e não eu.','Sou minha própria paisagem;<br>assisto à minha passagem,','Diverso, móbil e só,'],
+    fim:['Cada meu sonho ou desejo<br>é do que nasce e não meu.','Nunca me vi nem achei.']
+  };
+  function sorteia(a){return a[Math.floor(Math.random()*a.length)]}
+  function embaralha(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+  /* ---------- elementos ---------- */
+  var quarto=doc.querySelector('.quarto'), canvas=doc.querySelector('canvas'), ctx=canvas.getContext('2d');
+  var nomeEl=doc.querySelector('.moldura .nome'), versoEl=doc.querySelector('.verso'), falaEl=doc.querySelector('.fala');
+  var ganchos=doc.querySelector('.ganchos'), objetoEl=doc.querySelector('.objeto');
+  var folegoBar=doc.querySelector('.folego i'), folegoEl=doc.querySelector('.folego');
+  var bApagar=doc.getElementById('apagar'), bOutra=doc.getElementById('outra'), bPart=doc.getElementById('partilhar');
+  var quemEl=doc.querySelector('.quem');
+  var nNoite=doc.getElementById('noite'), nSeg=doc.getElementById('seguidas'), nRec=doc.getElementById('recorde');
+
+  var XALE='<svg viewBox="0 0 40 120"><path d="M20 2v6" stroke="#8a6a2f" stroke-width="2"/><path d="M14 8q6-6 12 0" fill="none" stroke="#C99A3B" stroke-width="2.4"/><g class="renda" style="transition:opacity 1s"><path d="M12 10h16l8 70-8 30H12L4 80z" fill="#05070B" stroke="#3b3442" stroke-width=".8"/><g fill="none" stroke="rgba(233,223,198,.22)" stroke-width=".7"><path d="M10 30q10 6 20 0M8 50q12 7 24 0M6 70q14 8 28 0M8 92q12 6 24 0"/><circle cx="20" cy="40" r="3"/><circle cx="14" cy="60" r="2.4"/><circle cx="26" cy="60" r="2.4"/><circle cx="20" cy="82" r="3.4"/></g><path d="M12 110l2 6M18 110l1 7M24 110l-1 7M28 110l-2 6" stroke="#05070B" stroke-width="1.2"/></g></svg>';
+  for(var g=0;g<4;g++){var d=doc.createElement('div');d.className='xale';d.innerHTML=XALE;ganchos.appendChild(d)}
+  var xales=[].slice.call(ganchos.children);
+
+  Q.forEach(function(q){
+    var b=doc.createElement('button');b.type='button';b.dataset.id=q.id;b.disabled=true;
+    b.innerHTML=ICONES[q.id]+'<b>'+q.nome+'</b><span>'+q.sinal+'</span>';
+    b.setAttribute('aria-label',q.nome+', '+q.sinal);
+    b.addEventListener('click',function(){palpite(q.id)});
+    quemEl.appendChild(b);
+  });
+  var botoesQuem=[].slice.call(quemEl.children);
+
+  /* ---------- placar (só neste navegador) ---------- */
+  var recorde=0;try{recorde=+localStorage.getItem('qdns-recorde')||0}catch(e){}
+  var seguidas=0, noite=1;
+  function placar(){nNoite.textContent=noite;nSeg.textContent=seguidas;nRec.textContent=recorde}
+  placar();
+
+  /* ---------- canvas do espelho ---------- */
+  var W=0,H=0,dpr=1, nevoa=doc.createElement('canvas'), nctx=nevoa.getContext('2d'), textura=doc.createElement('canvas');
+  function medir(){
+    var r=canvas.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);
+    W=Math.max(1,Math.round(r.width*dpr));H=Math.max(1,Math.round(r.height*dpr));
+    canvas.width=W;canvas.height=H;nevoa.width=W;nevoa.height=H;textura.width=W;textura.height=H;
+    var t=textura.getContext('2d'),gr=t.createRadialGradient(W*.5,H*.45,W*.05,W*.5,H*.5,W*.75);
+    gr.addColorStop(0,'rgba(196,198,206,.93)');gr.addColorStop(1,'rgba(150,152,165,.98)');
+    t.fillStyle=gr;t.fillRect(0,0,W,H);
+    for(var i=0;i<900;i++){t.fillStyle='rgba(255,255,255,'+(Math.random()*.06)+')';var s=Math.random()*W*.05;t.beginPath();t.arc(Math.random()*W,Math.random()*H,s,0,7);t.fill()}
+    if(estado==='manha'){nctx.globalCompositeOperation='source-over';nctx.globalAlpha=1;nctx.drawImage(textura,0,0)}
+  }
+
+  /* desenho de um retrato dentro de uma faixa (cobre a faixa, centrado no sinal) */
+  function retrato(im,x,y,w,h,alpha){
+    if(!im||!im.complete||!im.naturalWidth)return;
+    var iw=im.naturalWidth,ih=im.naturalHeight,esc=Math.max(w/iw,h/ih)*1.02;
+    var dw=iw*esc,dh=ih*esc;ctx.globalAlpha=alpha==null?1:alpha;
+    ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.globalAlpha=1;
+  }
+
+  var estado='chamada', chamadaIdx=0, chamadaT=0, ficaram=[], saiu=null, deriva=0;
+  var folego=1, gasto=0, nivel=0;
+
+  function desenha(t){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0c0a10';ctx.fillRect(0,0,W,H);
+    if(estado==='chamada'){
+      var dur=1700, k=(t-chamadaT)/dur;
+      if(k>=1){chamadaT=t;chamadaIdx=(chamadaIdx+1)%4;k=0;nomeEl.textContent=Q[chamadaIdx].nome}
+      var atual=Q[chamadaIdx].id, ant=Q[(chamadaIdx+3)%4].id, f=calmo?1:Math.min(1,k/.35);
+      retrato(IMG[ant],0,0,W,H,1-f);retrato(IMG[atual],0,0,W,H,f);
+    }else if(estado==='manha'||estado==='fim'){
+      var fw=W/3, desloc=0;
+      if(estado==='manha'&&nivel>=3&&!calmo){deriva+=.0009*(nivel-2);desloc=(deriva%1)*W}
+      ctx.save();
+      for(var i=0;i<3;i++){
+        var x=i*fw-desloc; if(x<-fw)x+=W;
+        for(var rep=0;rep<2;rep++){var xx=x+rep*W;if(xx>W||xx+fw<0)continue;
+          ctx.save();ctx.beginPath();ctx.rect(xx,0,fw,H);ctx.clip();
+          retrato(IMG[ficaram[i]],xx-fw*.5,0,fw*2,H);
+          ctx.restore();
+          ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(xx+fw-1*dpr,0,2*dpr,H);
+        }
+      }
+      ctx.restore();
+      ctx.fillStyle='rgba(30,40,70,.18)';ctx.fillRect(0,0,W,H);
+      if(estado==='manha'){
+        var regresso=calmo?0:.0025+nivel*.0012;
+        if(regresso){nctx.globalCompositeOperation='source-over';nctx.globalAlpha=regresso;nctx.drawImage(textura,0,0);nctx.globalAlpha=1}
+        ctx.drawImage(nevoa,0,0);
+      }
+    }
+    var v=ctx.createRadialGradient(W/2,H/2,W*.25,W/2,H/2,W*.62);
+    v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+    var brilho=ctx.createLinearGradient(0,0,W,H);brilho.addColorStop(0,'rgba(255,255,255,.07)');brilho.addColorStop(.4,'rgba(255,255,255,0)');ctx.fillStyle=brilho;ctx.fillRect(0,0,W,H);
+  }
+  function quadro(t){desenha(t);requestAnimationFrame(quadro)}
+
+  /* ---------- limpar o vidro ---------- */
+  var ultimo=null;
+  function ponto(e){var r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*dpr,y:(e.clientY-r.top)*dpr}}
+  function limpa(a,b){
+    if(estado!=='manha'||folego<=0)return;
+    var raio=W*.075, dx=b.x-a.x, dy=b.y-a.y, dist=Math.sqrt(dx*dx+dy*dy), passos=Math.max(1,Math.ceil(dist/(raio*.35)));
+    nctx.globalCompositeOperation='destination-out';
+    for(var i=0;i<=passos;i++){
+      var x=a.x+dx*i/passos,y=a.y+dy*i/passos,gr=nctx.createRadialGradient(x,y,0,x,y,raio);
+      gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');nctx.fillStyle=gr;
+      nctx.beginPath();nctx.arc(x,y,raio,0,7);nctx.fill();
+    }
+    nctx.globalCompositeOperation='source-over';
+    gasto+=(dist+raio*.2)*raio*2/(W*H);
+    var orcamento=Math.max(.55,1.35-nivel*.12);
+    folego=Math.max(0,1-gasto/orcamento);
+    folegoBar.style.transform='scaleX('+folego+')';folegoEl.setAttribute('aria-valuenow',Math.round(folego*100));
+    if(folego<=0)fala('Acabou o fôlego. O vidro volta a embaçar. Escolha quem saiu.');
+  }
+  canvas.addEventListener('pointerdown',function(e){if(estado!=='manha')return;canvas.setPointerCapture(e.pointerId);ultimo=ponto(e);limpa(ultimo,ultimo)});
+  canvas.addEventListener('pointermove',function(e){if(!ultimo)return;var p=ponto(e);limpa(ultimo,p);ultimo=p});
+  function solta(){ultimo=null}
+  canvas.addEventListener('pointerup',solta);canvas.addEventListener('pointercancel',solta);
+  canvas.addEventListener('keydown',function(e){
+    if(estado!=='manha'||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();
+    var a={x:Math.random()*W,y:H*(.2+Math.random()*.6)};limpa(a,{x:a.x+W*.15,y:a.y});
+  });
+  canvas.tabIndex=0;
+
+  /* ---------- texto ---------- */
+  function verso(html){versoEl.style.opacity=0;setTimeout(function(){versoEl.innerHTML=html;versoEl.style.opacity=1},calmo?0:350)}
+  function fala(t){falaEl.textContent=t}
+
+  /* ---------- a noite ---------- */
+  function chamada(){
+    estado='chamada';chamadaT=performance.now();chamadaIdx=0;nomeEl.textContent=Q[0].nome;nomeEl.style.opacity=1;
+    xales.forEach(function(x){x.classList.remove('vazio')});objetoEl.classList.remove('on');
+    botoesQuem.forEach(function(b){b.disabled=true;b.classList.remove('certo','errado')});
+    verso(sorteia(VERSOS.chamada));
+    fala(noite===1?'Quatro moram neste quarto. Um espelho, quatro xales iguais. Decore os sinais: o rosto muda, o sinal fica.':'Noite '+noite+'. Os quatro estão de volta ao espelho. Ou parecem estar.');
+    bApagar.hidden=false;bOutra.hidden=true;bPart.hidden=true;
+    folego=1;gasto=0;folegoBar.style.transform='scaleX(1)';
+  }
+  function apagar(){
+    bApagar.hidden=true;quarto.classList.add('noite');nomeEl.style.opacity=0;
+    verso(sorteia(VERSOS.noite));fala('');
+    var ordem=embaralha(Q.map(function(q){return q.id}));saiu=ordem[0];ficaram=embaralha(ordem.slice(1));
+    nivel=Math.min(6,noite-1);deriva=Math.random();
+    setTimeout(function(){
+      var gancho=Math.floor(Math.random()*4);xales[gancho].classList.add('vazio');
+      xales.forEach(function(x){x.classList.remove('balanca');void x.offsetWidth;x.classList.add('balanca')});
+      nctx.globalCompositeOperation='source-over';nctx.globalAlpha=1;nctx.clearRect(0,0,W,H);nctx.drawImage(textura,0,0);
+      var idPista=ficaram[Math.floor(Math.random()*3)], pista=Q.filter(function(q){return q.id===idPista})[0];
+      objetoEl.innerHTML=ICONES[pista.id];objetoEl.classList.add('on');objetoEl.setAttribute('title','Na cômoda: '+pista.obj);
+      estado='manha';quarto.classList.remove('noite');
+      verso(sorteia(VERSOS.manha));
+      fala('Um gancho ficou vazio, e os xales não dizem de quem. Na cômoda, alguém deixou '+pista.obj+'. Limpe o espelho com o dedo antes que o fôlego acabe.');
+      botoesQuem.forEach(function(b){b.disabled=false});
+      var r=canvas.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)canvas.scrollIntoView({behavior:calmo?'auto':'smooth',block:'center'});
+    },calmo?300:2200);
+  }
+  function palpite(id){
+    if(estado!=='manha')return;estado='fim';
+    botoesQuem.forEach(function(b){b.disabled=true;if(b.dataset.id===saiu)b.classList.add('certo');else if(b.dataset.id===id)b.classList.add('errado')});
+    var q=Q.filter(function(x){return x.id===saiu})[0];
+    if(id===saiu){
+      seguidas++;if(seguidas>recorde){recorde=seguidas;try{localStorage.setItem('qdns-recorde',recorde)}catch(e){}}
+      fala(q.nome+' saiu. Você lembrou. Esta noite.');noite++;
+    }else{
+      fala('Não. Quem saiu foi '+q.nome+'. O espelho guardou os outros três; você guardou outro.');seguidas=0;noite=1;
+    }
+    verso(sorteia(VERSOS.fim));placar();
+    bOutra.textContent=id===saiu?'Mais uma noite':'Recomeçar';bOutra.hidden=false;bPart.hidden=!(seguidas>0||recorde>0);
+    setTimeout(function(){bOutra.focus()},50);
+  }
+  bApagar.addEventListener('click',apagar);
+  bOutra.addEventListener('click',chamada);
+  bPart.addEventListener('click',function(){
+    var txt='Lembrei '+Math.max(seguidas,0)+' noite'+(seguidas===1?'':'s')+' seguidas em «Qual de nós saiu?». E você?', url='https://nyocult.com/qual-de-nos-saiu/';
+    if(navigator.share){navigator.share({title:'Qual de nós saiu?',text:txt,url:url}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+url).then(function(){fala('Copiado. Cole onde quiser.')},function(){})}
+  });
+
+  /* ---------- som (opcional) ---------- */
+  var som=doc.querySelector('.som'), trilha=doc.getElementById('trilha');trilha.volume=.45;
+  som.addEventListener('click',function(){
+    var on=som.getAttribute('aria-pressed')!=='true';som.setAttribute('aria-pressed',on);
+    if(on){trilha.play().catch(function(){som.setAttribute('aria-pressed','false')})}else trilha.pause();
+  });
+
+  var largura=0;window.addEventListener('resize',function(){var w=canvas.getBoundingClientRect().width;if(Math.abs(w-largura)>2){largura=w;medir()}});
+  largura=canvas.getBoundingClientRect().width;medir();chamada();requestAnimationFrame(quadro);
+})();
+</script>
+</body>
+</html>
