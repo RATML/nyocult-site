@@ -67,7 +67,8 @@
   .passo h3{font-weight:500;font-size:25px;color:var(--papel);line-height:1.15}
   .passo p{font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.6;color:var(--suave);margin-top:10px}
 
-  .pacotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;align-items:stretch}
+  .pacotes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:64px;align-items:stretch;max-width:900px}
+  .pacote .obs{font-family:var(--sans);font-weight:300;font-size:13.5px;line-height:1.55;color:var(--suave);margin:-8px 0 24px;font-style:italic}
   .pacote{border:1px solid var(--linha);background:var(--tinta-2);padding:36px 30px 32px;display:flex;flex-direction:column}
   .pacote.destaque{border-color:var(--ouro);background:linear-gradient(180deg,color-mix(in srgb,var(--ouro) 8%,var(--tinta-2)),var(--tinta-2))}
   .pacote .selo{font-family:var(--sans);letter-spacing:.24em;text-transform:uppercase;font-size:10.5px;color:var(--ouro);min-height:16px}
@@ -76,7 +77,8 @@
   .preco{margin:24px 0 4px;font-family:var(--sans);font-weight:300;font-size:40px;letter-spacing:.02em;color:var(--papel);line-height:1}
   .preco small{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);margin-right:6px}
   .prazo{font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
-  .pacote ul{list-style:none;margin:24px 0 28px;flex:1}
+  .pacote ul{list-style:none;margin:24px 0 28px}
+  .pacote .botao{margin-top:auto}
   .pacote li{font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.5;color:var(--suave);padding:9px 0 7px 22px;border-top:1px solid var(--linha);position:relative}
   .pacote li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:1px;background:var(--ouro)}
   .pacote li b{font-weight:400;color:var(--papel)}
@@ -169,7 +171,7 @@
       <div class="passo"><h3>Leitura</h3><p>Contamos as sílabas, achamos as tônicas, as rimas e o refrão escondido. Se algum verso precisar de ajuste para caber no canto, você vê e aprova antes.</p></div>
       <div class="passo"><h3>Conversa</h3><p>Para quem é, onde vai tocar, que clima. Você escolhe a voz e o gênero, de samba-canção a balada, de MPB a coral.</p></div>
       <div class="passo"><h3>Versões</h3><p>Você recebe três versões cantadas para escolher, e pede ajustes no que não soou como o poema.</p></div>
-      <div class="passo"><h3>Entrega</h3><p>Áudio final, letra diagramada e, conforme o pacote, capa e vídeo com a letra no tempo certo de cada palavra.</p></div>
+      <div class="passo"><h3>Entrega</h3><p>Áudio final, capa, letra diagramada e, se você quiser, o vídeo da canção com a letra no tempo certo de cada palavra.</p></div>
     </div>
   </div>
 </section>
@@ -177,57 +179,44 @@
 <section id="pacotes">
   <div class="wrap">
     <p class="rotulo">Pacotes</p>
-    <h2>Três tamanhos <em>para um mesmo cuidado.</em></h2>
+    <h2>Dois tamanhos <em>para um mesmo cuidado.</em></h2>
     <div class="pacotes">
       <article class="pacote">
         <p class="selo">&nbsp;</p>
         <h3>Canção</h3>
-        <p class="frase">O poema cantado, pronto para ouvir e dar de presente.</p>
-        <p class="preco"><small>R$</small>390</p>
+        <p class="frase">O poema cantado, pronto para ouvir, guardar e dar de presente.</p>
+        <p class="preco"><small>R$</small>600</p>
         <p class="prazo">Entrega em até 10 dias</p>
         <ul>
           <li>Leitura e escansão do poema</li>
           <li><b>3 versões cantadas</b> para escolher</li>
-          <li>1 rodada de ajustes</li>
-          <li>Áudio em MP3 e WAV</li>
-          <li>Letra diagramada em PDF</li>
+          <li>2 rodadas de ajustes</li>
+          <li>Capa da canção, como um disco</li>
+          <li>Áudio em MP3 e WAV, letra diagramada em PDF</li>
         </ul>
         <a class="botao" href="#pedido" data-pacote="Canção">Escolher</a>
       </article>
       <article class="pacote destaque">
-        <p class="selo">Mais pedido</p>
+        <p class="selo">Obra completa</p>
         <h3>Canção e vídeo</h3>
-        <p class="frase">Para tocar na festa e mandar no celular de todo mundo.</p>
-        <p class="preco"><small>R$</small>790</p>
-        <p class="prazo">Entrega em até 15 dias</p>
-        <ul>
-          <li>Tudo do pacote Canção</li>
-          <li><b>Capa</b> da canção, como um disco</li>
-          <li><b>Vídeo vertical com a letra</b>, até 90 s, para celular e redes</li>
-          <li>2 rodadas de ajustes</li>
-        </ul>
-        <a class="botao cheio" href="#pedido" data-pacote="Canção e vídeo">Escolher</a>
-      </article>
-      <article class="pacote">
-        <p class="selo">&nbsp;</p>
-        <h3>Obra completa</h3>
-        <p class="frase">Para guardar, projetar no telão e passar adiante.</p>
-        <p class="preco"><small>R$</small>1.490</p>
+        <p class="frase">Para projetar no telão, tocar na festa e mandar no celular de todo mundo.</p>
+        <p class="preco"><small>a partir de R$</small>1.800</p>
         <p class="prazo">Entrega em até 21 dias</p>
         <ul>
-          <li>Tudo do pacote Canção e vídeo</li>
-          <li><b>Vídeo com a letra completo</b>, horizontal, para telão e YouTube</li>
+          <li>Tudo do pacote Canção</li>
+          <li><b>Vídeo da canção inteira</b>, horizontal, para telão e YouTube</li>
+          <li><b>Corte vertical</b> do refrão para celular e redes</li>
           <li>Versão instrumental, para cantar junto</li>
-          <li>Livreto com a leitura do poema: métrica, rimas e o que a música fez com elas</li>
           <li>3 rodadas de ajustes</li>
         </ul>
-        <a class="botao" href="#pedido" data-pacote="Obra completa">Escolher</a>
+        <p class="obs">O valor final depende da duração da música e de quantas cenas e frases são feitas ou refeitas sob medida. Você recebe o orçamento fechado antes de começar.</p>
+        <a class="botao cheio" href="#pedido" data-pacote="Canção e vídeo">Escolher</a>
       </article>
     </div>
     <div class="extras">
       <div><b>Com pressa</b><span>Metade do prazo, por mais 40% do valor, se a agenda do mês permitir.</span></div>
       <div><b>Escolas e grupos</b><span>Uma turma, um sarau, uma coletânea de poemas de alunos: orçamento por projeto, com oficina se quiser.</span></div>
-      <div><b>Nas plataformas</b><span>Quer a canção no Spotify e no YouTube com seu nome? Orçamento à parte.</span></div>
+      <div><b>Nas plataformas</b><span>Quer a canção no Spotify e no YouTube com seu nome? Orçamento à parte. Livreto com a leitura do poema também sob pedido.</span></div>
     </div>
   </div>
 </section>
