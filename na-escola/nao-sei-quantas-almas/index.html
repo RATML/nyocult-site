@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Não sei quantas almas tenho · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: o poema de Fernando Pessoa lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="Não sei quantas almas tenho · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: o poema de Fernando Pessoa lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/nao-sei-quantas-almas/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+</style>
+
+<style>.vol{flex-wrap:wrap;row-gap:8px}@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px"><a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a></p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 01</div>
+  <h1>Não sei quantas almas tenho</h1>
+  <p class="sub">Um poema de Fernando Pessoa (1930), lido em canção. Para ouvir, contar, comparar e discutir quem é o autor de um poema cantado.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, a voz sozinha, a base sozinha</h2>
+  <p>As três trilhas estão alinhadas. Troque de modo sem perder o lugar: a voz sozinha mostra como a melodia corta os versos; a base sozinha serve para ler o poema em voz alta por cima.</p>
+  <div class="player">
+    <div class="modes" role="group" aria-label="Trilha">
+      <button class="mode" data-src="faixa.mp3" aria-pressed="true">Canção</button>
+      <button class="mode" data-src="voz.mp3" aria-pressed="false">Só a voz</button>
+      <button class="mode" data-src="base.mp3" aria-pressed="false">Só a base</button>
+    </div>
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="314" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 5:14</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">Não sei quantas almas tenho.</div>
+    </div>
+    <div class="k-note">Tempos medidos na faixa, palavra a palavra.</div>
+  </div>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>Vinte e quatro versos, três oitavas</h2>
+  <p>Toque um verso para ouvi-lo cantado. Ligue a métrica para ver a contagem de sílabas poéticas: todos os versos têm sete. É a redondilha maior, o metro das quadras e cantigas populares, aqui organizado em três oitavas.</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note">Na métrica, as sílabas se contam até a última tônica, e vogais vizinhas entre palavras se fundem numa só sílaba (sinalefa, ou elisão quando uma das vogais cai): “me es-tranho” vira <em>mes</em>, “tenho al-ma” vira <em>nhoal</em>, “onde estou” vira <em>des</em>. No verso 3 há também uma sinérese dentro da palavra: “con-ti-nu-a-men-te” se lê “con-ti-<em>nua</em>-men-te”, e é isso que garante as sete sílabas.</p>
+  <p class="note">Rimas: cada oitava abre com uma quadra de rima cruzada (ABAB) e fecha com dois pares emparelhados (CCDD). Os pares, porém, não têm o mesmo peso. “Alma/calma”, “paisagem/passagem”, “li/senti” e “eu/escreveu” são rimas perfeitas; “vê/é” junta um <em>e</em> fechado e um aberto, e “só/estou” junta um <em>o</em> aberto e um fechado (na fala corrente, “estou” soa “estô”). São rimas imperfeitas, e caem justamente nos versos sobre não coincidir consigo mesmo. Vale perguntar à turma se é acaso. Atenção à pronúncia em “tenho/estranho”: a rima é perfeita em Lisboa, onde “tenho” soa “tânho”, e imperfeita no Brasil.</p>
+  <p class="note">Na canção, a melodia às vezes alonga ou junta sílabas de outro jeito. A métrica acima é a do poema lido; comparar as duas é parte da atividade.</p>
+  <p class="label" style="margin-top:18px">Fernando Pessoa ele-mesmo (ortônimo; em Portugal, ortónimo) · escrito em 24 de agosto de 1930 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o poema</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>Os versos 5 e 6 viram refrão.</strong> No poema, “De tanto ser, só tenho alma. / Quem tem alma não tem calma.” estão no meio da primeira oitava. A canção os separa como estribilho e volta a “Quem tem alma não tem calma” duas vezes no fim.</p>
+  <p><strong>Dois silêncios longos.</strong> Depois do verso 7 a voz some por mais de 20 segundos, e entre a segunda e a terceira oitava há quase um minuto só de instrumentos. O que esse intervalo faz com “Não sei sentir-me onde estou”?</p>
+  <p><strong>A pergunta se repete.</strong> “Fui eu?” aparece três vezes e é a última palavra da faixa. No poema aparece uma vez, e a resposta vem logo em seguida.</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma explica, com versos e momentos da faixa, como uma leitura cantada interpreta o poema, e produz a sua. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O poema</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar “Só a voz” de 0:19 a 0:46, sem mostrar o texto. Pergunta única: quem fala, e o que essa pessoa não sabe?</span></li>
+    <li><span class="min">5–25 min</span><span><strong>Leitura e forma.</strong> Três estudantes leem uma oitava cada. Com o glossário (seção 5) à mão, ligar “Ouvir a métrica” e contar juntos os versos 1 e 3. Marcar as rimas e achar as imperfeitas.</span></li>
+    <li><span class="min">25–45 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): o paradoxo de “Quem sente não é quem é” e a metáfora do livro na terceira oitava. Correção oral.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Fecho.</strong> Voltar à pergunta inicial: cada dupla responde em uma frase, agora com um verso. Passar a tarefa de casa: as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha (está no guia). Discutir só a alternativa tentadora: a (a) da questão 4.</span></li>
+    <li><span class="min">5–25 min</span><span><strong>Canção com o mapa.</strong> Ouvir até 5:00, com o texto na tela. Marcar o que a canção repete, onde silencia e como termina (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre o refrão (seção 6).</span></li>
+    <li><span class="min">25–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: a versão em fado de Sofia Ramos e esta faixa (seção 8). Preencher a tabela da ficha. Prepare os trechos antes da aula, a partir da plataforma oficial da artista, com o roteiro de escuta do guia; sem internet, compare a faixa do kit com a leitura falada da Aula 1.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco, distribuir as oitavas e começar a marcação do roteiro: cada grupo marca ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–15 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a base ou com fones. Um grupo por vez testa a entrada sobre “Só a base” na caixa de som.</span></li>
+    <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê a sua oitava ao vivo, em 2 a 3 minutos. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">35–50 min</span><span><strong>Fui eu?</strong> Debate de autoria com o apoio da seção 9: Pessoa escreveu sob outros nomes; esta canção foi feita com uma ferramenta de IA sob direção humana; a leitura é da turma. Quem é autor de cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use os três MP3 e os PDFs da seção 12.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que cada palavra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais. Na escuta comparada, esses estudantes comparam as escolhas textuais das duas versões a partir da letra ou da legenda (o que cada uma repete, corta, reordena e como termina), sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Como dividir a oitava no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por ideia (cada voz assume um movimento do pensamento, não dois versos fixos); solo com eco (uma voz lê, o grupo repete só a palavra-chave); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Onde o poema está, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>O poema é de 1930, quinze anos depois de <em>Orpheu</em> (1915), a revista com que Pessoa, Mário de Sá-Carneiro e Almada Negreiros abriram o Modernismo português. A crise do sujeito, a sensação de não coincidir consigo mesmo, atravessa a arte europeia do início do século XX. No ortônimo ela aparece como “dor de pensar”: a consciência que observa o próprio sentimento e, ao observá-lo, já não o vive (“Atento ao que sou e vejo, / Torno-me eles e não eu”).</p>
+  <p>Há também um diálogo com a tradição. Camões escreveu “Transforma-se o amador na cousa amada”: no soneto, perder-se no outro é a realização do amor. Em Pessoa, “Torno-me eles e não eu” é perda sem consolo. E a forma escolhida para dizer isso é a redondilha, uma das mais antigas e populares da língua.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Redondilha maior</span>Verso de sete sílabas poéticas, contadas até a última tônica. É o metro das quadras e cantigas populares.</div>
+    <div class="card"><span class="label">Sinalefa (ou elisão)</span>Sinalefa é a fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “tenho al-ma”, <em>nhoal</em>. Elisão é a queda de uma vogal átona nesse encontro: “onde estou”, <em>des</em>. Na contagem, o efeito é o mesmo.</div>
+    <div class="card"><span class="label">Sinérese</span>Duas vogais vizinhas dentro da mesma palavra contadas como uma sílaba: “con-ti-<em>nua</em>-men-te”.</div>
+    <div class="card"><span class="label">Rima imperfeita</span>Rima em que as vogais tônicas têm timbres diferentes: “vê/é” (e fechado e aberto), “só/estou” (o aberto e fechado).</div>
+  </div>
+  <h3>Universo de Pessoa</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Heterônimo</span>Poeta inventado por Pessoa, com biografia e estilo próprios: Caeiro, Reis, Campos. (Em Portugal, heterónimo.)</div>
+    <div class="card"><span class="label">Ortônimo</span>Pessoa assinando com o próprio nome, “ele-mesmo”, como neste poema. (Em Portugal, ortónimo.)</div>
+    <div class="card"><span class="label">Alberto Caeiro</span>O mestre. Poesia das sensações e da natureza, recusa da metafísica.</div>
+    <div class="card"><span class="label">Ricardo Reis</span>Odes clássicas, estoicismo e epicurismo, consciência da morte.</div>
+    <div class="card"><span class="label">Álvaro de Campos</span>Engenheiro e modernista, das odes futuristas ao tédio e à angústia.</div>
+    <div class="card"><span class="label">Bernardo Soares</span>Semi-heterônimo, autor do <em>Livro do Desassossego</em>.</div>
+    <div class="card"><span class="label">Dor de pensar</span>Tema do ortônimo: a consciência que analisa o sentimento e, por isso, não consegue simplesmente senti-lo.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo poema</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>“Cada momento mudei”, diz o eu do poema. Dê um exemplo da sua vida em que você foi “outra pessoa” de um dia para o outro.</li>
+    <li>Encontre no poema os pares de palavras que rimam. Qual par você achou mais surpreendente?</li>
+    <li>“Sou minha própria paisagem”: desenhe ou descreva essa paisagem em três linhas.</li>
+    <li>A canção repete “Fui eu?” no fim. Por que alguém repetiria uma pergunta que ninguém responde?</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> Em “Quem vê é só o que vê, / Quem sente não é quem é”, identifique o recurso que organiza os dois versos e explique o paradoxo do segundo: como pode quem sente não ser quem é?</li>
+    <li><strong>Leitura cerrada.</strong> Na terceira oitava, o eu lê a própria vida (“vou lendo / Como páginas, meu ser”, “Noto à margem”, “Releio”). Identifique a metáfora que sustenta a estrofe e explique como ela prepara o último verso, em que o autor passa a ser Deus.</li>
+    <li>Em “Torno-me eles e não eu”, explique o efeito da concordância (“eles”, plural) e relacione com o primeiro verso do poema.</li>
+    <li>Explique a relação entre “Continuamente me estranho” e a heteronímia de Pessoa, sem reduzir o poema à biografia.</li>
+    <li>O poema usa a redondilha maior, metro da tradição popular, para tratar da fragmentação do sujeito. Que efeito produz esse contraste? E as duas rimas imperfeitas (“vê/é”, “só/estou”)?</li>
+    <li>A canção transforma os versos 5 e 6 em refrão. Essa escolha muda o centro de sentido do poema? Argumente com o texto e com a faixa.</li>
+    <li>Relacione o poema a “Autopsicografia”: em que ponto o fingimento e a dúvida sobre quem sente se encontram?</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O poema fala de um eu que se fragmenta, mas usa um dos metros mais regulares e populares da língua. <strong>a)</strong> Identifique o metro e o esquema de rimas de cada oitava. <strong>b)</strong> Explique um efeito de sentido desse contraste, considerando as rimas “vê/é” e “só/estou”.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>Em “Quem vê é só o que vê, / Quem sente não é quem é”, o segundo verso: (a) retoma o primeiro em paralelismo e reafirma que o sujeito se reduz àquilo que percebe; (b) afirma que sentir afasta o sujeito de si: quem sente já não coincide com quem é; (c) defende que a emoção revela a identidade verdadeira, que a razão esconde; (d) nega ao eu a capacidade de sentir, pois ele apenas observa; (e) opõe quem vê a quem sente para valorizar a sensação sobre o olhar.</li>
+    <li>Em “Sou minha própria paisagem; / Assisto à minha passagem”, o eu: (a) desdobra-se em quem é visto e quem vê: é cenário e espectador de si mesmo; (b) descreve a natureza ao redor, que o consola da solidão; (c) afirma dominar a própria vida, que conduz como quem dirige um espetáculo; (d) celebra a mudança como liberdade, pois nada o prende a um lugar; (e) lamenta a passagem do tempo e a proximidade da morte.</li>
+    <li>Na terceira oitava, ao dizer que lê o próprio ser “como páginas” e anota “à margem”, o eu: (a) assume-se como autor que revê e corrige a própria obra; (b) recupera, pela memória, a unidade do que viveu; (c) encontra na leitura um método seguro de autoconhecimento; (d) trata-se como texto escrito por outro, que ele só pode reler e comentar; (e) estranha apenas o futuro, que não prevê, mas reconhece o passado como seu.</li>
+    <li>O verso “Deus sabe, porque o escreveu”: (a) resolve a dúvida do poema com uma certeza religiosa que devolve ao eu a sua unidade; (b) ironiza a fé, ao negar que alguém possa saber quem o eu foi; (c) atribui a outro a autoria da vida do eu, que continua sem saber responder a “Fui eu?”; (d) identifica o eu com Deus, pois foi o eu quem escreveu o que relê; (e) abandona a metáfora da leitura e encerra o poema com uma súplica.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>Ao transformar os versos 5 e 6 em refrão e repetir “Quem tem alma não tem calma” no fim, a canção: (a) altera o texto do poema, pois acrescenta palavras que Pessoa não escreveu; (b) desloca o peso da leitura para a inquietação do eu, sem mudar nenhuma palavra do poema; (c) corrige uma falha de forma, já que oitavas em redondilha não têm estribilho; (d) resolve a dúvida do eu, pois o refrão afirma o que o poema apenas pergunta; (e) mantém intacto o sentido, porque repetir versos não interfere na interpretação.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>Discuta a cena final (“Deus sabe, porque o escreveu”) à luz da noção de autoria como função, e compare com o problema de autoria de uma canção produzida com IA sob direção humana.</li>
+    <li>Analise a escansão: onde a sinalefa torna o verso mais fluido e onde ela coincide com a fusão de identidades (“Torno-me eles”)?</li>
+    <li>Compare a leitura em fado de Sofia Ramos (2024) e a leitura em rock desta faixa. Que versos cada uma enfatiza, e que interpretação do sujeito cada escolha produz?</li>
+    <li>Uma canção que repete e reordena versos é tradução intersemiótica, adaptação ou paráfrase? Fundamente com um modelo teórico à sua escolha.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, sobre a base</h2>
+  <p>Na Aula 3, cada grupo lê a sua oitava ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo uma oitava sobre “Só a base”. Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: a oitava anotada com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, um corte) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 1–4)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true">Não sei <u>quantas</u> almas tenho. ↘ //<br>Cada momento / mu<u>dei</u>. ↘ /<br>Continua<u>men</u>te / me estranho. ↗ //<br><u>Nunca</u> me vi / nem achei. ↘ //</div>
+  <p class="sr">Descrição do exemplo. Verso 1: ênfase em “quantas”, entonação que desce no fim, pausa longa. Verso 2: pausa curta depois de “momento”, ênfase na última sílaba de “mudei”, entonação que desce, pausa curta. Verso 3: ênfase na sílaba “men” de “continuamente”, pausa curta, entonação que sobe em “me estranho”, pausa longa. Verso 4: ênfase em “Nunca”, pausa curta depois de “vi”, entonação que desce, pausa longa.</p>
+  <p class="note" style="margin-top:12px">Por quê: a ênfase em “quantas” mostra que a dúvida é de número, não de ter ou não alma; a pausa longa depois do verso 1 deixa a afirmação pesar; a subida em “me estranho” deixa a frase em suspenso antes de “Nunca”. O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Troca ou pula palavras (no roteiro: copia a oitava com erros).</td><td>Texto fiel, alguma hesitação (no roteiro: cópia fiel, pontuação com falhas).</td><td>Texto fiel; ritmo e pausas sustentam a leitura expressiva sem descaracterizar o verso.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Nenhuma escolha perceptível.</td><td>Uma escolha perceptível.</td><td>Escolhas claras e coerentes entre si.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Mesmo tom e ritmo do começo ao fim; ignora a pontuação (no roteiro: quase sem sinais).</td><td>Varia a entonação na pontuação (“Fui eu?”) e faz ao menos uma pausa marcada (no roteiro: sinais em parte dos versos).</td><td>Gravação: cumpre as pausas e ênfases marcadas e entra na base numa deixa escolhida. Roteiro: marca entradas e pausas verso a verso (tempos da faixa são opcionais).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Opina sem citar.</td><td>Cita um verso.</td><td>Cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Não comenta a versão cantada.</td><td>Aponta uma decisão da canção (repetição, silêncio, final).</td><td>Explica o que a decisão faz com o sentido do poema e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O mesmo poema em outra música</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Fado · 2024</span><strong>Sofia Ramos</strong>, “Não sei quantas almas tenho”, do álbum <em>Tudo o que não sei</em>. O mesmo poema lido em fado.</div>
+    <div class="card"><span class="label">Rock psicodélico · 2026</span><strong>Esta faixa</strong>, finalista do AICF 2026 na categoria Remix &amp; Interpretation.</div>
+    </div>
+  <p class="note" style="margin-top:14px">Na Aula 2, compare as duas com a tabela abaixo (a mesma do guia e da ficha). A gravação de Sofia Ramos não faz parte do kit; ouça na plataforma oficial da artista.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Sofia Ramos (fado)</th><th>Esta faixa (rock)</th></tr></thead>
+    <tbody>
+      <tr><td>Andamento</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Instrumentos</td><td></td><td></td></tr>
+      <tr><td>Versos que repete</td><td></td><td></td></tr>
+      <tr><td>Versos que corta ou desloca</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas e silêncios)</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+      <tr><td>Prosódia: ritmo, pausas, entonação, ênfases (para comparar com a leitura falada, sem a gravação de Sofia Ramos)</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem o fado nem o rock fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Fernando Pessoa, 1930. Domínio público. Texto integral, sem alteração de palavras.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do poema, divisão em seções, refrão, repetições, gênero, direção da voz e seleção entre versões.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. A pergunta do poema, “Fui eu?”, serve como pergunta de aula.</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>Pessoa e os outros nomes.</strong> Numa carta de 13 de janeiro de 1935 a Adolfo Casais Monteiro, Pessoa conta a origem dos heterônimos. Ele inventou autores; os poemas continuam dele?</li>
+    <li><strong>A ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o poema, o gênero, as repetições e a versão final foi uma pessoa. Que decisões são de quem?</li>
+    <li><strong>A leitura.</strong> Ao ler em voz alta, a turma também escolheu pausas e ênfases. Uma leitura é uma autoria?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP48 (cânone ocidental, “em especial da literatura portuguesa”), EM13LP03 e EM13LP50 (relações intertextuais entre obras), EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas, “fanclipes”).</div>
+    <div class="card"><span class="label">Portugal · Aprendizagens Essenciais</span>Português, 12.º ano. Educação Literária: “Poesia do ortónimo (escolher oito poemas)”. Oralidade: leitura expressiva e debate de autoria. Leitura: o mapa da canção e a escuta comparada. Escrita: parágrafo de justificação com citação. A sequência mobiliza áreas do Perfil dos Alunos à Saída da Escolaridade Obrigatória (PASEO), como linguagens e textos, pensamento crítico e criativo e sensibilidade estética e artística. A ficha do estudante tem uma versão em português de Portugal.</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Anotação na faixa</span>Cada estudante ancora um comentário num tempo exato da canção (“aos 4:09, a pergunta…”). Juntas, as notas viram uma edição anotada do poema cantado, que pode ser publicada como playlist comentada.</div>
+    <div class="card"><span class="label">Remix crítico</span>Com a voz e a base separadas, a turma monta outra versão (só voz, outra ordem, voz falada sobre a base) e defende por escrito que leitura do poema ela produz.</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas e um pedido de resumo em áudio.</div>
+  </div>
+</section>
+
+<section id="baixar">
+  <div class="label">12 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 3 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 3 páginas</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+    <a href="voz.mp3" download>Só a voz <small>MP3</small></a>
+    <a href="base.mp3" download>Só a base <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias e fontes, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px"><a href="notebooklm-nao-sei-quantas-almas.zip" download>Pacote para o NotebookLM <small>ZIP</small></a></div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+const L=[[19.76,21.36,"Não sei quantas almas tenho.",[["Não",19.76],["sei",19.82],["quantas",19.88],["almas",20.22],["tenho.",20.76]]],[25.85,28.57,"Cada momento mudei.",[["Cada",25.85],["momento",26.35],["mudei.",27.63]]],[34.1,37.76,"Continuamente me estranho.",[["Continuamente",34.1],["me",36.4],["estranho.",36.66]]],[41.6,45.55,"Nunca me vi nem achei.",[["Nunca",41.6],["me",42.6],["vi",42.86],["nem",43.36],["achei.",44.04]]],[49.5,53.45,"De tanto ser, só tenho alma.",[["De",49.5],["tanto",49.99],["ser,",50.51],["só",51.49],["tenho",51.77],["alma.",52.69]]],[58.0,61.78,"Quem tem alma não tem calma.",[["Quem",58.0],["tem",58.42],["alma",59.16],["não",59.9],["tem",60.38],["calma.",60.88]]],[66.15,69.03,"Quem vê é só o que vê,",[["Quem",66.15],["vê",66.79],["é",67.75],["só",68.03],["o",68.39],["que",68.53],["vê,",68.81]]],[90.35,94.37,"Quem sente não é quem é,",[["Quem",90.35],["sente",92.41],["não",93.03],["é",93.51],["quem",93.75],["é,",94.35]]],[111.15,115.27,"Atento ao que sou e vejo,",[["Atento",111.15],["ao",112.73],["que",113.05],["sou",113.53],["e",114.41],["vejo,",114.55]]],[119.3,122.22,"Torno-me eles e não eu.",[["Torno-me",119.3],["eles",120.28],["e",120.78],["não",121.18],["eu.",121.82]]],[127.95,131.89,"Cada meu sonho ou desejo",[["Cada",127.95],["meu",128.77],["sonho",129.29],["ou",130.17],["desejo",130.85]]],[135.85,138.76,"É do que nasce e não meu.",[["É",135.85],["do",135.96],["que",136.14],["nasce",136.44],["e",137.24],["não",137.44],["meu.",137.96]]],[143.3,147.43,"Sou minha própria paisagem;",[["Sou",143.3],["minha",143.82],["própria",145.0],["paisagem;",145.88]]],[151.35,155.39,"Assisto à minha passagem,",[["Assisto",151.35],["à",152.27],["minha",153.17],["passagem,",153.93]]],[160.02,162.52,"Diverso, móbil e só,",[["Diverso,",160.02],["móbil",161.28],["e",161.98],["só,",162.34]]],[167.67,171.15,"Não sei sentir-me onde estou.",[["Não",167.67],["sei",167.95],["sentir-me",168.31],["onde",170.15],["estou.",170.39]]],[224.64,228.13,"Por isso, alheio, vou lendo",[["Por",224.64],["isso,",225.02],["alheio,",225.42],["vou",227.19],["lendo",227.53]]],[229.45,232.07,"Como páginas, meu ser.",[["Como",229.45],["páginas,",230.03],["meu",231.01],["ser.",231.53]]],[233.67,236.03,"O que segue não prevendo,",[["O",233.67],["que",233.81],["segue",234.09],["não",234.73],["prevendo,",235.11]]],[237.4,239.94,"O que passou a esquecer.",[["O",237.4],["que",237.6],["passou",237.84],["a",238.7],["esquecer.",238.88]]],[241.6,243.72,"Noto à margem do que li",[["Noto",241.6],["à",242.1],["margem",242.26],["do",242.96],["que",243.22],["li",243.56]]],[245.52,247.97,"O que julguei que senti.",[["O",245.52],["que",245.64],["julguei",245.98],["que",246.85],["senti.",247.19]]],[249.5,252.05,"Releio e digo: \"Fui eu?\"",[["Releio",249.5],["e",250.03],["digo:",250.15],["\"Fui",251.55],["eu?\"",251.91]]],[253.95,258.3,"Deus sabe, porque o escreveu.",[["Deus",253.95],["sabe,",254.43],["porque",256.96],["o",257.42],["escreveu.",257.54]]],[264.6,265.7,"Quem tem alma não tem calma!",[["Quem",264.6],["tem",264.68],["alma",264.74],["não",264.84],["tem",265.04],["calma!",265.52]]],[265.86,266.7,"Fui eu?",[["Fui",265.86],["eu?",266.2]]],[267.65,271.91,"Deus sabe, porque o escreveu!",[["Deus",267.65],["sabe,",268.17],["porque",269.15],["o",269.63],["escreveu!",269.85]]],[275.75,279.94,"Quem tem alma não tem calma!",[["Quem",275.75],["tem",276.09],["alma",276.69],["não",277.6],["tem",278.1],["calma!",278.86]]],[283.86,288.11,"Não sei quantas almas tenho...",[["Não",283.86],["sei",284.4],["quantas",285.34],["almas",286.22],["tenho...",287.29]]],[294.6,295.41,"Fui eu?...",[["Fui",294.6],["eu?...",295.17]]]];
+// poem verse index -> song line index (one to one for 0..23)
+const SCAN=[
+"Não/ sei/ quan/tas/ al/mas/ <b>te</b>·nho","Ca/da/ mo/men/to/ mu/<b>dei</b>","Con/ti/nua/men/te/ mes/<b>tra</b>·nho","Nun/ca/ me/ vi/ nem/ a/<b>chei</b>",
+"De/ tan/to/ ser,/ só/ te/<b>nhoal</b>·ma","Quem/ tem/ al/ma/ não/ tem/ <b>cal</b>·ma","Quem/ vê/ é/ só/ o/ que/ <b>vê</b>","Quem/ sen/te/ não/ é/ quem/ <b>é</b>",
+"A/ten/toao/ que/ sou/ e/ <b>ve</b>·jo","Tor/no/mee/les/ e/ não/ <b>eu</b>","Ca/da/ meu/ so/nhou/ de/<b>se</b>·jo","É/ do/ que/ nas/cee/ não/ <b>meu</b>",
+"Sou/ mi/nha/ pró/pria/ pai/<b>sa</b>·gem","As/sis/toà/ mi/nha/ pas/<b>sa</b>·gem","Di/ver/so/ mó/bil/ e/ <b>só</b>","Não/ sei/ sen/tir/meon/des/<b>tou</b>",
+"Por/ is/soa/lhei/o/ vou/ <b>len</b>·do","Co/mo/ pá/gi/nas,/ meu/ <b>ser</b>","O/ que/ se/gue/ não/ pre/<b>ven</b>·do","O/ que/ pas/sou/aes/que/<b>cer</b>",
+"No/toà/ mar/gem/ do/ que/ <b>li</b>","O/ que/ jul/guei/ que/ sen/<b>ti</b>","Re/lei/oe/ di/go:/ Fui/ <b>eu</b>?","Deus/ sa/be,/ por/queoes/cre/<b>veu</b>"];
+const SECS=[[0,"Introdução"],[19.76,"Verso"],[49.5,"Refrão"],[111.15,"Verso"],[143.3,"Ponte"],[171.2,"Interlúdio"],[224.64,"Verso"],[241.6,"Clímax"],[264.6,"Refrão"],[283.86,"Final"],[297,"Coda"]];
+const DUR=314.08;
+const COLORS={"Introdução":"var(--line)","Verso":"#7A5A22","Refrão":"#C9A66B","Ponte":"#6b5a7e","Interlúdio":"var(--bg2)","Clímax":"#9c3d2e","Final":"#4a4252","Coda":"var(--line)"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+["voz.mp3","base.mp3"].forEach(f=>{const a=new Audio(f);a.preload="auto"});
+const $=id=>document.getElementById(id);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of L[i][3]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0&&shown<24){const v=document.querySelector('.verse[data-i="'+shown+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;L[shown][3].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=t;tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{
+  const t=audio.currentTime,was=!audio.paused;
+  document.querySelectorAll(".mode").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  audio.src=b.dataset.src;
+  audio.addEventListener("loadedmetadata",()=>{audio.currentTime=t;if(was)audio.play();tick()},{once:true});
+});
+// poem
+const poem=$("poem");
+for(let st=0;st<3;st++){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=st*8;k<st*8+8;k++){
+    const b=document.createElement("button");b.className="verse";b.dataset.i=k;
+    b.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+L[k][2]+'</span><span class="scan">'+SCAN[k].split(/(?<!<)\/\s?/).join(" · ")+'  <span style="color:var(--fg2)">(7)</span></span><span class="ts">'+fmt(L[k][0])+'</span>';
+    b.onclick=()=>seek(L[k][0]-0.6);
+    d.appendChild(b);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// map
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+SECS.forEach(([s,name],k)=>{const e=k+1<SECS.length?SECS[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+'"></i>'+name+'</span>')}});
+const MAP=[[0,"Introdução","Só instrumentos, antes da primeira voz."],[19.76,"Verso","1ª quadra do poema (versos 1–4)."],[49.5,"Refrão","Na canção, versos 5–8 (no poema, o fecho da 1ª oitava). Os versos 5 e 6 ganham peso de estribilho."],[69.5,"Silêncio da voz","Mais de 20 s só instrumentos entre os versos 7 e 8."],[111.15,"Verso","Versos 9–12, abertura da 2ª oitava."],[143.3,"Ponte","Versos 13–16: “Sou minha própria paisagem”."],[171.2,"Interlúdio","Quase um minuto sem voz entre a 2ª e a 3ª oitava."],[224.64,"Verso","Versos 17–20: a vida lida como livro."],[241.6,"Clímax","Versos 21–24, até “Deus sabe, porque o escreveu”."],[264.6,"Refrão","Acréscimo da canção: v. 6, “Fui eu?”, v. 24, v. 6."],[283.86,"Final","Volta o verso 1 e a faixa termina na pergunta “Fui eu?”."],[297,"Coda","Os instrumentos fecham, já sem voz."]];
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// questions
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+tick();
+</script>
+
+</body>
+</html>
