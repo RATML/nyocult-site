@@ -223,6 +223,15 @@
   footer .lua-linha{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:16px;color:var(--suave)}
   footer .lua-linha::before{content:"·";margin-right:14px;font-style:normal}
   .abertura .logo{color:var(--prata)}
+  /* segredo da lua: três toques no eclipse do logo trocam o eclipse pela lua de hoje */
+  .abertura .logo .lua-eclipse,.abertura .logo .lua-luz,.abertura .logo .lua-disco{transition:opacity 1.4s ease}
+  .abertura .logo .lua-luz,.abertura .logo .lua-disco{opacity:0}
+  .abertura .logo.lua-revelada .lua-eclipse{opacity:0}
+  .abertura .logo.lua-revelada .lua-luz{opacity:1}
+  .abertura .logo.lua-revelada .lua-disco{opacity:.35}
+  .abertura .logo.lua-nova-hoje .lua-eclipse{opacity:1}
+  .abertura .logo.lua-pulso{animation:lua-pulso 1.1s ease}
+  @keyframes lua-pulso{0%{filter:none}35%{filter:drop-shadow(0 0 18px rgba(244,238,227,.55))}100%{filter:none}}
 
   :focus-visible{outline:2px solid var(--ouro);outline-offset:4px}
 
@@ -575,15 +584,28 @@
     var rx=Math.abs(r*Math.cos(2*Math.PI*f)), gibosa=k>.5;
     var ext=lado>0?1:0, term=gibosa?ext:1-ext;
     var d='M'+cx+' '+(cy-r)+' A'+r+' '+r+' 0 0 '+ext+' '+cx+' '+(cy+r)+' A'+rx.toFixed(2)+' '+r+' 0 0 '+term+' '+cx+' '+(cy-r)+'Z';
-    [].forEach.call(doc.querySelectorAll('.lua'),function(g){
-      if(nova)return;
-      g.querySelector('.lua-eclipse').style.display='none';
-      g.querySelector('.lua-disco').setAttribute('opacity','.35');
-      g.querySelector('.lua-luz').setAttribute('d',d);
+    var svg=doc.querySelector('.abertura .logo'), linha=doc.querySelector('.lua-linha');
+    if(!svg)return;
+    var g=svg.querySelector('.lua');
+    if(!nova)g.querySelector('.lua-luz').setAttribute('d',d);
+    var revelada=false, toques=[];
+    function alterna(){
+      revelada=!revelada;
+      svg.classList.toggle('lua-revelada',revelada);svg.classList.toggle('lua-nova-hoje',revelada&&nova);
+      svg.classList.remove('lua-pulso');void svg.getBoundingClientRect();svg.classList.add('lua-pulso');
+      linha.textContent=nova?'Lua nova: eclipse sobre o estúdio':nome+' sobre o estúdio';linha.hidden=!revelada;
+      svg.querySelector('title').textContent=revelada?'NyoCult Studios ('+nome.toLowerCase()+' hoje)':'NyoCult Studios';
+    }
+    /* o segredo: três toques no eclipse, em menos de um segundo e meio (ou digitar "lua") */
+    svg.addEventListener('click',function(){
+      var agora=Date.now();toques=toques.filter(function(t){return agora-t<1500});toques.push(agora);
+      if(toques.length>=3){toques=[];alterna()}
     });
-    var linha=doc.querySelector('.lua-linha');
-    linha.textContent=nova?'Lua nova: eclipse sobre o estúdio':nome+' sobre o estúdio';linha.hidden=false;
-    var logo=doc.querySelector('.abertura .logo title');if(logo)logo.textContent='NyoCult Studios ('+nome.toLowerCase()+' hoje)';
+    var digitado='';
+    doc.addEventListener('keydown',function(e){
+      if(e.target.closest&&e.target.closest('input,textarea'))return;
+      digitado=(digitado+(e.key||'')).slice(-3).toLowerCase();if(digitado==='lua'){digitado='';alterna()}
+    });
   })();
 
   /* ---------- Ouvir: Spotify, três luzes (4) e tocando agora (9) ---------- */
