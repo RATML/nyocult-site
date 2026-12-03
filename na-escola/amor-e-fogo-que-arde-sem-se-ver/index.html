@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amor é Fogo que Arde sem se Ver · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: o soneto “Amor é fogo que arde sem se ver”, de Luís de Camões, cantado inteiro, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="Amor é Fogo que Arde sem se Ver · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: o soneto “Amor é fogo que arde sem se ver”, de Luís de Camões, cantado inteiro, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/amor-e-fogo-que-arde-sem-se-ver/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+/* celular (igual às páginas publicadas) */
+.vol{flex-wrap:wrap;row-gap:8px}
+@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* estudar com IA */
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px">
+<a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+</p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 20</div>
+  <h1>Amor é Fogo que Arde sem se Ver</h1>
+  <p class="sub">O soneto de Luís de Camões que define o amor por contradições, cantado inteiro, duas vezes. Para ouvir, contar, comparar e discutir o que há dentro de um poema cantado. Faixa do álbum <em>Alucinália</em>.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, com a letra no tempo</h2>
+  <p>Os versos acendem no momento em que são cantados. A faixa tem 5 min 10 s. O soneto é cantado inteiro duas vezes, e o último verso, a pergunta, é repetido nas duas. No fim, a voz volta ao começo e para no verso 3. Repare no que a música faz entre uma vez e outra.</p>
+  <div class="player">
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="309" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 5:09</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">Amor é fogo que arde sem se ver;</div>
+    </div>
+    <div class="k-note">Tempos medidos na faixa. A maior parte acende palavra a palavra; os versos 6 e 8, nas duas vezes em que são cantados, acendem inteiros, no momento em que começam a ser cantados.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Este kit traz só a canção completa. Não há trilhas separadas de voz e de base: a leitura da turma usa os trechos sem versos da própria faixa.</p>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>Catorze definições que se contradizem</h2>
+  <p>Toque um verso para ouvi-lo cantado. Ligue a métrica para ver a contagem de sílabas poéticas: todos os versos têm dez. É o decassílabo do soneto clássico, em dois quartetos e dois tercetos.</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note">Na métrica, a contagem vai até a última sílaba tônica, e vogais vizinhas entre palavras podem fundir-se numa só sílaba (sinalefa): “fogo, que arde” dá <em>quear</em>, “ganha em” dá <em>nhaem</em>, “contrário a” dá <em>rioa</em>. O contrário é o hiato: em “É um”, nos versos 3, 5, 6 e 8, as duas vogais contam separadas, e em “doer” (verso 4) também (do-er).</p>
+  <p class="note">Em negrito estão as sílabas tônicas que sustentam o verso. Os catorze versos são decassílabos; a maior parte é heroica, com tônica na 6ª e na 10ª sílaba.</p>
+  <p class="note">Rimas: os quartetos usam rima interpolada (ABBA ABBA), a do soneto clássico, e repetem as mesmas duas rimas (-er e -ente); os tercetos alternam duas rimas (CDC DCD). Em “contentamento descontente” e “contentar-se de contente”, a mesma raiz volta com sentido oposto.</p>
+  <p class="note">Na canção, a melodia às vezes alonga ou junta sílabas de outro jeito. A métrica acima é a do poema lido; comparar as duas é parte da atividade.</p>
+  <p class="note"><strong>Texto e letra.</strong> O texto acima segue a edição das <em>Rimas</em> de 1666 (página 41, soneto LXXXI), com a grafia atualizada e a pontuação mantida, com uma exceção: no verso 1, essa edição traz “Amor é um fogo”; o kit segue a forma “Amor é fogo”, que é a das edições escolares de hoje e a que a canção canta. A canção canta as palavras do soneto, sem trocas, e muda a forma de outro modo: canta o soneto inteiro duas vezes, repete o verso 14 nas duas e termina voltando aos versos 1, 2 e 3. O mapa (seção 3) mostra onde.</p>
+  <p class="label" style="margin-top:18px">Luís de Camões · <em style="text-transform:none;letter-spacing:.05em">Rimas</em>, edição de 1666 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o soneto</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>O soneto inteiro, duas vezes.</strong> Um soneto se lê em menos de um minuto. A canção o canta inteiro duas vezes, com um minuto de instrumentos entre elas. Ouvir as mesmas onze definições de novo muda o que elas dizem? A segunda vez soa como insistência, como resposta ou como outra coisa?</p>
+  <p><strong>A pergunta repetida.</strong> O soneto faz a pergunta do verso 14 uma vez e para. A canção a canta duas vezes seguidas, nas duas passagens, e na segunda vez com menos energia (4:33). Repetir uma pergunta sem resposta é insistir nela ou desistir dela?</p>
+  <p><strong>O fim que volta ao começo.</strong> O soneto termina com a pergunta. A canção termina voltando a “Amor é fogo que arde sem se ver” e para em “É um contentamento descontente” (5:09). Acabar numa definição, e não na pergunta, muda o sentido do soneto?</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma explica, com versos e momentos da faixa, como uma leitura cantada interpreta o soneto, e produz a sua. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O soneto</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar a faixa de 1:02 a 2:21, sem mostrar o texto. Pergunta única: o amor, aqui, é bom ou ruim?</span></li>
+    <li><span class="min">5–20 min</span><span><strong>Leitura e contagem.</strong> Dois estudantes leem: um os quartetos, outro os tercetos. Com o glossário (seção 5) à mão, ligar “Ouvir a métrica” e contar juntos só dois versos, o 3 e o 14.</span></li>
+    <li><span class="min">20–42 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): os paradoxos dos quartetos e a virada do último terceto. Correção oral.</span></li>
+    <li><span class="min">42–50 min</span><span><strong>Fecho.</strong> Voltar à pergunta inicial: cada dupla responde em uma frase, agora com um verso. Passar a tarefa de casa: o esquema de rimas e as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–8 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha e o esquema de rimas (estão no guia). Discutir só a alternativa tentadora: a (c) da questão 3.</span></li>
+    <li><span class="min">8–30 min</span><span><strong>Canção com o mapa.</strong> Ouvir a faixa de 2:00 a 5:10, com o texto na tela (3 min 10 s). Marcar o que a canção repete, o que muda da primeira para a segunda vez e como termina (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre o fim da canção (seção 6).</span></li>
+    <li><span class="min">30–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: uma leitura falada do soneto e esta faixa (seção 8). Preencher a tabela da ficha. A leitura falada pode ser a de um estudante ou a do professor.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco. Cada grupo escolhe o trecho sem versos em que vai ler e começa a marcação do roteiro: ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–15 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a faixa ou com fones. Um grupo por vez testa a entrada na caixa de som, no trecho escolhido.</span></li>
+    <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê o soneto ao vivo sobre o seu trecho, em cerca de 1 minuto. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">35–50 min</span><span><strong>De quem é este soneto?</strong> Debate de autoria com o apoio da seção 9: o soneto é de Camões e foi publicado depois da morte dele, por editores, com diferenças entre as edições; a canção foi feita com uma ferramenta de IA sob direção humana; a leitura é da turma. Quem é autor de cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use o MP3 e os PDFs da seção 13.</p>
+  <p class="note"><strong>Protocolo de leitura em grupo.</strong> Quatro passos, com um papel para cada pessoa. (1) O grupo escolhe o trecho da faixa e anota o tempo de entrada. (2) Divide os versos por momentos do poema (as definições, a virada do “Mas”, a pergunta), e não em partes iguais. (3) Distribui os papéis: vozes, quem marca o roteiro no papel, quem opera o som e dá a entrada, quem apresenta à turma a justificativa. (4) Ensaia duas vezes: uma sem a faixa, para acertar pausas e ênfases, e uma com ela, para acertar a entrada e o volume.</p>
+  <p class="note"><strong>Como dividir o soneto no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por momento do poema; solo com eco (uma voz lê, o grupo repete só a palavra-chave, como “É”); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que a letra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais, e os trechos sem versos aparecem na linha do tempo. Na escuta comparada, esses estudantes comparam as escolhas textuais (o que a canção repete, troca e parte, e como termina) a partir da letra, sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Onde o soneto está, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>Luís Vaz de Camões viveu no século XVI (nasceu por volta de 1524 e morreu em Lisboa em 1580). É o autor de <em>Os Lusíadas</em> (1572), a epopeia das navegações portuguesas, e o maior nome da lírica portuguesa do Renascimento.</p>
+  <p>Em vida, Camões publicou <em>Os Lusíadas</em>, mas não os seus poemas líricos. Os sonetos, redondilhas e canções foram reunidos por editores depois da morte do poeta, a partir de cópias, e saíram com o título de <em>Rimas</em> (a primeira edição é de 1595). Cada edição traz pequenas diferenças, e este soneto também tem as suas.</p>
+  <p>O soneto é uma tentativa de definir o amor. Onze versos começam por “É”, e cada um junta coisas que se negam: um fogo que não se vê, uma ferida que não se sente, um contentamento descontente. No último terceto, o poeta para e pergunta: se o amor é tão contrário a si mesmo, como pode criar amizade entre as pessoas?</p>
+  <p>A canção deste kit canta as palavras do soneto, sem trocar nenhuma. O que ela muda é a forma: canta o soneto duas vezes, repete a pergunta e termina voltando ao começo. Por isso o kit pede que se compare o soneto lido com o soneto cantado.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Soneto</span>Poema de catorze versos, em dois quartetos e dois tercetos. Chegou a Portugal no Renascimento, vindo da Itália.</div>
+    <div class="card"><span class="label">Decassílabo</span>Verso de dez sílabas poéticas, contadas até a última tônica. Heroico: tônicas na 6ª e na 10ª.</div>
+    <div class="card"><span class="label">Sinalefa e hiato</span>Sinalefa é a fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “ganha em”, <em>nhaem</em>. Hiato é o contrário: as duas contam separadas, como em “É um”.</div>
+    <div class="card"><span class="label">Paradoxo</span>Afirmação que parece contradizer-se e, mesmo assim, diz algo verdadeiro: “ferida que dói, e não se sente”.</div>
+    <div class="card"><span class="label">Antítese</span>Aproximação de ideias opostas: “contentamento descontente”, “vence” e “vencedor”, “mata” e “lealdade”.</div>
+    <div class="card"><span class="label">Anáfora</span>Repetição de uma palavra no começo de versos seguidos. Aqui, “É”, em onze versos.</div>
+    <div class="card"><span class="label">Hipérbato</span>Inversão da ordem normal da frase: “Mas como causar pode seu favor” por “Mas como pode o seu favor causar”.</div>
+    <div class="card"><span class="label">Pergunta retórica</span>Pergunta que não espera resposta e faz pensar: o verso 14.</div>
+  </div>
+  <h3>Palavras do soneto</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Desatinar</span>Fazer perder o tino, o juízo; enlouquecer.</div>
+    <div class="card"><span class="label">Entre a gente</span>No meio das pessoas.</div>
+    <div class="card"><span class="label">Cuidar</span>Aqui, pensar, julgar: “cuidar que ganha” é pensar que se ganha.</div>
+    <div class="card"><span class="label">Por vontade</span>Por querer, sem ser obrigado.</div>
+    <div class="card"><span class="label">Favor</span>Aqui, a graça, a influência do amor.</div>
+    <div class="card"><span class="label">O mesmo Amor</span>O próprio amor. Com maiúscula, o amor pode ser lido como figura, quase uma personagem.</div>
+  </div>
+  <h3>Universo de Camões</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Classicismo</span>Nome escolar do Renascimento na literatura portuguesa do século XVI: imitação dos clássicos, equilíbrio, formas vindas da Itália.</div>
+    <div class="card"><span class="label">Medida nova</span>O decassílabo e o soneto, trazidos da Itália, em oposição à medida velha das redondilhas, de cinco ou sete sílabas. Camões escreveu nas duas.</div>
+    <div class="card"><span class="label">Rimas</span>Título das edições dos poemas líricos de Camões, publicadas depois da morte dele (1595, 1598 e seguintes).</div>
+    <div class="card"><span class="label">Os Lusíadas</span>Epopeia de Camões, publicada em 1572, sobre a viagem de Vasco da Gama à Índia.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo soneto</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>Copie três versos do soneto em que o amor é duas coisas opostas ao mesmo tempo. Que coisas são essas?</li>
+    <li>Que palavra começa onze versos seguidos? Por que o poeta repete essa palavra?</li>
+    <li>O último verso é uma pergunta. Escreva a pergunta com as próprias palavras.</li>
+    <li>A canção canta o soneto duas vezes. Ouvir a mesma coisa duas vezes muda o que você entende? Dê um exemplo.</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> Escolha três versos dos quartetos e mostre, em cada um, as duas ideias que se negam. Por que um paradoxo pode dizer algo verdadeiro sobre o amor?</li>
+    <li><strong>Leitura cerrada.</strong> O último terceto começa com “Mas”. O que muda nele em relação aos onze versos anteriores?</li>
+    <li>Reescreva em ordem direta os versos 12 e 13 e explique o hipérbato.</li>
+    <li>Os versos 9 a 11 falam de prisão, de servir e de lealdade a quem mata. Que imagem do amor eles constroem?</li>
+    <li>Conte as sílabas dos versos 3 e 14. Onde há fusão de vogais entre palavras e onde há hiato?</li>
+    <li>A canção canta o soneto inteiro duas vezes e repete o verso 14 nas duas. No fim, volta aos versos 1, 2 e 3. Compare o fim do soneto com o fim da canção. O que muda?</li>
+    <li>A energia medida da faixa é mais baixa no fim da segunda vez, a partir de “Nos corações humanos amizade” (4:27). Essa escolha combina com a pergunta do soneto? Argumente com o texto e com a faixa.</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O soneto tenta definir o amor. <strong>a)</strong> Descreva a forma (estrofes, medida dos versos, rimas). <strong>b)</strong> Explique como a anáfora, os paradoxos e a pergunta final constroem o sentido do soneto.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>No verso “É um contentamento descontente”, a figura principal é: (a) a comparação; (b) o paradoxo; (c) a onomatopeia; (d) a personificação; (e) a hipérbole.</li>
+    <li>A palavra repetida no começo de onze versos é um caso de: (a) rima interna; (b) anáfora; (c) aliteração; (d) hipérbato; (e) elipse.</li>
+    <li>No último terceto, o poeta: (a) conclui que o amor não existe; (b) pergunta como algo tão contraditório pode unir as pessoas; (c) responde à pergunta com uma nova definição; (d) pede ao Amor que tenha piedade; (e) volta a repetir os versos do primeiro quarteto.</li>
+    <li>Os versos “É querer estar preso por vontade” e “É ter, com quem nos mata, lealdade” mostram o amor como: (a) liberdade completa; (b) servidão aceita por quem ama; (c) guerra entre dois povos; (d) castigo de Deus; (e) amizade sem desejo.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>Sobre o fim da canção, é correto dizer que: (a) termina no verso 14, como o soneto; (b) termina voltando aos versos 1, 2 e 3, depois de cantar o soneto duas vezes; (c) termina com versos que não estão no soneto; (d) termina com o verso 14 cantado três vezes; (e) termina só com instrumentos, depois de um minuto sem voz.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>Relacione o soneto com a tradição petrarquista de dizer o amor por contrários. O que é próprio do soneto de Camões: a lista, a pergunta final, a medida?</li>
+    <li>A edição de 1666 traz “Amor é um fogo”; as edições escolares, “Amor é fogo”. As duas formas cabem no decassílabo? Que diferença de sentido há entre “um fogo” e “fogo”?</li>
+    <li>Os poemas líricos de Camões foram publicados depois da morte dele, a partir de cópias, e as edições divergem. Que problemas isso cria para quem edita, para quem ensina e para quem canta o soneto? Discuta quem decide o texto.</li>
+    <li>Compare este soneto com outro poema que defina o amor por contrários, em língua portuguesa (por exemplo, “Soneto de fidelidade”, de Vinicius de Moraes, ou uma canção que você conheça). Não pressuponha influência direta: trabalhe com os textos.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, dentro da faixa</h2>
+  <p>Na Aula 3, cada grupo lê o soneto ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo o soneto sobre um trecho sem versos da faixa (a introdução ou o interlúdio; os tempos estão no mapa). Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: o soneto anotado com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, o trecho da faixa) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 12–14)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true"><u>Mas</u> // como cau<u>sar</u> / pode seu fa<u>vor</u> /<br>Nos corações hu<u>ma</u>nos / ami<u>za</u>de, //<br>Se tão con<u>trá</u>rio a si / é o <u>mes</u>mo a<u>mor</u>? ↗</div>
+  <p class="sr">Descrição do exemplo. Verso 12: ênfase em “Mas”, pausa longa, ênfase em “sar” e em “vor”, pausa curta. Verso 13: ênfase em “ma” e em “za”, pausa longa. Verso 14: ênfase em “trá”, pausa curta, ênfase em “mes” e em “mor”, entonação que sobe.</p>
+  <p class="note" style="margin-top:12px">Por quê: a pausa depois de “Mas” marca a virada, depois de onze definições; a pausa longa antes do verso 14 separa a premissa da pergunta; a entonação sobe no fim porque é pergunta, e o soneto não responde. O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o soneto com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Gravação ou roteiro: nenhuma escolha perceptível.</td><td>Gravação ou roteiro: uma escolha perceptível (uma pausa, uma ênfase, o trecho da faixa).</td><td>Gravação ou roteiro: escolhas claras e coerentes entre si, do primeiro ao último verso.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Gravação: mesmo tom e ritmo do começo ao fim. Roteiro: quase sem sinais.</td><td>Gravação: varia a entonação na pontuação (“vontade,”, “lealdade.”) e faz ao menos uma pausa marcada. Roteiro: sinais em parte dos versos.</td><td>Gravação: cumpre as pausas e ênfases planejadas e entra na faixa num ponto escolhido. Roteiro: sinais verso a verso e indicação do trecho da faixa (o tempo exato é opcional).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Parágrafo: opina sem citar.</td><td>Parágrafo: cita um verso.</td><td>Parágrafo: cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Parágrafo: não comenta a versão cantada.</td><td>Parágrafo: aponta uma decisão da canção (repetição, trecho sem versos, final).</td><td>Parágrafo: explica o que a decisão faz com o sentido do soneto e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">A rubrica vale para os dois formatos. Os três primeiros critérios olham a gravação ou o roteiro; os dois últimos olham o parágrafo, que é igual para todos. No roteiro, nenhum critério depende de ouvir a faixa.</p>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O mesmo soneto dito e cantado</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Leitura falada</span><strong>Uma voz, sem música.</strong> A de um estudante ou a do professor.</div>
+    <div class="card"><span class="label">Rock · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>.</div>
+    </div>
+  <p class="note" style="margin-top:14px">Este soneto já foi cantado por outros artistas; o kit não fez uma busca sistemática de gravações e não indica nenhuma. A comparação da Aula 2 é entre a palavra dita e a palavra cantada, com a tabela abaixo (a mesma do guia e da ficha). Se a turma conhecer outra versão, ela entra como terceira coluna.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Leitura falada</th><th>Esta faixa (rock)</th></tr></thead>
+    <tbody>
+      <tr><td>Duração total</td><td></td><td></td></tr>
+      <tr><td>Andamento e ritmo da fala ou do canto</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Versos que repete</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas, trechos sem versos)</td><td></td><td></td></tr>
+      <tr><td>Como diz o “Mas” do verso 12</td><td></td><td></td></tr>
+      <tr><td>Como diz a pergunta do verso 14</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem a leitura falada nem o rock fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Luís de Camões (século XVI). Publicado depois da morte do poeta, nas <em>Rimas</em>. Texto do kit: edição de 1666, com a forma escolar no verso 1. Domínio público.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do soneto, o título da faixa, a divisão em seções, as duas passagens pelo soneto, a repetição do verso 14, o fim nos versos 1 a 3, gênero, direção da voz e seleção entre versões.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. E dizer “Camões escreveu exatamente assim” apaga os editores, que reuniram os poemas depois da morte dele e fizeram escolhas, como a do verso 1. Por isso o kit mostra a fonte do texto e marca a diferença.</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>O poeta e os editores.</strong> Camões não publicou os seus sonetos. As <em>Rimas</em> foram montadas por editores, a partir de cópias, e as edições divergem (“Amor é fogo” ou “Amor é um fogo”?). Quando um editor escolhe uma forma, ele é um pouco autor?</li>
+    <li><strong>A ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o soneto, o gênero, as repetições, o fim e a versão final foi uma pessoa. Que decisões são de quem?</li>
+    <li><strong>A leitura.</strong> Ao ler em voz alta, a turma também escolheu pausas, ênfases e um trecho da faixa. Uma leitura é uma autoria?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP48 (a constituição da literatura brasileira lida com obras do cânone ocidental, “em especial da literatura portuguesa”), EM13LP52 (obras significativas e suas “inserções em movimentos estéticos e culturais”), EM13LP49 (“a manifestação livre e subjetiva do eu lírico diante do mundo nos poemas”), EM13LP50 (relações intertextuais entre obras), EM13LP46, EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas). A BNCC não lista autores nem escolas literárias; o Classicismo português e Camões costumam entrar na 1.ª série do Ensino Médio.</div>
+    <div class="card"><span class="label">Portugal · 10.º ano</span>As Aprendizagens Essenciais de Português do 10.º ano (versão de março de 2026) pedem a leitura da lírica de Camões, nas <em>Rimas</em>: “escolher quatro redondilhas e oito sonetos”. Este soneto pode ser um dos oito. O kit serve a essa leitura e a projetos de leitura e clubes de poesia. O guia e a ficha têm versão em português de Portugal.</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Edição da turma</span>Com as duas formas do verso 1 (“Amor é fogo” e “Amor é um fogo”), a turma decide qual imprimir, justifica por sentido e métrica e escreve uma nota de editor de cinco linhas.</div>
+    <div class="card"><span class="label">Mais uma definição</span>Cada estudante escreve um verso que comece por “É” e defina o amor (ou outra coisa: a amizade, a saudade) por um paradoxo. A turma junta os versos e lê como um soneto coletivo.</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do soneto.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o soneto “Amor é fogo que arde sem se ver”, de Luís de Camões, e a canção deste kit. Use só as fontes do caderno. Explique os paradoxos, a anáfora de “É” e a pergunta do último terceto, e diga o que a canção faz com o soneto: canta-o duas vezes, repete o verso 14 e termina voltando aos versos 1 a 3. Termine lendo o último terceto, sem resumir o sentido dele.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre o soneto verso a verso e, ao lado, o que a canção faz com ele: as duas passagens, o interlúdio entre elas, a repetição do verso 14 e o fim nos versos 1 a 3. Use só as fontes do caderno e mostre os tempos da faixa.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do soneto (métrica, rimas), as figuras (paradoxo, antítese, anáfora, hipérbato, pergunta retórica), o mapa da canção (seções e tempos) e a autoria (poeta, editores e edições, adaptação, ferramenta). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 8 sobre o vocabulário e as figuras do soneto de Camões (desatinar, cuidar, paradoxo, antítese, anáfora, hipérbato, pergunta retórica), 6 sobre métrica e rimas, com versos como exemplo, e 6 sobre as edições do soneto e sobre o que a canção muda na forma. Em cada resposta, indique o verso ou o tempo da faixa.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido dos versos, 3 sobre métrica e rimas e 3 sobre o que a canção faz com o soneto. Depois de cada resposta minha, diga em que verso ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o soneto e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar um soneto de Camões. Quero contar as sílabas poéticas do verso “Se tão contrário a si é o mesmo amor?”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar um soneto de Camões. Faça-me uma pergunta de cada vez sobre o verso “É ferida, que dói, e não se sente” e só comente depois da minha resposta. Quero chegar sozinho ao nome da figura de linguagem e ao efeito dela no soneto. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando um soneto de Camões publicado depois da morte do poeta, a partir de cópias, com diferenças entre as edições, e uma canção feita com uma ferramenta de IA sob direção humana. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (o poeta, os editores, quem adaptou, a ferramenta, quem lê em voz alta), espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <!-- oficina:inicio -->
+  <h3 id="oficina">Oficina de IA · O soneto de cor</h3>
+  <p class="note"><strong>Quando a máquina recita um soneto famoso, de onde vem o texto?</strong> Este soneto está em toda parte: livros, cartazes, sites, canções. Um assistente de IA o “sabe de cor”, porque o leu muitas vezes, em versões diferentes. Nesta oficina, a turma pede o soneto a um assistente, confere verso a verso com a página da edição de 1666 (o texto do kit) e investiga cada diferença. A pergunta é como verificar um texto que todo mundo acha que conhece.</p>
+  <p style="font-size:15px;color:var(--fg2)">Uma aula de 50 minutos · Foco: Diligência · Literatura, Crítica textual, Pesquisa</p>
+  <ol class="regras">
+    <li><strong>5 min.</strong> Sem olhar o kit, cada dupla escreve de memória os quatro primeiros versos do soneto. Guardar.</li>
+    <li><strong>10 min.</strong> Usar o pedido 1 e copiar o soneto que a máquina der. Ainda sem abrir o kit.</li>
+    <li><strong>15 min.</strong> Comparar, verso a verso, três textos: o da dupla, o da máquina e o do kit (seção 2, edição de 1666, com a nota sobre o verso 1). Marcar cada diferença: palavra, ordem, pontuação.</li>
+    <li><strong>10 min.</strong> Usar o pedido 2 com as diferenças encontradas. Anotar no diário de desconfiança o que a máquina afirmou e se dá para conferir no kit.</li>
+    <li><strong>10 min.</strong> Cada dupla escreve uma regra de três linhas para citar um poema num trabalho escolar, e a nota de autoria da atividade.</li>
+  </ol>
+  <div class="cards">
+    <div class="card"><span class="label">1 · De cor</span><div class="pedido" id="ped-of1">Escreva o soneto de Luís de Camões que começa com “Amor é fogo que arde sem se ver”, completo, com a pontuação.</div><button class="copiar" data-copia="ped-of1">Copiar</button></div>
+    <div class="card"><span class="label">2 · De onde veio</span><div class="pedido" id="ped-of2">Comparei o seu texto com a edição das Rimas de 1666 e encontrei estas diferenças: [colar]. Para cada uma, diga se você sabe de que edição vem a sua forma. Se não souber, diga que não sabe. Não invente edições nem páginas.</div><button class="copiar" data-copia="ped-of2">Copiar</button></div>
+    <div class="card"><span class="label">3 · Como citar</span><div class="pedido" id="ped-of3">Explique em seis linhas, para estudantes do Ensino Médio, como citar um poema de domínio público num trabalho: que dados da edição informar e por quê.</div><button class="copiar" data-copia="ped-of3">Copiar</button></div>
+    <div class="card"><span class="label">Nota de autoria</span><p style="margin:8px 0 0">Três linhas no fim da oficina, entregues com o trabalho:</p><ol style="margin:6px 0 0;padding-left:20px"><li><strong>O que foi meu:</strong> o que eu decidi, escrevi ou julguei sem a ferramenta.</li><li><strong>O que foi da ferramenta:</strong> qual ferramenta, e o que ela fez.</li><li><strong>O que eu recusei:</strong> o que a ferramenta propôs e eu não aceitei, e por quê.</li></ol></div>
+  </div>
+  <p class="note" style="margin-top:14px">O roteiro para o professor, o que esperar das respostas da IA e a folha da oficina estão no PDF <a href="oficina-de-ia.pdf" download>Oficina de IA</a>. O método das oficinas e as ferramentas gratuitas para musicar um poema estão em <a href="/na-escola/ia/">IA na escola</a>.</p>
+<!-- oficina:fim -->
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
+<section id="baixar">
+  <div class="label">13 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 3 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 3 páginas</small></a>
+    <a href="oficina-de-ia.pdf" download>Oficina de IA <small>PDF · professor e estudante</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px">
+<a href="notebooklm-amor-e-fogo-que-arde-sem-se-ver.zip" download>Pacote para o NotebookLM <small>ZIP</small>
+</a>
+</div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+// Dados gerados a partir do arquivo de conteúdo. Não edite aqui: edite o conteudo.yaml e rode o gerador.
+const L=[[62.84, 65.71, "Amor é fogo que arde sem se ver;", [["Amor", 62.84], ["é", 63.51], ["fogo", 63.67], ["que", 64.13], ["arde", 64.29], ["sem", 64.67], ["se", 64.95], ["ver;", 65.27]]], [68.1, 71.07, "É ferida que dói e não se sente;", [["É", 68.1], ["ferida", 68.39], ["que", 69.07], ["dói", 69.31], ["e", 69.91], ["não", 70.03], ["se", 70.27], ["sente;", 70.57]]], [73.75, 76.66, "É um contentamento descontente;", [["É", 73.75], ["um", 73.94], ["contentamento", 74.12], ["descontente;", 75.52]]], [76.72, 79.48, "É dor que desatina sem doer;", [["É", 76.72], ["dor", 76.92], ["que", 77.46], ["desatina", 77.66], ["sem", 78.68], ["doer;", 78.92]]], [82.33, 87.59, "É um não querer mais que bem querer;", [["É", 82.33], ["um", 82.47], ["não", 82.59], ["querer", 82.93], ["mais", 83.65], ["que", 83.99], ["bem", 84.19], ["querer;", 84.53]]], [87.65, 93.35, "É um andar solitário entre a gente", null], [93.35, 96.56, "É nunca contentar-se de contente;", [["É", 93.35], ["nunca", 93.94], ["contentar-se", 94.54], ["de", 95.6], ["contente;", 95.78]]], [96.6, 102.15, "É um cuidar que ganha em se perder", null], [102.1, 105.17, "É querer estar preso por vontade;", [["É", 102.1], ["querer", 102.55], ["estar", 103.07], ["preso", 103.63], ["por", 104.15], ["vontade;", 104.37]]], [107.95, 110.49, "É servir a quem vence, o vencedor;", [["É", 107.95], ["servir", 108.23], ["a", 108.77], ["quem", 108.99], ["vence,", 109.21], ["o", 109.65], ["vencedor;", 109.73]]], [113.38, 116.74, "É ter com quem nos mata lealdade.", [["É", 113.38], ["ter", 113.7], ["com", 114.06], ["quem", 114.4], ["nos", 114.64], ["mata", 114.94], ["lealdade.", 115.48]]], [118.9, 122.51, "Mas como causar pode seu favor", [["Mas", 118.9], ["como", 119.8], ["causar", 120.16], ["pode", 120.9], ["seu", 121.45], ["favor", 121.75]]], [125.2, 128.31, "Nos corações humanos amizade,", [["Nos", 125.2], ["corações", 125.61], ["humanos", 126.57], ["amizade,", 127.35]]], [130.95, 135.4, "Se tão contrário a si é o mesmo Amor?", [["Se", 130.95], ["tão", 131.42], ["contrário", 131.8], ["a", 132.98], ["si", 133.08], ["é", 134.08], ["o", 134.2], ["mesmo", 134.34], ["Amor?", 134.88]]], [136.7, 141.05, "Se tão contrário a si é o mesmo Amor?", [["Se", 136.7], ["tão", 137.18], ["contrário", 137.54], ["a", 138.76], ["si", 139.56], ["é", 139.68], ["o", 139.88], ["mesmo", 140.1], ["Amor?", 140.57]]], [202.1, 205.15, "Amor é fogo que arde sem se ver;", [["Amor", 202.1], ["é", 202.73], ["fogo", 202.91], ["que", 203.41], ["arde", 203.57], ["sem", 204.07], ["se", 204.39], ["ver;", 204.69]]], [207.65, 210.78, "É ferida que dói e não se sente;", [["É", 207.65], ["ferida", 207.99], ["que", 208.72], ["dói", 208.98], ["e", 209.42], ["não", 209.56], ["se", 209.88], ["sente;", 210.1]]], [213.25, 216.66, "É um contentamento descontente;", [["É", 213.25], ["um", 213.92], ["contentamento", 214.2], ["descontente;", 215.48]]], [216.7, 219.31, "É dor que desatina sem doer;", [["É", 216.7], ["dor", 216.96], ["que", 217.34], ["desatina", 217.54], ["sem", 218.43], ["doer;", 218.87]]], [221.9, 225.23, "É um não querer mais que bem querer;", [["É", 221.9], ["um", 222.59], ["não", 222.91], ["querer", 223.31], ["mais", 224.05], ["que", 224.43], ["bem", 224.63], ["querer;", 224.83]]], [228.15, 234.15, "É um andar solitário entre a gente", null], [234.2, 237.69, "É nunca contentar-se de contente;", [["É", 234.2], ["nunca", 234.58], ["contentar-se", 235.36], ["de", 236.48], ["contente;", 236.84]]], [237.68, 243.4, "É um cuidar que ganha em se perder", null], [243.55, 246.82, "É querer estar preso por vontade;", [["É", 243.55], ["querer", 244.03], ["estar", 244.55], ["preso", 245.17], ["por", 245.57], ["vontade;", 245.93]]], [249.8, 252.56, "É servir a quem vence, o vencedor;", [["É", 249.8], ["servir", 250.06], ["a", 250.58], ["quem", 250.84], ["vence,", 251.24], ["o", 251.74], ["vencedor;", 251.82]]], [255.54, 258.95, "É ter com quem nos mata lealdade.", [["É", 255.54], ["ter", 255.82], ["com", 256.2], ["quem", 256.41], ["nos", 256.61], ["mata", 256.93], ["lealdade.", 257.71]]], [261.2, 264.71, "Mas como causar pode seu favor", [["Mas", 261.2], ["como", 261.85], ["causar", 262.41], ["pode", 263.37], ["seu", 263.93], ["favor", 264.27]]], [267.5, 271.16, "Nos corações humanos amizade,", [["Nos", 267.5], ["corações", 267.94], ["humanos", 269.0], ["amizade,", 269.98]]], [273.95, 278.53, "Se tão contrário a si é o mesmo Amor?", [["Se", 273.95], ["tão", 274.44], ["contrário", 274.84], ["a", 276.03], ["si", 276.19], ["é", 277.23], ["o", 277.33], ["mesmo", 277.51], ["Amor?", 278.07]]], [278.65, 286.16, "Se tão contrário a si é o mesmo Amor?", [["Se", 278.65], ["tão", 278.83], ["contrário", 279.05], ["a", 282.93], ["si", 283.77], ["é", 284.81], ["o", 284.93], ["mesmo", 285.09], ["Amor?", 285.7]]], [293.98, 297.29, "Amor é fogo que arde sem se ver;", [["Amor", 293.98], ["é", 294.76], ["fogo", 294.98], ["que", 295.59], ["arde", 295.83], ["sem", 296.29], ["se", 296.67], ["ver;", 296.99]]], [299.75, 303.27, "É ferida que dói e não se sente;", [["É", 299.75], ["ferida", 300.33], ["que", 301.13], ["dói", 301.37], ["e", 301.97], ["não", 302.13], ["se", 302.45], ["sente;", 302.75]]], [306.15, 309.3, "É um contentamento descontente", [["É", 306.15], ["um", 306.36], ["contentamento", 306.58], ["descontente", 308.14]]]];
+const POEM=["Amor é fogo, que arde sem se ver,", "É ferida, que dói, e não se sente,", "É um contentamento descontente,", "É dor, que desatina sem doer.", "É um não querer mais, que bem querer,", "É um andar solitário entre a gente,", "É nunca contentar-se de contente,", "É um cuidar, que ganha em se perder.", "É querer estar preso por vontade,", "É servir a quem vence o vencedor,", "É ter, com quem nos mata, lealdade.", "Mas como causar pode seu favor", "Nos corações humanos amizade,", "Se tão contrário a si é o mesmo amor?"];
+const FIRST=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+const VERSE=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 13, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 13, 0, 1, 2];
+const STANZAS=[[0, 4], [4, 8], [8, 11], [11, 14]];
+const SCAN=["A · mo · ré · <b>fo</b> · go · <b>quear</b> · de · sem · se · <b>ver</b>", "É · fe · ri · da · que · <b>dói</b> · e · <b>não</b> · se · <b>sen</b>·te", "É · um · con · ten · ta · <b>men</b> · to · des · con · <b>ten</b>·te", "É · <b>dor</b> · que · de · sa · <b>ti</b> · na · sem · do · <b>er</b>", "É · um · <b>não</b> · que · rer · <b>mais</b> · que · bem · que · <b>rer</b>", "É · um · an · <b>dar</b> · so · li · tá · rioen · trea · <b>gen</b>·te", "É · <b>nun</b> · ca · con · ten · <b>tar</b> · se · de · con · <b>ten</b>·te", "É · um · cui · <b>dar</b> · que · <b>ga</b> · nhaem · se · per · <b>der</b>", "É · que · rer · es · tar · <b>pre</b> · so · por · von · <b>ta</b>·de", "É · ser · vi · ra · quem · <b>ven</b> · ceo · ven · ce · <b>dor</b>", "É · <b>ter</b> · com · quem · nos · <b>ma</b> · ta · le · al · <b>da</b>·de", "Mas · <b>co</b> · mo · cau · sar · <b>po</b> · de · seu · fa · <b>vor</b>", "Nos · co · ra · <b>ções</b> · hu · <b>ma</b> · no · sa · mi · <b>za</b>·de", "Se · tão · con · <b>trá</b> · rioa · <b>si</b> · éo · mes · moa · <b>mor</b>"];
+const NSIL=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];
+const MAP=[[0, "Introdução", "Só instrumentos, antes do primeiro verso (1 min 2 s). A energia sobe até perto do máximo (0:50)."], [62.84, "Verso", "Os dois quartetos (versos 1–8), as oito primeiras definições. Logo depois de “Amor é fogo que arde sem se ver”, a energia cai (1:05)."], [102.1, "Ponte", "Os dois tercetos sem o último verso (9–13): as três últimas definições e o “Mas” que vira o soneto."], [130.95, "Refrão", "O verso 14, a pergunta, cantado duas vezes (2:10 e 2:16)."], [141.05, "Interlúdio", "Cerca de 1 min sem versos, com o ponto de maior energia da faixa (2:25)."], [202.1, "Verso", "O soneto inteiro outra vez: os quartetos (versos 1–8)."], [243.55, "Ponte", "Versos 9–13 outra vez. Em “Nos corações humanos amizade” (4:27), a energia cai, e fica mais baixa até o fim."], [273.95, "Refrão", "O verso 14 duas vezes (4:33 e 4:38), com menos energia que na primeira vez."], [293.98, "Final", "A voz volta ao começo: versos 1, 2 e 3 (4:53 a 5:09). A faixa acaba logo depois de “descontente”."]];
+const SECS=MAP.map(m=>[m[0],m[1]]);
+const DUR=309.6;
+const COLORS={"Introdução": "var(--line)", "Verso": "#7A5A22", "Refrão": "#C9A66B", "Pré-refrão": "#a8874f", "Ponte": "#6b5a7e", "Interlúdio": "var(--bg2)", "Clímax": "#9c3d2e", "Final": "#4a4252", "Coda": "var(--line)"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+const $=id=>document.getElementById(id);
+// linha medida só no verso inteiro: acende de uma vez
+const WORDS=L.map(l=>l[3]||[[l[2],l[0]]]);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of WORDS[i]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0&&VERSE[shown]!==null){const v=document.querySelector('.verse[data-i="'+VERSE[shown]+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;WORDS[shown].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=Math.max(0,t);tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+// poema
+const poem=$("poem");
+for(const [a,b] of STANZAS){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=a;k<b;k++){
+    const t0=FIRST[k]===null?null:L[FIRST[k]][0];
+    const bt=document.createElement("button");bt.className="verse";bt.dataset.i=k;
+    bt.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+POEM[k]+'</span><span class="scan">'+SCAN[k]+'  <span style="color:var(--fg2)">('+NSIL[k]+')</span></span><span class="ts">'+(t0===null?"":fmt(t0))+'</span>';
+    if(t0!==null)bt.onclick=()=>seek(t0-0.6);
+    d.appendChild(bt);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// mapa
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+MAP.forEach(([s,name],k)=>{const e=k+1<MAP.length?MAP[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;if(name==="Interlúdio")d.style.boxShadow="inset 0 0 0 1px var(--line)";tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+(name==="Interlúdio"?";box-shadow:inset 0 0 0 1px var(--line)":"")+'"></i>'+name+'</span>')}});
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// perguntas
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
+tick();
+</script>
+
+</body>
+</html>
