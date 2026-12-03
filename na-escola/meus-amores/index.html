@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meus Amores · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: o poema em que Luiz Gama canta a beleza de uma mulher negra, em diálogo com Camões, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="Meus Amores · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: o poema em que Luiz Gama canta a beleza de uma mulher negra, em diálogo com Camões, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/meus-amores/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+/* celular (igual às páginas publicadas) */
+.vol{flex-wrap:wrap;row-gap:8px}
+@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* estudar com IA */
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px">
+<a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+</p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 17</div>
+  <h1>Meus Amores</h1>
+  <p class="sub">Um poema de Luiz Gama (São Paulo, 1865), incluído nas <em>Primeiras Trovas Burlescas de Getulino</em>, lido em canção. Para ouvir, contar, comparar e discutir o que há dentro de um poema cantado. Faixa do álbum <em>Alucinália</em>.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, com a letra no tempo</h2>
+  <p>As linhas acendem, uma de cada vez, quando são cantadas. A faixa tem 5 min 14 s, e a voz só entra depois de um minuto. A canção não canta o poema inteiro: de catorze quadras, canta quatro, e faz da primeira um refrão. Compare cada linha cantada com o verso do poema (seção 2).</p>
+  <div class="player">
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="313" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 5:13</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">Em rubentes granadas embutidas</div>
+    </div>
+    <div class="k-note">Tempos da letra sincronizada da faixa, verso a verso: cada linha acende inteira quando começa a ser cantada. Esta faixa não tem medição palavra a palavra. A canção canta 16 dos 56 versos do poema: as quadras 2, 3, 1 e 7, nessa ordem, e de novo a quadra 1. Nas quatro linhas da quadra 7, o texto mostrado é o do poema, e não o da letra publicada da faixa, que traz erros de transcrição (ver a nota “Texto e letra”, na seção 2).</div>
+  </div>
+  <p class="note" style="margin-top:14px">Este kit traz só a canção completa. Não há trilhas separadas de voz e de base: a leitura da turma usa os trechos sem versos da própria faixa.</p>
+  <p class="note" style="margin-top:14px">O poema é erótico, e a canção canta a quadra 7, em que o desejo é dito sem rodeios. O kit é pensado para o Ensino Médio. Leia o poema inteiro antes de levá-lo à turma.</p>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>Cinquenta e seis versos para uma mulher cor da noite</h2>
+  <p>Toque um verso para ouvi-lo cantado, quando a canção o canta. Ligue a métrica para ver a contagem de sílabas poéticas: todos os versos têm dez. São catorze quadras de decassílabos em que só o segundo e o quarto verso rimam. O poema abre com uma epígrafe de Camões: “Pretidão de amor, / Tão leda a figura / Que a neve lhe jura, / Que mudara a cor.”</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note">Na métrica, as sílabas contam-se até a última tônica, e vogais vizinhas entre palavras fundem-se numa só sílaba (sinalefa, ou elisão quando uma das vogais cai): “de estrelas” vira <em>dees</em>, “boca é” vira <em>caé</em>, “lírio abrindo a” vira <em>rioa-brin-doa</em>, “transponha a eternidade” junta três vogais em <em>nhaae</em>.</p>
+  <p class="note">Em negrito estão as sílabas tônicas que sustentam o verso. Dos 56 versos, 54 são decassílabos heroicos, com tônica na 6ª e na 10ª sílaba. Os versos 7 e 8 são sáficos, com tônicas na 4ª, na 8ª e na 10ª: são os dois versos do orvalho sobre a rosa.</p>
+  <p class="note">Três versos pedem um ajuste de leitura para chegar a dez sílabas, o que era comum na poesia metrificada. No verso 8, “pétalas” lê-se em duas sílabas (<em>pét'las</em>); lido com três, o verso tem onze. No verso 37, “para amá-la” lê-se “pra amá-la”. No verso 16, o nome “Cineras” (na edição, “Cyneras”, sem acento) tem de soar como paroxítona, <em>ci-NE-ras</em>, para a tônica cair na 6ª sílaba. O verso 27 é o único que termina em proparoxítona (“rompe-lhe”): conta-se até “rom”, e sobram duas sílabas.</p>
+  <p class="note">Rimas: em cada quadra, só o segundo e o quarto verso rimam (rutilantes e cintilantes, langor e olor, vaza e brasa); o primeiro e o terceiro ficam soltos. Na quadra 2, a rima é imperfeita: “mimosas” e “rosa”.</p>
+  <p class="note">Na canção, a melodia às vezes alonga ou junta sílabas de outro jeito. A métrica acima é a do poema lido; comparar as duas é parte da atividade.</p>
+  <p class="note"><strong>Texto e letra.</strong> O texto acima segue a 3.ª edição das <em>Primeiras Trovas Burlescas</em> (São Paulo, 1904, páginas 160 a 162), com a grafia atualizada e a pontuação mantida. A canção canta as quadras 2, 3, 1, 7 e outra vez a 1, sem mudar as palavras, salvo uma: no verso 3, a edição de 1904 traz “São formosa crioula”, e a canção canta “Tão formosa crioula”, forma que também aparece na transcrição do poema feita por Vagner Camilo (2022). As quadras 4, 5, 6 e 9 a 14 não são cantadas. A letra publicada da faixa traz, na quadra 7, palavras que não são do poema (“que a encontrasse”, “o são siso”, “como são as brasas”): duas transcrições automáticas da voz ouvem ali as palavras do poema, ou muito perto delas, e por isso o karaokê mostra o texto do poema. Essa leitura não foi conferida por escuta humana para este kit.</p>
+  <p class="label" style="margin-top:18px">Luiz Gama · <em style="text-transform:none;letter-spacing:.05em">Primeiras Trovas Burlescas</em>, 3.ª ed., 1904 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o poema</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>O refrão já estava no poema.</strong> Luiz Gama repete a primeira quadra, inteira, como oitava quadra: o poema já tem uma espécie de refrão. A canção aproveita isso, mas muda o lugar: começa pelos dentes (quadra 2) e só diz “Meus amores são lindos” aos 2:20, depois de mais de dois minutos de música. O que muda quando o retrato começa por um detalhe e só depois mostra o todo?</p>
+  <p><strong>O que ficou de fora.</strong> A canção salta o colo, a cintura, os seios, a voz e as pernas (quadras 4 a 6) e passa da boca ao efeito em quem vê (quadra 7). E não canta nada da segunda metade: os pés, o exagero dos séculos e dos deuses, o vento e a fragata, a morte e o convite final (“Tu feita em fogareiro, eu feito em brasa”). O poema termina num pedido feito a ela; a canção termina num nome, “Tétis negra”. É o mesmo poema?</p>
+  <p><strong>Uma letra de diferença.</strong> A edição de 1904 imprime “São formosa crioula”; a canção canta “Tão formosa crioula”, como está em outra transcrição do poema. “São” liga a frase a “Meus amores”; “Tão” faz dela um elogio em exclamação. Um poema antigo chega até nós por edições, e as edições divergem. Qual das duas formas a turma escolheria, e por quê?</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma explica, com versos e momentos da faixa, como uma leitura cantada interpreta o poema, e produz a sua. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O poema</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar a faixa de 2:20 a 2:46, sem mostrar o texto. Pergunta única: a que a voz compara a pessoa amada? Que palavras mostram isso?</span></li>
+    <li><span class="min">5–22 min</span><span><strong>Leitura e contagem.</strong> Sete estudantes leem, duas quadras cada um. Com o glossário (seção 5) à mão, ligar “Ouvir a métrica” e contar juntos só dois versos, o 1 e o 56.</span></li>
+    <li><span class="min">22–43 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): o percurso do retrato pelas quadras 1 a 9 e o que o poema faz com a epígrafe de Camões. Correção oral.</span></li>
+    <li><span class="min">43–50 min</span><span><strong>Fecho.</strong> Voltar à pergunta inicial: cada dupla responde em uma frase, agora com um verso. Passar a tarefa de casa: o esquema de rimas (as letras recomeçam a cada quadra) e as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–8 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha e o esquema de rimas (estão no guia). Discutir só a alternativa tentadora: a (a) da questão 1.</span></li>
+    <li><span class="min">8–30 min</span><span><strong>Canção com o mapa.</strong> Ouvir a faixa de 1:02 a 5:02, com o poema na tela (4 min). Marcar, no poema, as quadras que a canção canta, as que salta e o que repete (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre a canção (seção 6).</span></li>
+    <li><span class="min">30–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: uma leitura falada de seis quadras do poema e esta faixa (seção 8). Preencher a tabela da ficha. A leitura falada pode ser a de um estudante ou a do professor.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco. Cada grupo escolhe as quadras que vai ler e o trecho sem versos em que vai entrar, e começa a marcação do roteiro: ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–15 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a faixa ou com fones. Um grupo por vez testa a entrada na caixa de som, no trecho escolhido.</span></li>
+    <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê as suas quadras ao vivo sobre o trecho escolhido, em cerca de um minuto. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">35–50 min</span><span><strong>De quem é esta voz?</strong> Debate de autoria com o apoio da seção 9: o poema é de Luiz Gama, que o assinou como Getulino e o abriu com versos de Camões; a escolha das quadras cantadas é da adaptação; a voz e a música foram geradas com uma ferramenta de IA sob direção humana; a leitura é da turma. Quem é autor de cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use o MP3 e os PDFs da seção 13.</p>
+  <p class="note"><strong>Protocolo de leitura em grupo.</strong> Quatro passos, com um papel para cada pessoa. (1) O grupo escolhe o trecho da faixa e anota o tempo de entrada. (2) Divide os versos por momentos do poema (o retrato, o efeito em quem vê, o desejo impossível e o convite), e não em partes iguais. (3) Distribui os papéis: vozes, quem marca o roteiro no papel, quem opera o som e dá a entrada, quem apresenta à turma a justificativa. (4) Ensaia duas vezes: uma sem a faixa, para acertar pausas e ênfases, e uma com ela, para acertar a entrada e o volume.</p>
+  <p class="note"><strong>Como dividir o poema no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por momento do poema; solo com eco (uma voz lê, o grupo repete só a palavra-chave, como “Meus amores são lindos” ou “cor da noite”); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que a letra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais, e os trechos sem versos aparecem na linha do tempo. Na escuta comparada, esses estudantes comparam as escolhas textuais (o que a canção repete, troca e parte, e como termina) a partir da letra, sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Quem escreveu o poema, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>Luiz Gonzaga Pinto da Gama nasceu em Salvador, na Bahia, em 21 de junho de 1830. O que se sabe da sua infância vem de uma carta que ele escreveu em 1880 ao amigo Lúcio de Mendonça. Ali conta que era filho de Luiza Mahin, africana livre, e de um fidalgo de origem portuguesa, cujo nome não diz; que nasceu livre; e que, aos dez anos, foi vendido como escravo pelo próprio pai. Levado para São Paulo, aprendeu a ler aos dezessete anos e, em 1848, conseguiu provar que era livre. As fontes dessas afirmações estão no guia do professor.</p>
+  <p>Em 1859, publicou em São Paulo as <em>Primeiras Trovas Burlescas de Getulino</em>, livro de sátiras em verso que teve segunda edição em 1861. Escreveu em jornais e, sem diploma, atuou nos tribunais como rábula (advogado prático): defendia pessoas escravizadas ilegalmente e, pela sua própria conta, ajudou a libertar mais de quinhentas. Morreu em São Paulo, em 24 de agosto de 1882, seis anos antes da abolição.</p>
+  <p>“Meus amores” saiu em 3 de setembro de 1865 no <em>Diabo Coxo</em>, jornal ilustrado e satírico de São Paulo, com a assinatura Getulino, o nome de poeta de Gama. O nome aponta para a África: vem de Getúlia, antiga região do norte do continente. O poema não entrou nos livros que ele publicou em vida; foi incluído na terceira edição das <em>Trovas</em>, em 1904, depois da sua morte.</p>
+  <p>O livro de Gama é de sátiras, mas este poema é um elogio: um homem negro canta, com desejo declarado, a beleza de uma mulher negra. O riso que há nele recai sobre o próprio apaixonado, que perde o juízo, quer comer a terra em que ela pisa e sonha virar vento. Na poesia brasileira daquele tempo, a mulher amada era quase sempre branca, de “neve” e “marfim”. Gama põe no lugar a noite, o ébano, a “Tétis negra”.</p>
+  <p>A palavra “crioula”, no século XIX, designava a pessoa negra nascida no Brasil, por oposição à nascida na África. Não era, no poema, um insulto: vem junto de “formosa”. Hoje, dita a uma pessoa, a palavra pode ofender. Em aula, ela é lida como está, com essa explicação.</p>
+  <p>A epígrafe é de Luís de Camões, das endechas “a Bárbara escrava” (“Aquela cativa / que me tem cativo”), em que o poeta português, no século XVI, louva a beleza de uma mulher escravizada, de pele escura. Gama cita o poema e responde a ele três séculos depois, do outro lado: quem fala agora é um poeta negro, e a mulher não é chamada de cativa.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Quadra</span>Estrofe de quatro versos. Aqui são catorze, e em cada uma só o segundo e o quarto verso rimam.</div>
+    <div class="card"><span class="label">Decassílabo</span>Verso de dez sílabas poéticas, contadas até a última tônica. Heroico: tônicas na 6ª e na 10ª. Sáfico: tônicas na 4ª, na 8ª e na 10ª. O poema é quase todo heroico.</div>
+    <div class="card"><span class="label">Sinalefa (ou elisão)</span>Sinalefa é a fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “boca é”, <em>caé</em>. Elisão é a queda de uma vogal átona nesse encontro. Na contagem, o efeito é o mesmo.</div>
+    <div class="card"><span class="label">Epígrafe</span>Citação posta antes de um texto. Aqui, quatro versos de Camões. A epígrafe diz com quem o poema conversa.</div>
+    <div class="card"><span class="label">Retrato (blasão)</span>Poema que descreve a pessoa amada parte por parte, em geral de cima para baixo: olhos, dentes, boca, colo. É uma forma antiga da poesia amorosa, e o poema a segue e a leva mais longe do que o costume permitia.</div>
+    <div class="card"><span class="label">Hipérbole</span>Exagero: “São minguados os séculos para amá-la”; nem o coração de Marte nem a alma de Jove bastariam.</div>
+    <div class="card"><span class="label">Metáfora</span>Dizer uma coisa por outra: os dentes são “pérolas”, as gengivas são “rubentes granadas”, os olhos são “dois astros”, a boca é “roxo lírio”.</div>
+    <div class="card"><span class="label">Burlesco</span>Modo cômico que mistura o elevado e o rasteiro. No poema, deuses e astros convivem com chinelas, colher e fogareiro.</div>
+  </div>
+  <h3>Palavras do poema</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Recamada · rutilantes</span>“Recamada” é bordada, coberta de enfeites. “Rutilantes” é que brilham muito. A noite é um tecido bordado de estrelas.</div>
+    <div class="card"><span class="label">Rubentes granadas</span>“Rubentes” é vermelhas. “Granada” é uma pedra vermelha (e também a romã). São as gengivas, em que os dentes, “pérolas”, estão embutidos.</div>
+    <div class="card"><span class="label">Perluxa · langor</span>Os dicionários dão “perluxo” como presumido, afetado, cheio de luxo. “Langor” é moleza, lentidão: ela move os braços devagar, sabendo que é vista.</div>
+    <div class="card"><span class="label">Olor · quebros</span>“Olor” é perfume. “Quebros” são requebros, o movimento da cintura.</div>
+    <div class="card"><span class="label">Núbia trunfa</span>“Trunfa” é turbante, toucado. “Núbia” é da Núbia, região da África: um turbante africano.</div>
+    <div class="card"><span class="label">Anáguas · cambraias</span>“Anáguas” são saias de baixo. “Cambraia” é um tecido fino de algodão ou linho, usado na roupa de baixo. “Espaneja” é sacode.</div>
+    <div class="card"><span class="label">Para · siso · bragas</span>“Para” é verbo: o mortal que a encontra detém-se. “Siso” é juízo; “bento siso”, santo juízo. “Bragas” são calças, calções antigos.</div>
+    <div class="card"><span class="label">Fragata · velame · velacho</span>Palavras de navio. “Fragata” é um navio de guerra a vela; “bojuda”, de casco largo. “Velame” é o conjunto das velas. “Velacho” é uma vela do mastro da frente. “Pavilhão” é a bandeira.</div>
+    <div class="card"><span class="label">Bolsar · rojar</span>“Bolsar” é encher a vela, fazê-la formar bolsa. “Rojar” é arrastar-se. O vento enche a vela, brame na proa e arrasta-se pela popa.</div>
+    <div class="card"><span class="label">Sandice · campa · aras</span>“Sandice” é tolice. “Campa” é túmulo. “Aras” são altares. “Fazer vaza” é ganhar a rodada no jogo de cartas: o amor não ganha nada depois da morte.</div>
+  </div>
+  <h3>Mitologia e universo de Luiz Gama</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Tétis</span>Divindade do mar na mitologia grega. Em <em>Os Lusíadas</em>, de Camões, é Tétis quem recebe Vasco da Gama na Ilha dos Amores. “Tétis negra” põe uma mulher negra no lugar da deusa.</div>
+    <div class="card"><span class="label">Vênus · Cupido</span>Vênus é a deusa romana do amor e da beleza; no poema, ela morre de inveja. Cupido é o deus do desejo; os seus altares (“aras”) são o lugar do amor.</div>
+    <div class="card"><span class="label">Filha de Cineras</span>Mirra, filha de Cíniras, figura da mitologia grega. A edição de 1904 escreve “Cyneras”.</div>
+    <div class="card"><span class="label">Marte · Jove · Euros · Uranus</span>Marte é o deus da guerra. Jove é Júpiter, o maior dos deuses romanos. Os Euros são ventos do leste. Urano é o Céu, antepassado dos deuses.</div>
+    <div class="card"><span class="label">Getulino</span>Nome com que Luiz Gama assinava os seus versos. Vem de Getúlia, antiga região do norte da África.</div>
+    <div class="card"><span class="label">Diabo Coxo</span>Jornal ilustrado e satírico publicado em São Paulo em 1864 e 1865. O poema saiu ali em 3 de setembro de 1865.</div>
+    <div class="card"><span class="label">Crioula</span>No século XIX, a pessoa negra nascida no Brasil. No poema, vem com “formosa”. Hoje, dita a uma pessoa, a palavra pode ofender.</div>
+    <div class="card"><span class="label">Endechas a Bárbara</span>Poema de Luís de Camões (século XVI) que louva a beleza de uma mulher escravizada: “Aquela cativa / que me tem cativo”. É de lá que vem a epígrafe.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo poema</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>Liste as partes do corpo e os enfeites que o poema descreve nas quadras 1 a 3, e diga a que cada um é comparado.</li>
+    <li>Em cada quadra, só dois versos rimam. Encontre as rimas das quadras 1, 3 e 14.</li>
+    <li>O poema repete uma quadra inteira. Qual? Onde ela volta? Explique com as suas palavras para que serve essa repetição.</li>
+    <li>A canção começa por “Em rubentes granadas embutidas” e só depois canta “Meus amores são lindos”. Compare com a ordem do poema: o que mudou? O que quem ouve fica sem saber no começo?</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> As quadras 1 a 9 fazem um retrato por partes. Descreva o percurso do olhar, quadra a quadra, e diga em que ponto o poema para de descrever o corpo para falar de quem o vê.</li>
+    <li><strong>Leitura cerrada.</strong> A epígrafe de Camões diz que a “pretidão” é tão bela que a neve quereria mudar de cor. Identifique, no poema de Luiz Gama, as imagens de cor e de luz, e explique o que o poema faz com a ideia da epígrafe.</li>
+    <li>Na quadra 7 e na quadra 9, o poema ri. Diga de quem ele ri e com que palavras, e explique por que isso não diminui a mulher descrita.</li>
+    <li>Conte as sílabas dos versos 1 e 56. Marque as tônicas e relacione o ritmo do verso 56 com o que ele diz.</li>
+    <li>Nas quadras 11 e 12, o eu lírico imagina o que gostaria de ser depois de morto. Explique a imagem e diga que palavras a constroem.</li>
+    <li>A canção canta as quadras 2, 3, 1 e 7 e não canta nenhuma das seis últimas. Essa escolha muda o modo de entender o poema? Argumente com o texto e com a faixa.</li>
+    <li>O poema celebra a beleza de uma mulher negra numa época em que a poesia quase só louvava mulheres brancas. Ao mesmo tempo, descreve um corpo, parte por parte, e a mulher não diz uma palavra. Discuta as duas coisas, com versos.</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O poema passa do retrato de uma mulher a uma conclusão sobre o amor e a morte. <strong>a)</strong> Identifique o metro e o esquema de rimas. <strong>b)</strong> Explique como as catorze quadras distribuem o retrato, o efeito em quem vê, o desejo impossível e a conclusão, e que papel tem a repetição da primeira quadra.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>Na primeira quadra, a mulher amada é comparada: (a) à noite, que esconde e apaga a sua beleza; (b) a uma noite coberta de estrelas brilhantes, e os olhos, a dois astros; (c) à neve, que queria mudar de cor; (d) a uma fragata de casco largo; (e) à Lua cheia, que ilumina o mar.</li>
+    <li>Na quadra 7 (“Santo embora, o mortal que a encontra para”), o poema diz que: (a) a mulher é perigosa e deve ser evitada; (b) só os santos resistem à beleza dela; (c) qualquer homem que a encontra, mesmo um santo, perde o juízo de desejo; (d) ela vive num lugar parecido com o Paraíso; (e) Adão foi o primeiro a vê-la.</li>
+    <li>Sobre a forma, é correto dizer que o poema tem: (a) catorze quadras de versos de dez sílabas, em que só o segundo e o quarto verso rimam; (b) catorze versos, como um soneto; (c) catorze quadras de versos de sete sílabas, com rimas cruzadas (ABAB); (d) versos livres, sem medida e sem rima; (e) catorze quadras de versos de dez sílabas, todas com a mesma rima.</li>
+    <li>Nas duas últimas quadras, o eu lírico conclui que: (a) o amor verdadeiro continua depois da morte; (b) é melhor desistir de um amor impossível; (c) os deuses castigam quem ama demais; (d) como o amor não passa da morte, deve ser vivido agora; (e) a mulher amada já morreu.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>Em relação ao poema, a canção: (a) canta as catorze quadras, na ordem do livro; (b) canta quatro quadras (2, 3, 1 e 7), faz da primeira um refrão e não canta nenhuma das seis últimas; (c) canta só a primeira quadra, várias vezes; (d) canta a epígrafe de Camões no começo e no fim; (e) mantém intacto o sentido, porque escolher o que cantar não interfere na interpretação.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>Vagner Camilo (2022) lê “Meus amores” como uma resposta às “Endechas a Bárbara escrava”, de Camões, que subverte a convenção petrarquista de modo mais radical do que o poema camoniano. Compare os dois textos: quem fala, a quem, de que posição, e o que cada um faz com o retrato da amada.</li>
+    <li>O poema saiu num jornal satírico e foi incluído num livro de “trovas burlescas”, mas Camilo sustenta que não é uma sátira. Discuta a classificação: o que há de cômico no poema, sobre quem recai o riso e que consequência isso tem para a leitura do retrato.</li>
+    <li>Analise a escansão: a regularidade do decassílabo heroico, os dois sáficos da quadra 2 e os três versos que pedem ajuste (8, 16 e 37). O que essas irregularidades dizem sobre o modo de composição e de transmissão do texto (jornal, edição póstuma)?</li>
+    <li>Uma canção que canta quatro de catorze quadras e faz da primeira um refrão é tradução intersemiótica, adaptação ou um texto novo? Fundamente e discuta quem ocupa a função de autor em cada camada da faixa.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, dentro da faixa</h2>
+  <p>Na Aula 3, cada grupo lê o poema ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo o poema sobre um trecho sem versos da faixa (a introdução ou um dos interlúdios; os tempos estão no mapa). Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: o poema anotado com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, o trecho da faixa) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 53–56)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true">Mas <u>já</u> que o fado iníquo / não con<u>sen</u>te, ↗<br>Que amor, / além da <u>cam</u>pa, / faça <u>va</u>za, ↘ //<br>Or<u>ne</u>mos de Cupido as santas <u>a</u>ras, ↗ /<br><u>Tu</u> feita em foga<u>rei</u>ro, // <u>eu</u> feito em <u>bra</u>sa. ↘ //</div>
+  <p class="sr">Descrição do exemplo. Verso 53: ênfase em “já”, pausa curta depois de “iníquo”, ênfase na sílaba “sen” de “consente”, entonação que sobe. Verso 54: pausas curtas depois de “amor” e de “campa”, ênfase em “campa” e em “vaza”, entonação que desce, pausa longa. Verso 55: ênfase na sílaba “ne” de “Ornemos” e em “aras”, entonação que sobe, pausa curta. Verso 56: ênfase em “Tu” e na sílaba “rei” de “fogareiro”, pausa longa, ênfase em “eu” e em “brasa”, entonação que desce, pausa longa.</p>
+  <p class="note" style="margin-top:12px">Por quê: “já” leva ênfase porque a quadra é uma conclusão (já que é assim, então...); a pausa longa depois de “vaza” separa a razão do convite; no último verso, a pausa longa no meio deixa ouvir as duas metades iguais, “Tu” de um lado e “eu” do outro. O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o poema com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Gravação ou roteiro: nenhuma escolha perceptível.</td><td>Gravação ou roteiro: uma escolha perceptível (uma pausa, uma ênfase, o trecho da faixa).</td><td>Gravação ou roteiro: escolhas claras e coerentes entre si, do primeiro ao último verso.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Gravação: mesmo tom e ritmo do começo ao fim. Roteiro: quase sem sinais.</td><td>Gravação: varia a entonação na pontuação (“rutilantes;”, “contar.”) e faz ao menos uma pausa marcada. Roteiro: sinais em parte dos versos.</td><td>Gravação: cumpre as pausas e ênfases planejadas e entra na faixa num ponto escolhido. Roteiro: sinais verso a verso e indicação do trecho da faixa (o tempo exato é opcional).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Parágrafo: opina sem citar.</td><td>Parágrafo: cita um verso.</td><td>Parágrafo: cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Parágrafo: não comenta a versão cantada.</td><td>Parágrafo: aponta uma decisão da canção (repetição, trecho sem versos, final).</td><td>Parágrafo: explica o que a decisão faz com o sentido do poema e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">A rubrica vale para os dois formatos. Os três primeiros critérios olham a gravação ou o roteiro; os dois últimos olham o parágrafo, que é igual para todos. No roteiro, nenhum critério depende de ouvir a faixa.</p>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O mesmo poema dito e cantado</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Leitura falada</span><strong>Uma voz, sem música.</strong> Seis quadras do poema (1, 2, 3, 7, 13 e 14), na voz de um estudante ou do professor.</div>
+    <div class="card"><span class="label">Rock psicodélico · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>.</div>
+    </div>
+  <p class="note" style="margin-top:14px">Não conhecemos outra versão cantada deste poema, e não fizemos uma busca exaustiva. Por isso a comparação da Aula 2 é entre a palavra dita e a palavra cantada, com a tabela abaixo (a mesma do guia e da ficha). Se a turma conhecer outra versão, ela entra como terceira coluna.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Leitura falada</th><th>Esta faixa (rock)</th></tr></thead>
+    <tbody>
+      <tr><td>Duração total</td><td></td><td></td></tr>
+      <tr><td>Andamento e ritmo da fala ou do canto</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Palavras que troca</td><td></td><td></td></tr>
+      <tr><td>Quadras que salta</td><td></td><td></td></tr>
+      <tr><td>Versos que repete</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas, trechos sem versos)</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem a leitura falada nem o rock fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Luiz Gama (1830–1882), com a assinatura Getulino. “Meus amores”, publicado no jornal <em>Diabo Coxo</em> em 1865 e incluído na 3.ª edição das <em>Primeiras Trovas Burlescas</em> (São Paulo, 1904). Epígrafe de Luís de Camões. Texto do kit: edição de 1904. Domínio público.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do poema e das quadras cantadas (2, 3, 1 e 7), a ordem, o uso da quadra 1 como refrão, as repetições, os trechos instrumentais, gênero, direção da voz e seleção entre versões. A adaptação não acrescentou versos.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. E dizer só “é o poema de Luiz Gama” apaga o que a canção deixou de fora: dez das catorze quadras. O poema já nasce com mais de uma voz, a de Camões na epígrafe e a de Getulino na assinatura, e a pergunta serve para a aula: numa canção feita de um poema antigo, de quem é cada escolha?</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>O poeta e as suas vozes.</strong> Luiz Gama assina como Getulino e começa com quatro versos de Camões. Quem fala no poema: Gama, Getulino, ou uma voz que responde a Camões?</li>
+    <li><strong>A adaptação e a ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o poema, as quatro quadras, a ordem, o refrão e a versão final foi uma pessoa. Que decisões são de quem?</li>
+    <li><strong>A leitura.</strong> Ao ler em voz alta, a turma também escolheu quadras, pausas, ênfases e um trecho da faixa. Uma leitura é uma autoria?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP52 (obras significativas das literaturas brasileiras e de outros países, com atenção às “inserções em movimentos estéticos e culturais”), EM13LP03 e EM13LP50 (relações intertextuais entre obras, aqui com Camões), EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas, “fanclipes”). O kit atende também à Lei 10.639/2003, que tornou obrigatório o ensino de história e cultura afro-brasileira, com a leitura de um poeta negro do século XIX que escreve sobre a beleza negra. A BNCC não lista autores nem escolas literárias; pelo erotismo e pelo vocabulário, o poema cabe no Ensino Médio, na 2.ª ou na 3.ª série.</div>
+    <div class="card"><span class="label">Portugal · literatura em língua portuguesa</span>Para turmas portuguesas, o poema entra como literatura em língua portuguesa: um poeta brasileiro do século XIX que cita Camões na epígrafe e lhe responde. Pode acompanhar o estudo da lírica de Camões no Ensino Secundário, ao lado das endechas “Aquela cativa”, ou servir a projetos de leitura e à educação literária em geral; não substitui os autores previstos nas Aprendizagens Essenciais. O guia e a ficha têm versão em português de Portugal.</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Dois poemas</span>A turma lê as endechas de Camões (“Aquela cativa / que me tem cativo”) ao lado de “Meus amores” e monta uma tabela: quem fala, como chama a mulher, que partes do corpo descreve, como termina. Depois escreve dez linhas sobre o que Luiz Gama aceita e o que recusa do poema que cita.</div>
+    <div class="card"><span class="label">A outra canção</span>A turma monta a sua letra de canção com o mesmo poema, sem mudar nenhuma palavra do poeta: escolhe dezesseis versos, decide a ordem e o refrão, e escreve cinco linhas que justificam os cortes. Uma regra: a última quadra tem de entrar. Depois compara com a letra da faixa.</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do poema.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o poema “Meus amores”, de Luiz Gama, e a canção deste kit. Use só as fontes do caderno. Explique quem foi Luiz Gama dizendo o que vem da carta dele de 1880, explique a epígrafe de Camões e a palavra “crioula” no século XIX, diga quais quadras a canção canta e quais deixa de fora e termine lendo a última quadra do poema, sem resumir o sentido dela.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre o poema “Meus amores” quadra a quadra e, ao lado, o que a canção faz com ele: as quadras 2, 3, 1 e 7 cantadas nessa ordem, a quadra 1 como refrão, as dez quadras que não são cantadas e os trechos sem versos. Use só as fontes do caderno e mostre os tempos da faixa.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do poema (quadras, decassílabos heroicos, rimas, figuras), o texto (edição de 1904, a epígrafe de Camões e a letra cantada, com as diferenças), o mapa da canção (seções e tempos) e a autoria (o poeta e Getulino, a adaptação, a ferramenta). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 8 sobre o vocabulário e a mitologia do poema (recamada, rubentes granadas, núbia trunfa, bragas, velacho, Tétis, Jove, Euros), 6 sobre métrica, rimas e figuras, com versos como exemplo, e 6 sobre a vida de Luiz Gama e sobre as diferenças entre o poema e a letra cantada. Em cada resposta, indique o verso, o tempo da faixa ou a fonte.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido dos versos de “Meus amores”, 3 sobre métrica e rimas e 3 sobre o que a canção muda no poema. Depois de cada resposta minha, diga em que verso ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o poema e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar um poema de Luiz Gama. Quero contar as sílabas poéticas do verso “Tu feita em fogareiro, eu feito em brasa”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar um poema de Luiz Gama. Faça-me uma pergunta de cada vez sobre os versos “Meus amores são lindos, cor da noite / Recamada de estrelas rutilantes” e só comente depois da minha resposta. Quero chegar sozinho ao nome da figura de linguagem e ao efeito dela no poema. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando um poema de Luiz Gama, que ele assinou como Getulino e abriu com versos de Camões, e uma canção que canta quatro das catorze quadras, feita com uma ferramenta de IA sob direção humana. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (o poeta, quem escolheu e ordenou as quadras, a ferramenta, quem lê em voz alta), espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
+<section id="baixar">
+  <div class="label">13 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 4 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 4 páginas</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px">
+<a href="notebooklm-meus-amores.zip" download>Pacote para o NotebookLM <small>ZIP</small>
+</a>
+</div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+// Dados gerados a partir do arquivo de conteúdo. Não edite aqui: edite o conteudo.yaml e rode o gerador.
+const L=[[62.48, 68.85, "Em rubentes granadas embutidas", null], [68.85, 74.6, "Tem por dentes as pérolas mimosas", null], [74.6, 80.6, "Gotas de orvalho que o inverno gela", null], [80.6, 86.93, "Nas breves pétalas de carmínea rosa!", null], [113.0, 119.35, "Os braços torneados que alucinam", null], [119.35, 126.47, "Quando os move perluxa com langor!", null], [126.47, 132.2, "A boca é roxo lírio abrindo a medo", null], [132.2, 140.1, "Dos lábios se destila o grato olor!", null], [140.1, 146.8, "Meus amores são lindos, cor da noite!", null], [146.8, 153.65, "Recamada de estrelas rutilantes!", null], [153.65, 160.45, "Tão formosa crioula, ou Tétis negra", null], [160.45, 166.55, "Tem por olhos dois astros cintilantes!", null], [177.05, 183.32, "Santo embora, o mortal que a encontra para", null], [183.32, 191.5, "Da cabeça lhe foge o bento siso", null], [191.5, 198.5, "Nervosa comoção as bragas rompe-lhe", null], [198.5, 203.9, "E fica como Adão no Paraíso!", null], [244.04, 250.55, "Meus amores são lindos, cor da noite!", null], [250.55, 257.5, "Recamada de estrelas rutilantes!", null], [257.5, 262.26, "Tão formosa crioula, ou Tétis negra", null], [262.26, 269.71, "Tem por olhos dois astros cintilantes!", null], [269.71, 272.68, "Cor da noite!", null], [272.68, 275.8, "Estrelas rutilantes!", null], [275.8, 278.82, "Dois astros cintilantes!", null], [278.82, 291.73, "Como Adão no Paraíso!", null], [291.73, 295.4, "Meus amores são lindos!", null], [295.4, 297.25, "Meus amores são lindos", null], [297.25, 300.65, "Cor da noite", null], [300.65, 302.4, "Tétis negra", null]];
+const POEM=["Meus amores são lindos, cor da noite", "Recamada de estrelas rutilantes;", "São formosa crioula, ou Tétis negra,", "Tem por olhos dois astros cintilantes.", "Em rubentes granadas embutidas", "Tem por dentes as pérolas mimosas,", "Gotas de orvalho que o inverno gela", "Nas breves pétalas de carmínea rosa.", "Os braços torneados que alucinam,", "Quando os move perluxa com langor,", "A boca é roxo lírio abrindo a medo,", "Dos lábios se destila o grato olor.", "O colo de veludo Vênus bela", "Trocara pelo seu, de inveja morta;", "Da cintura nos quebros há luxúria", "Que a filha de Cineras não suporta.", "A cabeça envolvida em núbia trunfa", "Os seios são dois globos a saltar;", "A voz traduz lascívia que arrebata,", "—É coisa de sentir, não de contar.", "Quando a brisa veloz, por entre anáguas,", "Espaneja as cambraias escondidas,", "Deixando ver aos olhos cobiçosos,", "As lisas pernas de ébano luzidas.", "Santo embora, o mortal que a encontra para;", "Da cabeça lhe foge o bento siso;", "Nervosa comoção as bragas rompe-lhe", "E fica como Adão no Paraíso.", "Meus amores são lindos, cor da noite", "Recamada de estrelas rutilantes;", "São formosa crioula, ou Tétis negra,", "Tem por olhos dois astros cintilantes.", "Ao ver no chão tocar seus pés mimosos,", "Calçando de cetim alvas chinelas,", "Quisera ser a terra em que ela pisa,", "Torná-las em colher, comer com elas.", "São minguados os séculos para amá-la,", "De gigante a estrutura não bastara,", "De Marte o coração, alma de Jove,", "Que um seu lascivo olhar tudo prostrara.", "Se a sorte caprichosa em vento, ao menos,", "Me quisesse tornar, depois de morto;", "Em bojuda fragata o corpo dela,", "As saias em velame, a tumba em porto.", "Como os Euros, zunindo dentre os mastros,", "Eu quisera açoitar-lhe o pavilhão;", "O velacho bolsar, bramir na proa,", "Pela popa rojar, feito em tufão.", "Dar cultos à beleza, amor aos peitos,", "Sem vida que transponha a eternidade,", "Bem mostra que a sandice estava em voga", "Quando Uranus gerou a humanidade.", "Mas já que o fado iníquo não consente,", "Que amor, além da campa, faça vaza,", "Ornemos de Cupido as santas aras,", "Tu feita em fogareiro, eu feito em brasa."];
+const FIRST=[8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, null, null, null, null, null, null, null, null, null, null, null, null, 12, 13, 14, 15, 16, 17, 18, 19, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];
+const VERSE=[4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 24, 25, 26, 27, 28, 29, 30, 31, 28, 29, 31, 27, 28, 28, 28, 30];
+const STANZAS=[[0, 4], [4, 8], [8, 12], [12, 16], [16, 20], [20, 24], [24, 28], [28, 32], [32, 36], [36, 40], [40, 44], [44, 48], [48, 52], [52, 56]];
+const SCAN=["Meus · a · mo · res · são · <b>lin</b> · dos, · cor · da · <b>noi</b>·te", "Re · ca · ma · da · dees · <b>tre</b> · las · ru · ti · <b>lan</b>·tes", "São · for · mo · sa · cri · <b>ou</b> · la,ou · Té · tis · <b>ne</b>·gra", "Tem · por · o · lhos · dois · <b>as</b> · tros · cin · ti · <b>lan</b>·tes", "Em · ru · ben · tes · gra · <b>na</b> · das · em · bu · <b>ti</b>·das", "Tem · por · den · tes · as · <b>pé</b> · ro · las · mi · <b>mo</b>·sas", "Go · tas · deor · <b>va</b> · lho · queo · in · <b>ver</b> · no · <b>ge</b>·la", "Nas · bre · ves · <b>pét'</b> · las · de · car · <b>mí</b> · nea · <b>ro</b>·sa", "Os · bra · ços · tor · ne · <b>a</b> · dos · quea · lu · <b>ci</b>·nam", "Quan · doos · mo · ve · per · <b>lu</b> · xa · com · lan · <b>gor</b>", "A · bo · caé · ro · xo · <b>lí</b> · rioa · brin · doa · <b>me</b>·do", "Dos · lá · bios · se · des · <b>ti</b> · lao · gra · too · <b>lor</b>", "O · co · lo · de · ve · <b>lu</b> · do · Vê · nus · <b>be</b>·la", "Tro · ca · ra · pe · lo · <b>seu,</b> · dein · ve · ja · <b>mor</b>·ta", "Da · cin · tu · ra · nos · <b>que</b> · bros · há · lu · <b>xú</b>·ria", "Quea · fi · lha · de · Ci · <b>ne</b> · ras · não · su · <b>por</b>·ta", "A · ca · be · çaen · vol · <b>vi</b> · daem · nú · bia · <b>trun</b>·fa", "Os · sei · os · são · dois · <b>glo</b> · bos · a · sal · <b>tar</b>", "A · voz · tra · duz · las · <b>cí</b> · via · quea · rre · <b>ba</b>·ta", "É · coi · sa · de · sen · <b>tir,</b> · não · de · con · <b>tar</b>", "Quan · doa · bri · sa · ve · <b>loz,</b> · por · en · trea · <b>ná</b>·guas", "Es · pa · ne · jaas · cam · <b>brai</b> · as · es · con · <b>di</b>·das", "Dei · xan · do · ver · aos · <b>o</b> · lhos · co · bi · <b>ço</b>·sos", "As · li · sas · per · nas · <b>deé</b> · ba · no · lu · <b>zi</b>·das", "San · toem · bo · ra,o · mor · <b>tal</b> · queaen · con · tra · <b>pa</b>·ra", "Da · ca · be · ça · lhe · <b>fo</b> · geo · ben · to · <b>si</b>·so", "Ner · vo · sa · co · mo · <b>ção</b> · as · bra · gas · <b>rom</b>·pe-lhe", "E · fi · ca · co · moA · <b>dão</b> · no · Pa · ra · <b>í</b>·so", "Meus · a · mo · res · são · <b>lin</b> · dos, · cor · da · <b>noi</b>·te", "Re · ca · ma · da · dees · <b>tre</b> · las · ru · ti · <b>lan</b>·tes", "São · for · mo · sa · cri · <b>ou</b> · la,ou · Té · tis · <b>ne</b>·gra", "Tem · por · o · lhos · dois · <b>as</b> · tros · cin · ti · <b>lan</b>·tes", "Ao · ver · no · chão · to · <b>car</b> · seus · pés · mi · <b>mo</b>·sos", "Cal · çan · do · de · ce · <b>tim</b> · al · vas · chi · <b>ne</b>·las", "Qui · se · ra · ser · a · <b>te</b> · rraem · quee · la · <b>pi</b>·sa", "Tor · ná · -las · em · co · <b>lher,</b> · co · mer · com · <b>e</b>·las", "São · min · gua · dos · os · <b>sé</b> · cu · los · praa · <b>má</b>·-la", "De · gi · gan · teaes · tru · <b>tu</b> · ra · não · bas · <b>ta</b>·ra", "De · Mar · teo · co · ra · <b>ção,</b> · al · ma · de · <b>Jo</b>·ve", "Queum · seu · las · ci · voo · <b>lhar</b> · tu · do · pros · <b>tra</b>·ra", "Sea · sor · te · ca · pri · <b>cho</b> · saem · ven · to,ao · <b>me</b>·nos", "Me · qui · se · sse · tor · <b>nar,</b> · de · pois · de · <b>mor</b>·to", "Em · bo · ju · da · fra · <b>ga</b> · tao · cor · po · <b>de</b>·la", "As · sai · as · em · ve · <b>la</b> · me,a · tum · baem · <b>por</b>·to", "Co · moos · Eu · ros, · zu · <b>nin</b> · do · den · treos · <b>mas</b>·tros", "Eu · qui · se · raa · çoi · <b>tar</b> · -lheo · pa · vi · <b>lhão</b>", "O · ve · la · cho · bol · <b>sar,</b> · bra · mir · na · <b>pro</b>·a", "Pe · la · po · pa · ro · <b>jar,</b> · fei · toem · tu · <b>fão</b>", "Dar · cul · tos · à · be · <b>le</b> · za,a · mor · aos · <b>pei</b>·tos", "Sem · vi · da · que · trans · <b>po</b> · nhaae · ter · ni · <b>da</b>·de", "Bem · mos · tra · quea · san · <b>di</b> · cees · ta · vaem · <b>vo</b>·ga", "Quan · doU · ra · nus · ge · <b>rou</b> · ahu · ma · ni · <b>da</b>·de", "Mas · já · queo · fa · doi · <b>ní</b> · quo · não · con · <b>sen</b>·te", "Quea · mor, · a · lém · da · <b>cam</b> · pa, · fa · ça · <b>va</b>·za", "Or · ne · mos · de · Cu · <b>pi</b> · doas · san · tas · <b>a</b>·ras", "Tu · fei · taem · fo · ga · <b>rei</b> · ro,eu · fei · toem · <b>bra</b>·sa"];
+const NSIL=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];
+const MAP=[[0, "Introdução", "Só instrumentos, antes da primeira linha (62 s). É o trecho sem versos mais longo."], [62.48, "Verso", "A canção começa pela 2.ª quadra (versos 5–8): os dentes, as pérolas, o orvalho na rosa. Quem ouve ainda não sabe de quem se fala."], [86.93, "Interlúdio", "26 s sem versos, entre a 2.ª e a 3.ª quadra."], [113.0, "Verso", "3.ª quadra (versos 9–12): os braços, a boca, o perfume dos lábios."], [140.1, "Refrão", "1.ª quadra (versos 1–4), com “Tão formosa” no lugar de “São formosa”. Depois de “astros cintilantes!”, 10 s sem versos, e a energia cai (2:45)."], [177.05, "Verso", "A canção salta as quadras 4 a 6 e canta a 7.ª (versos 25–28): o efeito em quem a vê. A partir dos 3:00, a energia fica acima da de todos os trechos cantados antes."], [203.9, "Interlúdio", "40 s sem versos, com os instrumentos em volume alto."], [244.04, "Refrão", "De novo a 1.ª quadra (no poema, ela volta como 8.ª quadra, versos 29–32). Em seguida, pedaços: “Cor da noite!”, “Estrelas rutilantes!”, “Dois astros cintilantes!” e, do verso 28, “Como Adão no Paraíso!”. Depois, 13 s sem versos."], [291.73, "Final", "“Meus amores são lindos!”, duas vezes, “Cor da noite” e “Tétis negra”. É o trecho de maior energia da faixa (pico entre 4:55 e 5:05)."], [302.4, "Coda", "11 s só de instrumentos."]];
+const SECS=MAP.map(m=>[m[0],m[1]]);
+const DUR=313.87;
+const COLORS={"Introdução": "var(--line)", "Verso": "#7A5A22", "Refrão": "#C9A66B", "Pré-refrão": "#a8874f", "Ponte": "#6b5a7e", "Interlúdio": "var(--bg2)", "Clímax": "#9c3d2e", "Final": "#4a4252", "Coda": "var(--line)"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+const $=id=>document.getElementById(id);
+// linha medida só no verso inteiro: acende de uma vez
+const WORDS=L.map(l=>l[3]||[[l[2],l[0]]]);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of WORDS[i]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0&&VERSE[shown]!==null){const v=document.querySelector('.verse[data-i="'+VERSE[shown]+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;WORDS[shown].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=Math.max(0,t);tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+// poema
+const poem=$("poem");
+for(const [a,b] of STANZAS){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=a;k<b;k++){
+    const t0=FIRST[k]===null?null:L[FIRST[k]][0];
+    const bt=document.createElement("button");bt.className="verse";bt.dataset.i=k;
+    bt.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+POEM[k]+'</span><span class="scan">'+SCAN[k]+'  <span style="color:var(--fg2)">('+NSIL[k]+')</span></span><span class="ts">'+(t0===null?"":fmt(t0))+'</span>';
+    if(t0!==null)bt.onclick=()=>seek(t0-0.6);
+    d.appendChild(bt);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// mapa
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+MAP.forEach(([s,name],k)=>{const e=k+1<MAP.length?MAP[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;if(name==="Interlúdio")d.style.boxShadow="inset 0 0 0 1px var(--line)";tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+(name==="Interlúdio"?";box-shadow:inset 0 0 0 1px var(--line)":"")+'"></i>'+name+'</span>')}});
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// perguntas
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
+tick();
+</script>
+
+</body>
+</html>

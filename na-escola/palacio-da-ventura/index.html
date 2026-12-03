@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Palácio da Ventura · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: o soneto de Antero de Quental lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="O Palácio da Ventura · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: o soneto de Antero de Quental lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/palacio-da-ventura/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
+</style>
+
+<style>.vol{flex-wrap:wrap;row-gap:8px}@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px"><a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a></p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 02</div>
+  <h1>O Palácio da Ventura</h1>
+  <p class="sub">Um soneto de Antero de Quental (<em>Sonetos Completos</em>, 1886), lido em canção. Para ouvir, contar, comparar e discutir o que há dentro de um poema cantado.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, com a letra no tempo</h2>
+  <p>Cada palavra acende no momento em que é cantada. A faixa tem quase oito minutos, e os versos ocupam menos de dois: nos trechos sem versos o painel fica vazio, e é ali que a turma lê o soneto em voz alta (seção 7).</p>
+  <div class="player">
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="475" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 7:55</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">Sonho que sou um cavaleiro andante,</div>
+    </div>
+    <div class="k-note">Tempos medidos na faixa, palavra a palavra.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Este kit traz só a canção completa. Não há trilhas separadas de voz e de base, como no kit 01: a leitura da turma usa os trechos sem versos da própria faixa.</p>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>Catorze versos, um soneto</h2>
+  <p>Toque um verso para ouvi-lo cantado. Ligue a métrica para ver a contagem de sílabas poéticas: todos os versos têm dez. É o decassílabo, o verso do soneto clássico em português, aqui em dois quartetos e dois tercetos.</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note">Na métrica, as sílabas se contam até a última tônica, e vogais vizinhas entre palavras se fundem numa só sílaba (sinalefa, ou elisão quando uma das vogais cai): “cavaleiro andante” vira <em>roan</em>, “noite escura” vira <em>tees</em>. No verso 6 a fusão junta três vogais de uma vez, duas vezes: “Quebrada a espada” (<em>daaes</em>) e “rota a armadura” (<em>taaar</em>). O contrário também acontece: em “sou um” (verso 1), “sou o” (verso 10) e “escuridão — e” (verso 14) as vogais não se fundem (hiato), e é isso que garante as dez sílabas.</p>
+  <p class="note">Em negrito estão as sílabas tônicas que sustentam o verso. Treze dos catorze versos são decassílabos heroicos, com tônica na 6ª e na 10ª sílaba. O verso 1 é a exceção: é um decassílabo sáfico, com tônicas na 4ª, na 8ª e na 10ª (“<em>sou</em>”, “cava<em>lei</em>ro”, “an<em>dan</em>te”). No verso 9, todas as sílabas pares são tônicas: os “grandes golpes” batem no ritmo do próprio verso.</p>
+  <p class="note">Rimas: os quartetos usam rima cruzada (ABAB ABAB), e não a rima interpolada (ABBA) do soneto camoniano; os tercetos rimam CCD EED. Os dez primeiros versos terminam em palavra paroxítona (“andante”, “escura”, “brado”). Os quatro últimos terminam em sílaba tônica (“ais”, “fragor”, “dor”, “mais”): o soneto fecha em finais secos, justamente quando as portas se abrem.</p>
+  <p class="note">Na canção, a melodia às vezes alonga ou junta sílabas de outro jeito. A métrica acima é a do poema lido; comparar as duas é parte da atividade.</p>
+  <p class="note"><strong>Texto e letra.</strong> O texto acima segue a primeira edição dos <em>Sonetos Completos</em> (Porto, 1886), com a grafia atualizada. A canção não troca nem acrescenta nenhuma palavra. As diferenças são de ordem, de repetição e de pontuação: a letra cantada tem vírgula no fim do verso 1, onde a edição tem ponto final; não tem o travessão do verso 14; repete os versos 5, 6, 10, 12, 13 e 14; adia os versos 7 e 8; e parte o último verso em dois. O mapa (seção 3) mostra onde.</p>
+  <p class="label" style="margin-top:18px">Antero de Quental · <em style="text-transform:none;letter-spacing:.05em">Sonetos Completos</em>, 1886, série datada de 1862–1866 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o soneto</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>O cavaleiro cai duas vezes.</strong> No soneto, o desmaio (versos 5 e 6) e a visão do palácio (versos 7 e 8) estão no mesmo quarteto, a duas linhas de distância. A canção canta o desmaio, repete “Quebrada a espada já, rota a armadura...”, passa 1 min 39 s sem versos, canta o desmaio outra vez e só então deixa o palácio aparecer, aos 4:02.</p>
+  <p><strong>A viagem vira duração.</strong> “Por desertos, por sóis, por noite escura” ocupa um verso no poema. Na faixa, os versos somam menos de dois minutos; os outros seis são de caminho sem palavras. O que a turma ouve nesses trechos: cansaço, aventura, espera?</p>
+  <p><strong>O silêncio chega atrasado.</strong> Na primeira vez em que a voz canta “Silêncio e escuridão e nada mais!” (5:45), a banda toca no volume cheio. Só na repetição (6:16) a música quase se cala, e o verso sai partido em dois, no ponto exato em que Antero pôs o travessão. Depois de “E nada mais...”, a banda volta e toca por mais um minuto e meio. No poema, depois de “nada mais” não há mais nada.</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma explica, com versos e momentos da faixa, como uma leitura cantada interpreta o soneto, e produz a sua. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O soneto</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar a faixa de 0:44 a 1:13, sem mostrar o texto. Pergunta única: quem fala, e o que procura?</span></li>
+    <li><span class="min">5–20 min</span><span><strong>Leitura e contagem.</strong> Dois estudantes leem: um os quartetos, outro os tercetos. Com o glossário (seção 5) à mão, ligar “Ouvir a métrica” e contar juntos só dois versos, o 2 e o 6.</span></li>
+    <li><span class="min">20–42 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): as viradas da história e a antítese do último terceto. Correção oral.</span></li>
+    <li><span class="min">42–50 min</span><span><strong>Fecho.</strong> Voltar à pergunta inicial: cada dupla responde em uma frase, agora com um verso. Passar a tarefa de casa: o esquema de rimas e as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–8 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha e o esquema de rimas (estão no guia). Discutir só a alternativa tentadora: a (a) da questão 4.</span></li>
+    <li><span class="min">8–30 min</span><span><strong>Canção com o mapa.</strong> Ouvir a faixa de 0:44 a 6:25, com o texto na tela (5 min 40 s). Marcar o que a canção repete, onde fica sem versos e como termina (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre o final (seção 6).</span></li>
+    <li><span class="min">30–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: uma leitura falada do soneto e esta faixa (seção 8). Preencher a tabela da ficha. A leitura falada pode ser a de um estudante, a sua ou uma gravação em domínio público indicada no guia.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco. Cada grupo escolhe o trecho sem versos em que vai ler e começa a marcação do roteiro: ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–15 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a faixa ou com fones. Um grupo por vez testa a entrada na caixa de som, no trecho escolhido.</span></li>
+    <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê o soneto ao vivo sobre o seu trecho, em 1 a 2 minutos. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">35–50 min</span><span><strong>Quem está lá dentro?</strong> Debate de autoria com o apoio da seção 9: Antero escreveu o soneto; a canção foi feita com uma ferramenta de IA sob direção humana; a leitura é da turma. Quem é autor de cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use o MP3 e os PDFs da seção 13.</p>
+  <p class="note"><strong>Protocolo de leitura em grupo.</strong> Quatro passos, com um papel para cada pessoa. (1) O grupo escolhe o trecho da faixa e anota o tempo de entrada. (2) Divide os catorze versos por momentos da história (sonho, queda, visão, porta, vazio), e não em partes iguais. (3) Distribui os papéis: vozes, quem marca o roteiro no papel, quem opera o som e dá a entrada, quem apresenta à turma a justificativa. (4) Ensaia duas vezes: uma sem a faixa, para acertar pausas e ênfases, e uma com ela, para acertar a entrada e o volume.</p>
+  <p class="note"><strong>Como dividir o soneto no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por momento da história; solo com eco (uma voz lê, o grupo repete só a palavra-chave, como “Abri-vos” ou “nada mais”); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que cada palavra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais, e os trechos sem versos aparecem na linha do tempo. Na escuta comparada, esses estudantes comparam as escolhas textuais (o que a canção repete, adia e parte, e como termina) a partir da letra, sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Onde o soneto está, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>Antero de Quental nasceu em Ponta Delgada, nos Açores, em 1842, e morreu na mesma cidade em 1891. Nos <em>Sonetos Completos</em>, publicados no Porto em 1886 por seu amigo Oliveira Martins, “O Palácio da Ventura” está na série datada de 1862–1866: é um poema dos vinte e poucos anos, da época em que Antero estudava Direito em Coimbra ou logo depois. Em 1865, Antero publicou as <em>Odes Modernas</em> e a carta <em>Bom Senso e Bom Gosto</em>, que abriu a Questão Coimbrã, a polêmica dos jovens contra o Romantismo oficial. Em 1871, ajudou a organizar as Conferências do Casino, em Lisboa. É o grupo que ficou conhecido como Geração de 70, a mesma de Eça de Queirós, e é por isso que, no Brasil, Antero costuma ser estudado na abertura do Realismo português.</p>
+  <p>O soneto, porém, não descreve a realidade social: conta um sonho. Usa a figura do cavaleiro andante, a dos romances de cavalaria e de Dom Quixote, para dizer uma desilusão moderna. O ideal existe, o caminho custa tudo, as portas se abrem, e dentro não há nada. No prefácio de 1886, Oliveira Martins lê nesse final “a semente de abstração” que separa Antero dos românticos: achar o vazio, aqui, é o começo de um pensamento, e não só de um lamento.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Soneto</span>Poema de forma fixa, com catorze versos em dois quartetos e dois tercetos. A ideia costuma virar entre os quartetos e os tercetos e fechar no último verso, a “chave de ouro”.</div>
+    <div class="card"><span class="label">Decassílabo</span>Verso de dez sílabas poéticas, contadas até a última tônica. Heroico: tônicas na 6ª e na 10ª. Sáfico: tônicas na 4ª, na 8ª e na 10ª.</div>
+    <div class="card"><span class="label">Sinalefa (ou elisão)</span>Sinalefa é a fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “busco anelante”, <em>coa</em>. Elisão é a queda de uma vogal átona nesse encontro. Na contagem, o efeito é o mesmo.</div>
+    <div class="card"><span class="label">Hiato</span>O contrário da sinalefa: duas vogais vizinhas ficam em sílabas separadas, como em “sou | um” e “chei-o”.</div>
+    <div class="card"><span class="label">Antítese</span>Aproximação de ideias opostas: “portas d'ouro” e “fragor” contra “silêncio e escuridão”.</div>
+    <div class="card"><span class="label">Alegoria</span>Narrativa em que cada elemento vale por uma ideia. As maiúsculas de “Ventura”, “Vagabundo” e “Deserdado” avisam que não se trata de um lugar nem de uma pessoa em particular.</div>
+  </div>
+  <h3>Palavras do soneto</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Ventura</span>Felicidade, boa sorte, destino favorável. É a mesma raiz de “aventura” e de “desventura”.</div>
+    <div class="card"><span class="label">Cavaleiro andante · paladino</span>O cavaleiro andante corre o mundo atrás de aventuras e de justiça. Paladino é o cavaleiro que defende uma causa: aqui, o amor.</div>
+    <div class="card"><span class="label">Anelante</span>Que anela: que deseja com ânsia, quase sem fôlego.</div>
+    <div class="card"><span class="label">Rota</span>Particípio de “romper”: rasgada, despedaçada. Nada a ver com “caminho”.</div>
+    <div class="card"><span class="label">Fulgurante · aérea formosura</span>Fulgurante é o que brilha como um relâmpago. “Aérea formosura” é uma beleza leve, feita de ar: bonita e sem peso.</div>
+    <div class="card"><span class="label">Brado · ais · fragor</span>Bradar é gritar. “Ais” são gemidos. Fragor é estrondo, barulho de coisa que se parte.</div>
+    <div class="card"><span class="label">Deserdado</span>Quem perdeu a herança: sem lugar, sem nada que lhe caiba por direito.</div>
+    <div class="card"><span class="label">Abri-vos</span>Imperativo na segunda pessoa do plural (“vós”): o cavaleiro fala às portas com cerimônia, como quem reza ou suplica.</div>
+  </div>
+  <h3>Universo de Antero</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Geração de 70</span>Grupo de escritores e pensadores portugueses (Antero, Eça de Queirós, Oliveira Martins, entre outros) que quis renovar a literatura e a vida pública do país.</div>
+    <div class="card"><span class="label">Questão Coimbrã</span>Polêmica literária de 1865. Na carta <em>Bom Senso e Bom Gosto</em>, Antero ataca o Romantismo oficial e defende uma literatura de ideias.</div>
+    <div class="card"><span class="label">Sonetos Completos</span>Livro de 1886 que reúne os sonetos de Antero em séries datadas, de 1860 a 1884, com prefácio de Oliveira Martins.</div>
+    <div class="card"><span class="label">Ideal</span>Tema central dos sonetos: a busca de um absoluto (amor, beleza, verdade, justiça) e o choque com o que a realidade entrega.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo soneto</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>O cavaleiro procura o “palácio encantado da Ventura”. Ventura quer dizer felicidade. Se a sua felicidade fosse um lugar, como ele seria? Desenhe ou descreva em três linhas.</li>
+    <li>Encontre, nos dois quartetos, as palavras que rimam com “andante” e as que rimam com “escura”. Em que ordem elas aparecem?</li>
+    <li>“Quebrada a espada já, rota a armadura...”: o que essas duas imagens contam sobre a viagem do cavaleiro, antes de ele ver o palácio?</li>
+    <li>No fim, a canção canta o último verso em dois pedaços: “Silêncio e escuridão...” e, depois de uma pausa, “E nada mais...”. Por que alguém cantaria um verso assim, partido?</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> O soneto conta uma história com três viradas. Localize as expressões que as marcam (“Mas já”, “E eis que”, “Mas dentro”) e explique o que muda em cada uma.</li>
+    <li><strong>Leitura cerrada.</strong> No último terceto, “portas d'ouro” e “fragor” preparam uma expectativa que o verso final desfaz. Identifique o recurso que organiza a estrofe e explique o papel do travessão em “Silêncio e escuridão — e nada mais!”.</li>
+    <li>O poema começa com “Sonho que sou”. O que muda na leitura da história inteira por ela estar dentro de um sonho, e por todos os verbos estarem no presente?</li>
+    <li>No verso 3 o eu é “Paladino do amor”; à porta, no verso 10, é “o Vagabundo, o Deserdado”. Explique a mudança e o efeito das maiúsculas nessas palavras e em “Ventura”.</li>
+    <li>Conte as sílabas dos versos 6 e 9. No verso 6, três vogais se fundem numa sílaba, duas vezes; no verso 9, todas as sílabas pares são tônicas. Relacione cada ritmo com o que o verso diz.</li>
+    <li>A canção repete o desmaio (versos 5 e 6) e adia a visão do palácio (versos 7 e 8) por mais de dois minutos. Essa escolha muda o centro de sentido do soneto? Argumente com o texto e com a faixa.</li>
+    <li>Relacione o soneto a “Tormento do Ideal”, do mesmo livro (está no guia): em que ponto os dois poemas se encontram, e em que se separam?</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O soneto narra uma busca e termina numa decepção. <strong>a)</strong> Identifique o metro e o esquema de rimas. <strong>b)</strong> Explique como a divisão em quartetos e tercetos distribui as etapas da história e que efeito tem, no último verso, o travessão.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>Ao abrir o poema com “Sonho que sou um cavaleiro andante”, o eu lírico: (a) relata uma aventura que viveu no passado e de que se recorda com saudade; (b) põe toda a busca sob o signo do sonho: a aventura é a imagem de um desejo, e não um fato; (c) apresenta-se ao leitor pela profissão, como guerreiro; (d) ironiza os romances de cavalaria, que considera ultrapassados; (e) anuncia que a felicidade só existe enquanto se dorme.</li>
+    <li>Em “Quebrada a espada já, rota a armadura...”, as imagens indicam que o cavaleiro: (a) chega ao limite das forças antes de avistar o que procura: o desgaste é da própria busca; (b) foi vencido por um inimigo às portas do palácio; (c) desistiu da busca e largou as armas no deserto; (d) recebeu armas velhas, indignas de um paladino; (e) finge fraqueza para comover quem guarda o palácio.</li>
+    <li>À porta, o eu diz: “Eu sou o Vagabundo, o Deserdado...”. Em relação a “Paladino do amor” (verso 3), essa apresentação: (a) confirma a imagem heroica do início, com outros títulos de nobreza; (b) é um disfarce para enganar os guardas do palácio; (c) indica que quem fala agora é outra personagem; (d) mostra que a imagem de si mudou: o herói que buscava é agora alguém sem lugar e sem herança, que pede; (e) revela que o cavaleiro já tinha sido expulso do palácio.</li>
+    <li>O verso “Silêncio e escuridão — e nada mais!”: (a) confirma que o palácio era uma miragem, pois as portas nunca chegam a se abrir; (b) mostra que a ventura existe, mas fica guardada em silêncio para quem a merece; (c) desfaz a expectativa criada por “portas d'ouro” e “fragor”: o que se alcança está vazio; (d) descreve o cansaço do cavaleiro, que desmaia ao entrar; (e) encerra o sonho com o despertar do eu lírico.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>Ao cantar o último verso em dois pedaços (“Silêncio e escuridão...” / “E nada mais...”) e baixar a banda nesse ponto, a canção: (a) altera o texto do soneto, pois acrescenta palavras que Antero não escreveu; (b) transforma em pausa sonora o travessão que já divide o verso no poema, sem mudar nenhuma palavra; (c) corrige o metro, já que o verso original tem sílabas a mais; (d) suaviza a decepção, pois deixa de cantar “nada mais”; (e) mantém intacto o sentido, porque repetir e pausar não interfere na interpretação.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>No prefácio de 1886, Oliveira Martins vê em “O Palácio da Ventura” “a semente de abstração” que faltava aos românticos, que, “achando apenas silêncio e escuridão onde tinham sonhado venturas”, paravam aí. Discuta: o final do soneto é desilusão romântica ou tese filosófica?</li>
+    <li>Analise a escansão: o sáfico do verso 1 contra os heroicos seguintes, as fusões triplas dos versos 6, 7 e 14, o ritmo binário do verso 9. Onde o ritmo faz o que o verso diz?</li>
+    <li>Compare o final do soneto com a quarta estrofe de “The Raven”, de Edgar Allan Poe (1845), em que o eu abre a porta e encontra “Darkness there and nothing more”. O que cada poema faz com a porta aberta para o escuro? Não pressuponha influência: trabalhe com os textos.</li>
+    <li>Uma canção que repete, adia e parte versos é tradução intersemiótica, adaptação ou paráfrase? Fundamente com um modelo teórico à sua escolha e discuta quem ocupa a função de autor em cada camada da faixa.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, dentro da faixa</h2>
+  <p>Na Aula 3, cada grupo lê o soneto ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo o soneto sobre um trecho sem versos da faixa (a introdução, um dos interlúdios ou a coda; os tempos estão no mapa). Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: o soneto anotado com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, o trecho da faixa) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 1–4)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true"><u>So</u>nho / que sou um cavaleiro andante. ↘ //<br>Por desertos, / por sóis, / por noite es<u>cu</u>ra, ↗ /<br>Paladino do amor, / busco ane<u>lan</u>te ↗<br>O palácio encantado / da Ven<u>tu</u>ra! ↘ //</div>
+  <p class="sr">Descrição do exemplo. Verso 1: ênfase na primeira sílaba de “Sonho”, pausa curta, entonação que desce em “andante”, pausa longa. Verso 2: pausa curta depois de “desertos” e depois de “sóis”, ênfase na sílaba “cu” de “escura”, entonação que sobe, pausa curta. Verso 3: pausa curta depois de “amor”, ênfase na sílaba “lan” de “anelante”, entonação que sobe, sem pausa no fim do verso. Verso 4: pausa curta depois de “encantado”, ênfase na sílaba “tu” de “Ventura”, entonação que desce, pausa longa.</p>
+  <p class="note" style="margin-top:12px">Por quê: a pausa depois de “Sonho” separa a moldura (é um sonho) da história; as pausas curtas em “por desertos, por sóis” fazem ouvir as etapas da viagem; não há pausa no fim do verso 3, porque a frase só se completa no verso 4 (“busco anelante / O palácio”). O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o soneto com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Gravação ou roteiro: nenhuma escolha perceptível.</td><td>Gravação ou roteiro: uma escolha perceptível (uma pausa, uma ênfase, o trecho da faixa).</td><td>Gravação ou roteiro: escolhas claras e coerentes entre si, do primeiro ao último verso.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Gravação: mesmo tom e ritmo do começo ao fim. Roteiro: quase sem sinais.</td><td>Gravação: varia a entonação na pontuação (“Ventura!”, “nada mais!”) e faz ao menos uma pausa marcada. Roteiro: sinais em parte dos versos.</td><td>Gravação: cumpre as pausas e ênfases planejadas e entra na faixa num ponto escolhido. Roteiro: sinais verso a verso e indicação do trecho da faixa (o tempo exato é opcional).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Parágrafo: opina sem citar.</td><td>Parágrafo: cita um verso.</td><td>Parágrafo: cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Parágrafo: não comenta a versão cantada.</td><td>Parágrafo: aponta uma decisão da canção (repetição, trecho sem versos, final).</td><td>Parágrafo: explica o que a decisão faz com o sentido do soneto e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">A rubrica vale para os dois formatos. Os três primeiros critérios olham a gravação ou o roteiro; os dois últimos olham o parágrafo, que é igual para todos. No roteiro, nenhum critério depende de ouvir a faixa.</p>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O mesmo soneto dito e cantado</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Leitura falada</span><strong>Uma voz, sem música.</strong> A de um estudante, a do professor ou uma gravação em domínio público (o guia indica uma, do LibriVox).</div>
+    <div class="card"><span class="label">Rock psicodélico · 2026</span><strong>Esta faixa</strong>, finalista do AICF 2026 na categoria Remix &amp; Interpretation.</div>
+    </div>
+  <p class="note" style="margin-top:14px">Não encontramos outra versão cantada deste soneto. Por isso a comparação da Aula 2 é entre a palavra dita e a palavra cantada, com a tabela abaixo (a mesma do guia e da ficha). Se a turma conhecer outra versão, ela entra como terceira coluna.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Leitura falada</th><th>Esta faixa (rock)</th></tr></thead>
+    <tbody>
+      <tr><td>Duração total</td><td></td><td></td></tr>
+      <tr><td>Andamento e ritmo da fala ou do canto</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Versos que repete</td><td></td><td></td></tr>
+      <tr><td>Versos que adia ou parte</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas, trechos sem versos)</td><td></td><td></td></tr>
+      <tr><td>Como diz o travessão do verso 14</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem a leitura falada nem o rock fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Antero de Quental, <em>Sonetos Completos</em>, 1886. Domínio público. Texto integral, sem alteração de palavras.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do soneto, divisão em seções, repetições, o adiamento dos versos 7 e 8, o corte do último verso, gênero, direção da voz e seleção entre versões.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. O soneto termina diante de uma porta aberta, e a pergunta serve para a aula: quando se abre uma canção, quem está lá dentro?</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>O poeta e o editor.</strong> Os <em>Sonetos Completos</em> saíram em 1886 “publicados por J. P. Oliveira Martins”, que escreveu o prefácio, e os sonetos vêm em séries datadas. A ordem em que lemos um livro também é uma decisão. De quem?</li>
+    <li><strong>A ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o soneto, o gênero, as repetições, o corte do último verso e a versão final foi uma pessoa. Que decisões são de quem?</li>
+    <li><strong>A leitura.</strong> Ao ler em voz alta, a turma também escolheu pausas, ênfases e um trecho da faixa. Uma leitura é uma autoria?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP48 (cânone ocidental, “em especial da literatura portuguesa”), EM13LP52 (obras de outras literaturas, “em especial a portuguesa”, com atenção às “inserções em movimentos estéticos e culturais”), EM13LP03 e EM13LP50 (relações intertextuais entre obras), EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas, “fanclipes”). A BNCC não lista autores nem escolas literárias; Antero costuma entrar no estudo do Realismo em Portugal (Questão Coimbrã, Geração de 70).</div>
+    <div class="card"><span class="label">Portugal · Aprendizagens Essenciais</span>Português, 11.º ano. Educação Literária: “Antero de Quental, <em>Sonetos Completos</em> (escolher quatro sonetos)”. Oralidade: leitura expressiva e debate de autoria. Leitura: o mapa da canção e a escuta comparada. Escrita: apreciação crítica com citação. O documento prevê que o trabalho dos alunos “inclua o diálogo com outras artes (cinema, música e pintura, por exemplo)”. A sequência mobiliza áreas do Perfil dos Alunos à Saída da Escolaridade Obrigatória (PASEO), como linguagens e textos, pensamento crítico e criativo e sensibilidade estética e artística. O guia e a ficha têm versão em português de Portugal.</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Anotação na faixa</span>Cada estudante ancora um comentário num tempo exato da canção (“aos 5:12, os golpes…”). Juntas, as notas viram uma edição anotada do soneto cantado, que pode ser publicada como playlist comentada.</div>
+    <div class="card"><span class="label">Remontagem crítica</span>Com os tempos do mapa, a turma propõe outra ordem para as seções (por exemplo, sem a segunda queda, ou terminando em “nada mais”) e defende por escrito que leitura do soneto ela produz.</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do soneto.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o soneto “O Palácio da Ventura”, de Antero de Quental, e a canção deste kit. Use só as fontes do caderno. Cite os tempos da faixa em que a canção repete versos ou fica sem versos e termine no verso “Silêncio e escuridão — e nada mais!”, sem explicar o que há dentro do palácio.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre o soneto verso a verso e, ao lado, o que a canção faz com ele: os versos que repete, os que adia, os trechos sem versos e o corte do último verso. Use só as fontes do caderno e mostre os tempos da faixa.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do soneto (métrica, rimas, figuras), a história que o soneto conta e as suas viradas, o mapa da canção (seções e tempos) e a autoria (poeta, editor, adaptação, ferramenta). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 8 sobre o vocabulário e as figuras do soneto, 6 sobre métrica e rimas, com versos como exemplo, e 6 sobre o que a canção muda no soneto e sobre a edição de 1886. Em cada resposta, indique o verso ou o tempo da faixa.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido dos versos, 3 sobre métrica e rimas e 3 sobre o que a canção faz com o soneto. Depois de cada resposta minha, diga em que verso ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o soneto e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar um soneto. Quero contar as sílabas poéticas do verso “Quebrada a espada já, rota a armadura...”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar um soneto. Faça-me uma pergunta de cada vez sobre o verso “O palácio encantado da Ventura!” e só comente depois da minha resposta. Quero chegar sozinho ao nome da figura de linguagem e ao efeito dela no poema. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando um soneto de Antero de Quental, publicado em 1886 num livro organizado por outra pessoa, e uma canção feita a partir do soneto com uma ferramenta de IA sob direção humana. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (o poeta, o editor, quem adaptou, a ferramenta, quem lê em voz alta), espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
+<section id="baixar">
+  <div class="label">13 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 3 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 3 páginas</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px"><a href="notebooklm-palacio-da-ventura.zip" download>Pacote para o NotebookLM <small>ZIP</small></a></div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+const L=[[44.8,49.55,"Sonho que sou um cavaleiro andante,",[["Sonho",44.8],["que",45.97],["sou",46.47],["um",47.25],["cavaleiro",47.45],["andante,",48.53]]],[51.95,56.78,"Por desertos, por sóis, por noite escura,",[["Por",51.95],["desertos,",52.27],["por",53.59],["sóis,",54.01],["por",54.99],["noite",55.29],["escura,",55.93]]],[59.5,64.62,"Paladino do amor, busco anelante",[["Paladino",59.5],["do",60.94],["amor,",61.22],["busco",62.58],["anelante",63.18]]],[67.1,72.15,"O palácio encantado da Ventura!",[["O",67.1],["palácio",67.35],["encantado",68.47],["da",70.41],["Ventura!",70.83]]],[105.15,112.27,"Mas já desmaio, exausto e vacilante,",[["Mas",105.15],["já",105.76],["desmaio,",105.96],["exausto",106.72],["e",107.73],["vacilante,",107.87]]],[112.99,117.15,"Quebrada a espada já, rota a armadura...",[["Quebrada",112.99],["a",113.63],["espada",113.67],["já,",114.43],["rota",115.31],["a",115.99],["armadura...",116.05]]],[120.42,128.47,"Quebrada a espada já, rota a armadura...",[["Quebrada",120.42],["a",121.06],["espada",121.08],["já,",121.94],["rota",125.8],["a",126.72],["armadura...",126.76]]],[227.68,231.93,"Mas já desmaio, exausto e vacilante,",[["Mas",227.68],["já",227.94],["desmaio,",228.14],["exausto",228.9],["e",229.91],["vacilante,",230.03]]],[235.13,239.25,"Quebrada a espada já, rota a armadura...",[["Quebrada",235.13],["a",235.79],["espada",235.81],["já,",236.61],["rota",237.47],["a",238.15],["armadura...",238.21]]],[242.6,246.68,"E eis que súbito o avisto, fulgurante",[["E",242.6],["eis",242.86],["que",243.1],["súbito",243.28],["o",243.92],["avisto,",244.04],["fulgurante",244.94]]],[250.05,255.11,"Na sua pompa e aérea formosura!",[["Na",250.05],["sua",250.33],["pompa",250.77],["e",251.45],["aérea",251.55],["formosura!",252.35]]],[310.0,315.45,"Com grandes golpes bato à porta e brado:",[["Com",310.0],["grandes",310.5],["golpes",311.43],["bato",312.37],["à",313.03],["porta",313.27],["e",314.37],["brado:",314.59]]],[317.3,319.97,"Eu sou o Vagabundo, o Deserdado...",[["Eu",317.3],["sou",317.87],["o",318.47],["Vagabundo,",318.75],["o",319.75],["Deserdado...",319.77]]],[323.8,329.54,"Abri-vos, portas d'ouro, ante meus ais!",[["Abri-vos,",323.8],["portas",325.46],["d'ouro,",326.2],["ante",326.78],["meus",327.32],["ais!",328.0]]],[331.7,335.83,"Abrem-se as portas d'ouro, com fragor...",[["Abrem-se",331.7],["as",332.73],["portas",332.97],["d'ouro,",333.69],["com",334.37],["fragor...",334.81]]],[338.9,344.0,"Mas dentro encontro só, cheio de dor,",[["Mas",338.9],["dentro",339.75],["encontro",340.11],["só,",340.95],["cheio",341.98],["de",342.68],["dor,",342.98]]],[345.85,354.65,"Silêncio e escuridão e nada mais!",[["Silêncio",345.85],["e",347.64],["escuridão",347.76],["e",349.18],["nada",349.34],["mais!",350.04]]],[354.75,359.41,"Eu sou o Vagabundo, o Deserdado!",[["Eu",354.75],["sou",355.11],["o",355.75],["Vagabundo,",356.05],["o",357.75],["Deserdado!",357.93]]],[361.4,367.14,"Abrem-se as portas d'ouro, com fragor!",[["Abrem-se",361.4],["as",362.42],["portas",362.66],["d'ouro,",363.36],["com",364.18],["fragor!",364.66]]],[369.32,374.99,"Mas dentro encontro só, cheio de dor:",[["Mas",369.32],["dentro",369.62],["encontro",370.14],["só,",370.94],["cheio",371.9],["de",372.71],["dor:",373.07]]],[376.0,379.09,"Silêncio e escuridão...",[["Silêncio",376.0],["e",377.77],["escuridão...",377.87]]],[383.05,384.92,"E nada mais...",[["E",383.05],["nada",383.32],["mais...",383.98]]]];
+// poema: texto da edição de 1886 (grafia atualizada) e, para cada verso, a linha da canção em que ele aparece pela primeira vez
+const POEM=["Sonho que sou um cavaleiro andante.","Por desertos, por sóis, por noite escura,","Paladino do amor, busco anelante","O palácio encantado da Ventura!","Mas já desmaio, exausto e vacilante,","Quebrada a espada já, rota a armadura...","E eis que súbito o avisto, fulgurante","Na sua pompa e aérea formosura!","Com grandes golpes bato à porta e brado:","Eu sou o Vagabundo, o Deserdado...","Abri-vos, portas d'ouro, ante meus ais!","Abrem-se as portas d'ouro, com fragor...","Mas dentro encontro só, cheio de dor,","Silêncio e escuridão — e nada mais!"];
+const FIRST=[0,1,2,3,4,5,9,10,11,12,13,14,15,16];
+// linha da canção -> verso do poema (0 a 13)
+const VERSE=[0,1,2,3,4,5,5,4,5,6,7,8,9,10,11,12,13,9,11,12,13,13];
+const STANZAS=[[0,4],[4,8],[8,11],[11,14]];
+const SCAN=[
+"So/nho/ que/ <b>sou</b>/ um/ ca/va/<b>lei</b>/roan/<b>dan</b>·te","Por/ de/ser/tos,/ por/ <b>sóis</b>,/ por/ noi/tees/<b>cu</b>·ra","Pa/la/di/no/ doa/<b>mor</b>,/ bus/coa/ne/<b>lan</b>·te","O/ pa/lá/cioen/can/<b>ta</b>/do/ da/ Ven/<b>tu</b>·ra",
+"Mas/ já/ des/mai/oe/<b>xaus</b>/toe/ va/ci/<b>lan</b>·te","Que/bra/daaes/pa/da/ <b>já</b>,/ ro/taaar/ma/<b>du</b>·ra","Eeis/ que/ sú/bi/tooa/<b>vis</b>/to,/ ful/gu/<b>ran</b>·te","Na/ su/a/ pom/paea/<b>é</b>/rea/ for/mo/<b>su</b>·ra",
+"Com/ gran/des/ gol/pes/ <b>ba</b>/toà/ por/tae/<b>bra</b>·do","Eu/ sou/ o/ Va/ga/<b>bun</b>/doo/ De/ser/<b>da</b>·do","A/bri/vos,/ por/tas/ <b>d'ou</b>/roan/te/ meus/ <b>ais</b>",
+"A/brem/seas/ por/tas/ <b>d'ou</b>/ro,/ com/ fra/<b>gor</b>","Mas/ den/troen/con/tro/ <b>só</b>,/ chei/o/ de/ <b>dor</b>","Si/lên/cioees/cu/ri/<b>dão</b>/ e/ na/da/ <b>mais</b>"];
+// mapa: fonte única para a linha do tempo, a lista e o rótulo do karaokê
+const MAP=[[0,"Introdução","Só instrumentos, antes do primeiro verso (45 s)."],[44.8,"Verso","1.º quarteto (versos 1–4): o sonho e a busca."],[72.6,"Interlúdio","33 s sem versos."],[105.15,"Verso","Versos 5 e 6: o desmaio. O verso 6 é cantado duas vezes (1:52 e 2:00)."],[128.9,"Interlúdio","1 min 39 s sem versos: o trecho mais longo da faixa."],[227.68,"Verso","Voltam os versos 5 e 6: o cavaleiro cai de novo."],[242.6,"Verso","Versos 7 e 8: enfim o palácio aparece."],[255.5,"Interlúdio","55 s sem versos, antes da porta."],[310,"Ponte","1.º terceto (versos 9–11). A banda para, a voz fica quase sozinha, e três golpes soam sobre “bato à porta” (5:12–5:14)."],[331.7,"Clímax","2.º terceto (versos 12–14), com a banda cheia, inclusive em “Silêncio e escuridão e nada mais!”."],[354.75,"Refrão","Acréscimo da canção: voltam os versos 10, 12 e 13."],[376,"Final","O verso 14 partido em dois: “Silêncio e escuridão...” e, aos 6:23, “E nada mais...”. A banda quase se cala."],[385.3,"Coda","Um minuto e meio só de instrumentos; o som some aos poucos a partir de 7:38."]];
+const SECS=MAP.map(m=>[m[0],m[1]]);
+const DUR=475.44;
+const COLORS={"Introdução":"var(--line)","Verso":"#7A5A22","Refrão":"#C9A66B","Ponte":"#6b5a7e","Interlúdio":"var(--bg2)","Clímax":"#9c3d2e","Final":"#4a4252","Coda":"var(--line)"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+const $=id=>document.getElementById(id);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of L[i][3]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0){const v=document.querySelector('.verse[data-i="'+VERSE[shown]+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;L[shown][3].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=Math.max(0,t);tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+// poem
+const poem=$("poem");
+for(const [a,b] of STANZAS){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=a;k<b;k++){
+    const t0=L[FIRST[k]][0];
+    const bt=document.createElement("button");bt.className="verse";bt.dataset.i=k;
+    bt.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+POEM[k]+'</span><span class="scan">'+SCAN[k].split(/(?<!<)\/\s?/).join(" · ")+'  <span style="color:var(--fg2)">(10)</span></span><span class="ts">'+fmt(t0)+'</span>';
+    bt.onclick=()=>seek(t0-0.6);
+    d.appendChild(bt);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// map
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+MAP.forEach(([s,name],k)=>{const e=k+1<MAP.length?MAP[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;if(name==="Interlúdio")d.style.boxShadow="inset 0 0 0 1px var(--line)";tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+(name==="Interlúdio"?";box-shadow:inset 0 0 0 1px var(--line)":"")+'"></i>'+name+'</span>')}});
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// questions
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
+tick();
+</script>
+
+</body>
+</html>

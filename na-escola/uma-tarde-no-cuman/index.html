@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uma Tarde no Cuman · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: um poema de Maria Firmina dos Reis sobre uma tarde na praia do Cumã, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="Uma Tarde no Cuman · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: um poema de Maria Firmina dos Reis sobre uma tarde na praia do Cumã, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/uma-tarde-no-cuman/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+/* celular (igual às páginas publicadas) */
+.vol{flex-wrap:wrap;row-gap:8px}
+@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* estudar com IA */
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px">
+<a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+</p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 18</div>
+  <h1>Uma Tarde no Cuman</h1>
+  <p class="sub">Um poema de Maria Firmina dos Reis (Maranhão, 1871), do livro <em>Cantos à Beira-Mar</em>, lido em canção. Para ouvir, contar, comparar e discutir o que há dentro de um poema cantado. Faixa do álbum <em>Alucinália</em>.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, com a letra no tempo</h2>
+  <p>As linhas acendem, uma de cada vez, quando são cantadas. A faixa tem 4 min 28 s. A canção não canta o poema inteiro: encurta as duas primeiras quadras, salta para o convite “Vem comigo” e monta um refrão com versos da sexta e da última quadra. Compare cada linha cantada com o verso do poema (seção 2).</p>
+  <div class="player">
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="268" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 4:28</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">Aqui minh'alma expande-se</div>
+    </div>
+    <div class="k-note">Tempos da letra sincronizada da faixa, verso a verso: cada linha acende inteira quando começa a ser cantada. Esta faixa não tem medição palavra a palavra. A canção canta 12 dos 32 versos do poema, e oito deles em forma encurtada: a linha que acende é a da canção, e o verso marcado no poema é o verso de que ela vem.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Este kit traz só a canção completa. Não há trilhas separadas de voz e de base: a leitura da turma usa os trechos sem versos da própria faixa.</p>
+  <p class="note" style="margin-top:14px">As linhas encurtadas (“De amor sinto o peito meu”, “Aqui murmura o vento brando”, “A onda exausta vem morrer”, “Ligeiro barco a correr” e outras) são da adaptação, da NyoCult Studios. Não são versos de Maria Firmina dos Reis. O texto dela está na seção 2.</p>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>Trinta e dois versos à beira-mar</h2>
+  <p>Toque um verso para ouvi-lo cantado, quando a canção o canta. Ligue a métrica para ver a contagem de sílabas poéticas: todos os versos têm dez. São oito quadras de decassílabos em que só o segundo e o quarto verso rimam.</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note">Na métrica, as sílabas contam-se até a última tônica, e vogais vizinhas entre palavras fundem-se numa só sílaba (sinalefa, ou elisão quando uma das vogais cai): “murmura o” vira <em>rao</em>, “vento apaixonado” vira <em>toa</em>, “sobre uma” vira <em>breu-ma</em>, “Semelha o acento” junta três vogais em <em>lhaoa</em>. Dentro da palavra também pode haver fusão (sinérese): em “melodioso”, <em>dio</em> conta como uma sílaba.</p>
+  <p class="note">Em negrito estão as sílabas tônicas que sustentam o verso. Os 32 versos são decassílabos de dois tipos: heroicos, com tônica na 6ª e na 10ª sílaba (as duas primeiras quadras, por exemplo), e sáficos, com tônicas na 4ª, na 8ª e na 10ª (as quadras do meio e o último verso). A palavra “poesia” é contada de dois modos: com três sílabas no verso 9 (<em>poe-si-a</em>) e com quatro no verso 22 (<em>po-e-si-a</em>). É uma liberdade comum na poesia metrificada.</p>
+  <p class="note">O verso 23 pode ser contado de dois modos. A edição de 1871 imprime “tu'alma”, com apóstrofo, o que pede uma só sílaba para <em>tu'al</em>; para chegar a dez, “me a” fica em hiato, e as tônicas caem na 3ª, na 7ª e na 10ª sílaba. Quem lê “tu-al” em duas sílabas e funde “me a” obtém um heroico. A turma pode testar os dois em voz alta.</p>
+  <p class="note">Rimas: em cada quadra, só o segundo e o quarto verso rimam (meu e gemeu, morre e corre, nuas e tuas); o primeiro e o terceiro ficam soltos. Há versos que terminam em palavra oxítona (“amor”, “meu”, “viração”) e versos que terminam em paroxítona (“apaixonado”, “morre”).</p>
+  <p class="note">Na canção, a melodia às vezes alonga ou junta sílabas de outro jeito, e oito versos foram encurtados. A métrica acima é a do poema lido; comparar as duas é parte da atividade.</p>
+  <p class="note"><strong>Texto e letra.</strong> O texto acima segue a edição de 1871 de <em>Cantos à Beira-Mar</em> (páginas 25 e 26), com a grafia atualizada e a pontuação mantida. A canção canta só uma parte do poema e muda palavras. As duas primeiras quadras são cantadas em linhas mais curtas, reescritas pela adaptação: “Eu sinto transportado o peito meu” vira “De amor sinto o peito meu”; “o vento apaixonado” vira “o vento brando”; “A onda enfraquecida exausta morre” vira “A onda exausta vem morrer”; “Ligeirinho baixel nas águas corre” vira “Ligeiro barco a correr”. Da terceira à quinta quadra, nada é cantado. O refrão junta os três primeiros versos da sexta quadra (21 a 23) com o último verso do poema (32). A sétima quadra e os versos 30 e 31 também ficam de fora. O mapa (seção 3) mostra onde.</p>
+  <p class="label" style="margin-top:18px">Maria Firmina dos Reis · <em style="text-transform:none;letter-spacing:.05em">Cantos à Beira-Mar</em>, 1871 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o poema</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>Versos mais curtos.</strong> O poema é todo em versos de dez sílabas. A canção reescreve as duas primeiras quadras em linhas menores e troca palavras: “apaixonado” vira “brando”, “baixel” vira “barco”, “morre” vira “vem morrer”. O vento deixa de estar apaixonado, e a onda ganha um movimento a mais. O que se ganha e o que se perde quando um verso é encurtado para caber numa melodia?</p>
+  <p><strong>O último verso chega antes.</strong> No poema, “Ao som das vagas, no cair do dia” só aparece no fim, depois de 31 versos. Na canção, ele é cantado aos 1:56, logo depois da segunda quadra, e volta até o fim, inteiro ou em pedaços. O verso que fechava o convite vira o centro da canção. Saber o fim desde o começo muda o modo de ouvir o convite?</p>
+  <p><strong>O que ficou de fora.</strong> A canção não canta as quadras 3, 4 e 5, em que o lugar acalma “as dores” e o “pranto” de quem fala e em que o desejo aparece (“de paixão se exalta”). Também não canta a quadra 7, a do “amor aqui jurado”. Ficam a paisagem e o convite. A canção que resulta é o mesmo poema, mais leve, ou outro poema?</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma explica, com versos e momentos da faixa, como uma leitura cantada interpreta o poema, e produz a sua. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O poema</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar a faixa de 0:22 a 0:46, sem mostrar o texto. Pergunta única: onde está quem canta? Que palavras mostram o lugar?</span></li>
+    <li><span class="min">5–20 min</span><span><strong>Leitura e contagem.</strong> Quatro estudantes leem, duas quadras cada um. Com o glossário (seção 5) à mão, ligar “Ouvir a métrica” e contar juntos só dois versos, o 3 e o 32.</span></li>
+    <li><span class="min">20–42 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): o que “Aqui”, “Ali” e “Além” organizam, e a quem se dirige o “Vem comigo”. Correção oral.</span></li>
+    <li><span class="min">42–50 min</span><span><strong>Fecho.</strong> Voltar à pergunta inicial: cada dupla responde em uma frase, agora com um verso. Passar a tarefa de casa: o esquema de rimas (as letras recomeçam a cada quadra) e as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–8 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha e o esquema de rimas (estão no guia). Discutir só a alternativa tentadora: a (a) da questão 2.</span></li>
+    <li><span class="min">8–30 min</span><span><strong>Canção com o mapa.</strong> Ouvir a faixa de 0:22 a 4:02, com o poema na tela (3 min 40 s). Marcar, no poema, os versos que a canção canta, os que encurta e os que salta (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre a canção (seção 6).</span></li>
+    <li><span class="min">30–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: uma leitura falada do poema inteiro e esta faixa (seção 8). Preencher a tabela da ficha. A leitura falada pode ser a de um estudante ou a do professor.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco. Cada grupo escolhe as quadras que vai ler e o trecho sem versos em que vai entrar, e começa a marcação do roteiro: ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–15 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a faixa ou com fones. Um grupo por vez testa a entrada na caixa de som, no trecho escolhido.</span></li>
+    <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê as suas quadras ao vivo sobre o trecho escolhido, em menos de um minuto. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">35–50 min</span><span><strong>De quem são estas palavras?</strong> Debate de autoria com o apoio da seção 9: o poema é de Maria Firmina dos Reis; oito linhas da canção foram reescritas pela adaptação; a voz e a música foram geradas com uma ferramenta de IA sob direção humana; a leitura é da turma. Quem é autor de cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use o MP3 e os PDFs da seção 13.</p>
+  <p class="note"><strong>Protocolo de leitura em grupo.</strong> Quatro passos, com um papel para cada pessoa. (1) O grupo escolhe o trecho da faixa e anota o tempo de entrada. (2) Divide os versos por momentos do poema (a paisagem, o que o lugar faz a quem fala, o convite), e não em partes iguais. (3) Distribui os papéis: vozes, quem marca o roteiro no papel, quem opera o som e dá a entrada, quem apresenta à turma a justificativa. (4) Ensaia duas vezes: uma sem a faixa, para acertar pausas e ênfases, e uma com ela, para acertar a entrada e o volume.</p>
+  <p class="note"><strong>Como dividir o poema no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por momento do poema; solo com eco (uma voz lê, o grupo repete só a palavra-chave, como “Aqui” ou “Vem comigo”); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que a letra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais, e os trechos sem versos aparecem na linha do tempo. Na escuta comparada, esses estudantes comparam as escolhas textuais (o que a canção repete, troca e parte, e como termina) a partir da letra, sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Quem escreveu o poema, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>Maria Firmina dos Reis nasceu em São Luís do Maranhão. Durante muito tempo deu-se como data 11 de outubro de 1825; documentos localizados em arquivos do Maranhão indicam 11 de março de 1822. Era filha de Leonor Felipa dos Reis, que tinha sido escravizada e era então liberta. Cresceu na vila de Guimarães, no litoral maranhense, onde foi professora de primeiras letras. Morreu em 1917. As fontes dessas afirmações estão no guia do professor.</p>
+  <p>Publicou o romance <em>Úrsula</em> em 1859, a narrativa <em>Gupeva</em> em 1861, o livro de poemas <em>Cantos à Beira-Mar</em> em 1871 e o conto “A Escrava” em 1887. <em>Úrsula</em> e “A Escrava” tratam da escravidão do ponto de vista de quem a sofre, e por isso a autora é hoje estudada como uma das primeiras vozes negras da literatura brasileira. <em>Cantos à Beira-Mar</em> é dedicado à memória da mãe.</p>
+  <p>Este poema não fala de escravidão. É um poema de amor e de paisagem: alguém, numa praia, ao fim da tarde, descreve o que vê e ouve e chama uma pessoa ausente para estar ali. Cumã (na grafia de 1871, “Cuman”) é o nome da baía e das praias de Guimarães; a própria edição explica, em nota de rodapé, “Praias de Guimarães”. A poeta escreve sobre o lugar onde vivia.</p>
+  <p>O poema é do Romantismo. A natureza acompanha o sentimento: o vento está “apaixonado”, o mar “gemeu”, a onda “exausta morre”. As palavras “Aqui”, “Ali” e “Além” levam o olhar de perto para longe, e o convite “Vem comigo” só chega na sexta quadra. O último verso dá o som e a hora de tudo: “Ao som das vagas, no cair do dia”.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Quadra</span>Estrofe de quatro versos. Aqui são oito, e em cada uma só o segundo e o quarto verso rimam.</div>
+    <div class="card"><span class="label">Decassílabo</span>Verso de dez sílabas poéticas, contadas até a última tônica. Heroico: tônicas na 6ª e na 10ª. Sáfico: tônicas na 4ª, na 8ª e na 10ª. O poema usa os dois.</div>
+    <div class="card"><span class="label">Sinalefa (ou elisão)</span>Sinalefa é a fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “murmura o”, <em>rao</em>. Elisão é a queda de uma vogal átona nesse encontro. Na contagem, o efeito é o mesmo.</div>
+    <div class="card"><span class="label">Sinérese e hiato</span>Sinérese é a fusão de duas vogais dentro da palavra: “melodioso”, <em>dio</em>. Hiato é o contrário. “Poesia” aparece dos dois modos: <em>poe-si-a</em> no verso 9, <em>po-e-si-a</em> no verso 22.</div>
+    <div class="card"><span class="label">Personificação</span>Dar a coisas modos de pessoa: o vento “apaixonado”, o mar que “gemeu”, a onda que “exausta morre”.</div>
+    <div class="card"><span class="label">Anáfora</span>Repetição no começo dos versos: “Aqui... / Aqui...”, “Vem comigo... / Vem provar-me...”.</div>
+    <div class="card"><span class="label">Apóstrofe</span>Chamado direto a alguém: “Vem comigo”. A pessoa chamada não está na praia e não responde.</div>
+    <div class="card"><span class="label">Dêiticos</span>Palavras que apontam para o lugar de quem fala: “Aqui”, “Ali”, “Além”, “destas praias”, “deste mar”. Só fazem sentido a partir de onde a voz está.</div>
+  </div>
+  <h3>Palavras do poema</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Transportado</span>Levado para fora de si por um sentimento forte; arrebatado.</div>
+    <div class="card"><span class="label">Baixel</span>Barco, embarcação pequena. “Ligeirinho baixel”: barquinho veloz.</div>
+    <div class="card"><span class="label">Mago encanto</span>Encanto mágico. “Mago” aqui é adjetivo.</div>
+    <div class="card"><span class="label">Semelha · acento</span>“Semelha” é parece, lembra. “Acento” é o tom da voz: a brisa lembra o tom das frases da pessoa amada.</div>
+    <div class="card"><span class="label">Ameigam · maviosa</span>“Ameigar” é tornar meigo, suavizar. “Maviosa” é suave, harmoniosa.</div>
+    <div class="card"><span class="label">Trina</span>Canta como os pássaros, com notas rápidas.</div>
+    <div class="card"><span class="label">Quebranto · íris · esmalta</span>“Quebranto” é moleza, enfeitiçamento. “Íris” é o arco-íris. “Esmaltar” é cobrir de cores: o delírio colore o desejo como um arco-íris.</div>
+    <div class="card"><span class="label">Viração · ribas</span>“Viração” é a brisa que sopra do mar para a terra. “Ribas” são as margens, a beira.</div>
+  </div>
+  <h3>Universo de Maria Firmina</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Cumã</span>Nome da baía e das praias de Guimarães, no litoral do Maranhão. Em 1871 escrevia-se “Cuman”; a edição explica em nota: “Praias de Guimarães”.</div>
+    <div class="card"><span class="label">Cantos à Beira-Mar</span>Livro de poemas publicado em São Luís em 1871 e dedicado à memória da mãe da autora.</div>
+    <div class="card"><span class="label">Úrsula</span>Romance de 1859, em que personagens escravizadas contam a própria história. É a obra mais estudada da autora.</div>
+    <div class="card"><span class="label">Romantismo</span>Movimento do século XIX que põe no centro o sentimento de quem fala e faz a natureza acompanhar esse sentimento.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo poema</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>Liste o que a pessoa que fala vê e ouve nas duas primeiras quadras. Que palavra abre os versos 1 e 3, e que palavras abrem os versos 4 e 7?</li>
+    <li>Em cada quadra, só dois versos rimam. Encontre as rimas das quadras 1, 2 e 8.</li>
+    <li>“Vem comigo gozar destas delícias”. Explique com as suas palavras o que a voz pede, e a quem. A pessoa chamada está na praia?</li>
+    <li>A canção troca “Ligeirinho baixel nas águas corre” por “Ligeiro barco a correr”. Compare as duas formas: o que mudou? Qual delas a turma entende mais depressa, e o que a outra tem que esta não tem?</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> As duas primeiras quadras organizam a paisagem com três palavras: “Aqui”, “Ali” e “Além”. Descreva o percurso do olhar e diga o que cada elemento da paisagem faz (vento, mar, onda, barco).</li>
+    <li><strong>Leitura cerrada.</strong> A partir do verso 21, o poema passa da descrição ao convite. Identifique a quem se dirige o “Vem comigo”, que marcas dessa pessoa já havia antes no texto e o que a voz promete a ela.</li>
+    <li>Nas quadras 3 a 5, o lugar age sobre quem fala. Liste os verbos que dizem o que a praia faz (ou o que acontece ali) e explique que retrato de quem fala resulta disso.</li>
+    <li>Conte as sílabas dos versos 3 e 32. Um é heroico e o outro é sáfico. Marque as tônicas de cada um e relacione o ritmo com o que o verso diz.</li>
+    <li>A palavra “poesia” aparece três vezes (versos 9, 22 e 30). Em cada uma, diga o que “inspira poesia” e explique o que o poema entende por essa palavra.</li>
+    <li>A canção canta as quadras 1 e 2 em linhas mais curtas, salta as quadras 3 a 5 e faz do último verso um refrão. Essa escolha muda o modo de entender o convite? Argumente com o texto e com a faixa.</li>
+    <li>Oito linhas da canção não são versos de Maria Firmina dos Reis: foram reescritas pela adaptação. Compare “Aqui murmura o vento apaixonado” com “Aqui murmura o vento brando” e discuta: uma canção pode mudar as palavras de um poema e continuar a levar o nome da poeta?</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O poema passa da descrição de uma praia a um convite. <strong>a)</strong> Identifique o metro e o esquema de rimas. <strong>b)</strong> Explique como as oito quadras distribuem a paisagem, o efeito do lugar sobre quem fala e o convite, e que papel tem o último verso.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>Nas duas primeiras quadras, o eu lírico: (a) conta uma viagem de barco que fez no passado; (b) descreve o que vê, ouve e sente numa praia, do mais perto ao mais distante; (c) lamenta a morte de alguém que se afogou; (d) pede ao mar que lhe traga a pessoa amada; (e) compara a praia de hoje com a da sua infância.</li>
+    <li>O convite “Vem comigo”, nos versos 21 e 29, é dirigido: (a) a uma pessoa que está ao lado de quem fala, na praia; (b) ao leitor do livro; (c) a uma pessoa amada que não está ali; (d) à própria alma de quem fala; (e) ao barco que passa no horizonte.</li>
+    <li>Sobre a forma, é correto dizer que o poema tem: (a) oito quadras de versos de dez sílabas, em que só o segundo e o quarto verso rimam; (b) oito quadras de versos de dez sílabas, com rimas cruzadas em todos os versos (ABAB); (c) oito quadras de versos de sete sílabas, sem rimas; (d) dois quartetos e dois tercetos, como um soneto; (e) versos de medidas diferentes, com rima só no último verso de cada quadra.</li>
+    <li>O último verso, “Ao som das vagas, no cair do dia”: (a) mostra que a pessoa amada aceitou o convite; (b) anuncia que a noite trará tristeza; (c) repete, palavra por palavra, o primeiro verso do poema; (d) dá o som e a hora em que o convite deveria cumprir-se, e deixa o convite sem resposta; (e) explica por que a pessoa amada foi embora.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>Em relação ao poema, a canção: (a) canta os 32 versos, na ordem do livro; (b) encurta e reescreve os versos das duas primeiras quadras, salta as quadras 3 a 5 e monta um refrão com os versos 21 a 23 e o último verso; (c) canta só a última quadra, várias vezes; (d) troca o convite “Vem comigo” por uma despedida; (e) mantém intacto o sentido, porque cortar e trocar palavras não interfere na interpretação.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>Maria Firmina dos Reis é hoje lida sobretudo pelo romance <em>Úrsula</em> e pelo tema da escravidão. Discuta: que lugar tem, na leitura de uma autora negra do século XIX, um poema lírico de amor e paisagem como este? O que se perde quando a obra de uma autora é reduzida a um tema?</li>
+    <li>Analise a escansão do poema: a alternância de decassílabos heroicos e sáficos, as duas medidas de “poesia” (versos 9 e 22), a contagem discutível do verso 23. Onde o ritmo faz o que o verso diz?</li>
+    <li>A natureza que partilha o sentimento de quem fala é um traço da poesia romântica em língua portuguesa. Compare o tratamento do mar e da tarde neste poema com o de um poema romântico à sua escolha, brasileiro ou português. Não pressuponha influência direta: trabalhe com os textos.</li>
+    <li>Uma canção que reescreve oito versos, salta dezoito e faz do último verso um refrão é tradução intersemiótica, adaptação ou um texto novo? Fundamente e discuta quem ocupa a função de autor em cada camada da faixa.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, dentro da faixa</h2>
+  <p>Na Aula 3, cada grupo lê o poema ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo o poema sobre um trecho sem versos da faixa (a introdução, um dos interlúdios ou a coda; os tempos estão no mapa). Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: o poema anotado com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, o trecho da faixa) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 29–32)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true"><u>Vem</u> comigo / gozar um <u>só</u> momento, ↗<br>Tanta be<u>le</u>za / a me inspirar poe<u>si</u>a! ↘ //<br><u>Ah!</u> / vem pro<u>var</u>-me teu singelo a<u>mor</u> ↗<br>Ao som das <u>va</u>gas, // no ca<u>ir</u> do <u>di</u>a. ↘ //</div>
+  <p class="sr">Descrição do exemplo. Verso 29: ênfase em “Vem”, pausa curta, ênfase em “só”, entonação que sobe. Verso 30: ênfase na sílaba “le” de “beleza”, pausa curta, ênfase na sílaba “si” de “poesia”, entonação que desce, pausa longa. Verso 31: ênfase em “Ah!”, pausa curta, ênfase em “provar” e em “amor”, entonação que sobe, sem pausa. Verso 32: ênfase em “vagas”, pausa longa, ênfase em “cair” e em “dia”, entonação que desce, pausa longa.</p>
+  <p class="note" style="margin-top:12px">Por quê: “só” leva ênfase porque o pedido é pequeno, um momento; o verso 31 termina subindo e sem pausa, porque a frase só se completa no verso 32; a pausa longa depois de “vagas” deixa ouvir o som do mar antes de dizer a hora. O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o poema com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Gravação ou roteiro: nenhuma escolha perceptível.</td><td>Gravação ou roteiro: uma escolha perceptível (uma pausa, uma ênfase, o trecho da faixa).</td><td>Gravação ou roteiro: escolhas claras e coerentes entre si, do primeiro ao último verso.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Gravação: mesmo tom e ritmo do começo ao fim. Roteiro: quase sem sinais.</td><td>Gravação: varia a entonação na pontuação (“praias nuas!”, “poesia!”) e faz ao menos uma pausa marcada. Roteiro: sinais em parte dos versos.</td><td>Gravação: cumpre as pausas e ênfases planejadas e entra na faixa num ponto escolhido. Roteiro: sinais verso a verso e indicação do trecho da faixa (o tempo exato é opcional).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Parágrafo: opina sem citar.</td><td>Parágrafo: cita um verso.</td><td>Parágrafo: cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Parágrafo: não comenta a versão cantada.</td><td>Parágrafo: aponta uma decisão da canção (repetição, trecho sem versos, final).</td><td>Parágrafo: explica o que a decisão faz com o sentido do poema e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">A rubrica vale para os dois formatos. Os três primeiros critérios olham a gravação ou o roteiro; os dois últimos olham o parágrafo, que é igual para todos. No roteiro, nenhum critério depende de ouvir a faixa.</p>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O mesmo poema dito e cantado</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Leitura falada</span><strong>Uma voz, sem música.</strong> O poema inteiro, na voz de um estudante ou do professor.</div>
+    <div class="card"><span class="label">Rock psicodélico · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>.</div>
+    </div>
+  <p class="note" style="margin-top:14px">Numa busca rápida, não encontramos outra versão cantada deste poema. Por isso a comparação da Aula 2 é entre a palavra dita e a palavra cantada, com a tabela abaixo (a mesma do guia e da ficha). Se a turma conhecer outra versão, ela entra como terceira coluna.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Leitura falada</th><th>Esta faixa (rock)</th></tr></thead>
+    <tbody>
+      <tr><td>Duração total</td><td></td><td></td></tr>
+      <tr><td>Andamento e ritmo da fala ou do canto</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Palavras que troca ou encurta</td><td></td><td></td></tr>
+      <tr><td>Versos que salta</td><td></td><td></td></tr>
+      <tr><td>Versos que repete</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas, trechos sem versos)</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem a leitura falada nem o rock fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Maria Firmina dos Reis (1822–1917). “Uma tarde no Cuman”, do livro <em>Cantos à Beira-Mar</em> (São Luís, 1871). Texto do kit: edição de 1871. Domínio público.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do poema e dos versos cantados, as oito linhas encurtadas e reescritas das duas primeiras quadras (acréscimo da adaptação, não da poeta), o refrão montado com os versos 21 a 23 e 32, as repetições, os trechos instrumentais, gênero, direção da voz e seleção entre versões.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. E dizer “é a letra de Maria Firmina” apaga a diferença entre o que ela escreveu e o que a adaptação mudou. O poema fala de uma voz que chama outra, e a pergunta serve para a aula: numa canção feita de um poema antigo, de quem é cada palavra?</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>A poeta e a adaptação.</strong> Maria Firmina escreveu “o vento apaixonado” e “Ligeirinho baixel”. A canção diz “o vento brando” e “Ligeiro barco”. Quem muda as palavras de um poema para cantá-lo torna-se autor de quê?</li>
+    <li><strong>A ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o poema, os cortes, as palavras trocadas, o refrão e a versão final foi uma pessoa. Que decisões são de quem?</li>
+    <li><strong>A leitura.</strong> Ao ler em voz alta, a turma também escolheu quadras, pausas, ênfases e um trecho da faixa. Uma leitura é uma autoria?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP52 (obras significativas das literaturas brasileiras e de outros países, com atenção às “inserções em movimentos estéticos e culturais”), EM13LP03 e EM13LP50 (relações intertextuais entre obras), EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas, “fanclipes”). O kit atende também à Lei 10.639/2003, que tornou obrigatório o ensino de história e cultura afro-brasileira, com a leitura de uma autora negra do século XIX. A BNCC não lista autores nem escolas literárias; o poema cabe no 9.º ano do Ensino Fundamental e na 2.ª série do Ensino Médio, quando se costuma estudar o Romantismo.</div>
+    <div class="card"><span class="label">Portugal · literatura em língua portuguesa</span>Para turmas portuguesas, o poema entra como literatura em língua portuguesa: uma escritora brasileira do Romantismo, com vocabulário e formas que os alunos reconhecem da poesia romântica. Serve a projetos de leitura, a clubes de poesia e à educação literária em geral, no 3.º ciclo e no Ensino Secundário; não substitui os autores previstos nas Aprendizagens Essenciais. O guia e a ficha têm versão em português de Portugal.</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Anotação na faixa</span>Cada estudante ancora um comentário num tempo exato da canção (“aos 1:56, o último verso do poema aparece pela primeira vez...”). Juntas, as notas viram uma edição anotada do poema cantado, que pode ser publicada como playlist comentada.</div>
+    <div class="card"><span class="label">A outra canção</span>A turma monta a sua letra de canção com o mesmo poema, sem mudar nenhuma palavra da poeta: escolhe doze versos, decide a ordem e o refrão, e escreve cinco linhas que justificam os cortes. Depois compara com a letra da faixa.</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do poema.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o poema “Uma tarde no Cuman”, de Maria Firmina dos Reis, e a canção deste kit. Use só as fontes do caderno. Explique o que são as praias do Cumã, diga quais versos a canção encurtou e quais deixou de fora, deixe claro que as linhas reescritas não são da poeta e termine lendo a última quadra do poema, sem resumir o sentido dela.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre o poema “Uma tarde no Cuman” quadra a quadra e, ao lado, o que a canção faz com ele: as oito linhas encurtadas, as quadras 3 a 5 que não são cantadas, o refrão montado com os versos 21 a 23 e 32 e os trechos sem versos. Use só as fontes do caderno e mostre os tempos da faixa.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do poema (quadras, decassílabos heroicos e sáficos, rimas, figuras), o texto (edição de 1871 e letra cantada, com as diferenças), o mapa da canção (seções e tempos) e a autoria (a poeta, a adaptação, a ferramenta). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 8 sobre o vocabulário e as figuras do poema (baixel, viração, quebranto, personificação, anáfora, apóstrofe), 6 sobre métrica e rimas, com versos como exemplo, e 6 sobre a vida de Maria Firmina dos Reis e sobre as diferenças entre o poema e a letra cantada. Em cada resposta, indique o verso, o tempo da faixa ou a fonte.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido dos versos de “Uma tarde no Cuman”, 3 sobre métrica e rimas e 3 sobre o que a canção muda no poema. Depois de cada resposta minha, diga em que verso ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o poema e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar um poema de Maria Firmina dos Reis. Quero contar as sílabas poéticas do verso “Ao som das vagas, no cair do dia”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar um poema de Maria Firmina dos Reis. Faça-me uma pergunta de cada vez sobre os versos “Aqui murmura o vento apaixonado, / Ali sobre uma rocha o mar gemeu” e só comente depois da minha resposta. Quero chegar sozinho ao nome da figura de linguagem e ao efeito dela no poema. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando um poema de Maria Firmina dos Reis e uma canção que encurta e reescreve oito versos dele, feita com uma ferramenta de IA sob direção humana. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (a poeta, quem adaptou e mudou palavras, a ferramenta, quem lê em voz alta), espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
+<section id="baixar">
+  <div class="label">13 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 3 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 3 páginas</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px">
+<a href="notebooklm-uma-tarde-no-cuman.zip" download>Pacote para o NotebookLM <small>ZIP</small>
+</a>
+</div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+// Dados gerados a partir do arquivo de conteúdo. Não edite aqui: edite o conteudo.yaml e rode o gerador.
+const L=[[22.15, 28.59, "Aqui minh'alma expande-se", null], [28.59, 35.6, "De amor sinto o peito meu", null], [35.6, 41.18, "Aqui murmura o vento brando", null], [41.18, 46.03, "Ali sobre a rocha o mar gemeu", null], [72.74, 80.24, "E sobre a branca areia mansa", null], [80.24, 87.25, "A onda exausta vem morrer", null], [87.25, 92.99, "Além, na linha do horizonte", null], [92.99, 98.02, "Ligeiro barco a correr", null], [109.89, 116.92, "Vem comigo", null], [116.92, 124.26, "Ao som das vagas no cair do dia!", null], [162.85, 170.25, "Vem comigo gozar destas delícias", null], [170.25, 176.95, "Deste amor que me inspira poesia!", null], [176.95, 182.88, "Vem provar-me a ternura de tu'alma", null], [182.88, 190.36, "Ao som das vagas no cair do dia!", null], [190.36, 200.06, "Deste amor que me inspira poesia!", null], [200.06, 203.32, "Ao som das vagas", null], [203.32, 209.64, "No cair do dia!", null], [209.64, 213.66, "No cair do dia!", null], [224.15, 231.41, "Minh'alma expande-se", null], [231.41, 238.8, "No cair do dia", null], [238.8, 242.4, "Ao som das vagas", null]];
+const POEM=["Aqui minh'alma expande-se, e de amor", "Eu sinto transportado o peito meu;", "Aqui murmura o vento apaixonado,", "Ali sobre uma rocha o mar gemeu.", "E sobre a branca areia—mansamente", "A onda enfraquecida exausta morre;", "Além, na linha azul dos horizontes,", "Ligeirinho baixel nas águas corre.", "Quanta doce poesia, que me inspira", "O mago encanto destas praias nuas!", "Esta brisa, que afaga os meus cabelos,", "Semelha o acento dessas frases tuas.", "Aqui se ameigam de meu peito as dores,", "Menos ardente me goteja o pranto;", "Aqui, na lira maviosa e doce", "Minha alma trina melodioso canto.", "A mente vaga em solidões longínquas,", "Pulsa meu peito, e de paixão se exalta;", "Delírio vago, sedutor quebranto,", "Qual belo íris, meu desejo esmalta.", "Vem comigo gozar destas delícias,", "Deste amor, que me inspira poesia;", "Vem provar-me a ternura de tu'alma,", "Ao som desta poética harmonia.", "Sentirás ao ruído destas águas,", "Ao doce suspirar da viração,", "Quanto é grato o amor aqui jurado,", "Nas ribas deste mar,—na solidão.", "Vem comigo gozar um só momento,", "Tanta beleza a me inspirar poesia!", "Ah! vem provar-me teu singelo amor", "Ao som das vagas, no cair do dia."];
+const FIRST=[0, 1, 2, 3, 4, 5, 6, 7, null, null, null, null, null, null, null, null, null, null, null, null, 10, 11, 12, null, null, null, null, null, null, null, null, 9];
+const VERSE=[0, 1, 2, 3, 4, 5, 6, 7, null, 31, 20, 21, 22, 31, 21, 31, 31, 31, 0, 31, 31];
+const STANZAS=[[0, 4], [4, 8], [8, 12], [12, 16], [16, 20], [20, 24], [24, 28], [28, 32]];
+const SCAN=["A · qui · mi · nh'al · maex · <b>pan</b> · de · -se,e · dea · <b>mor</b>", "Eu · sin · to · trans · por · <b>ta</b> · doo · pei · to · <b>meu</b>", "A · qui · mur · mu · rao · <b>ven</b> · toa · pai · xo · <b>na</b>·do", "A · li · so · breu · ma · <b>ro</b> · chao · mar · ge · <b>meu</b>", "E · so · brea · bran · caa · <b>rei</b> · a · man · sa · <b>men</b>·te", "A · on · daen · fra · que · <b>ci</b> · dae · xaus · ta · <b>mo</b>·rre", "A · lém, · na · li · nhaa · <b>zul</b> · dos · ho · ri · <b>zon</b>·tes", "Li · gei · ri · nho · bai · <b>xel</b> · nas · á · guas · <b>co</b>·rre", "Quan · ta · do · ce · poe · <b>si</b> · a, · que · meins · <b>pi</b>·ra", "O · ma · goen · <b>can</b> · to · des · tas · <b>prai</b> · as · <b>nu</b>·as", "Es · ta · bri · sa, · quea · <b>fa</b> · gaos · meus · ca · <b>be</b>·los", "Se · me · lhaoa · <b>cen</b> · to · de · ssas · <b>fra</b> · ses · <b>tu</b>·as", "A · qui · sea · <b>mei</b> · gam · de · meu · <b>pei</b> · toas · <b>do</b>·res", "Me · nos · ar · <b>den</b> · te · me · go · <b>te</b> · jao · <b>pran</b>·to", "A · qui, · na · <b>li</b> · ra · ma · vi · <b>o</b> · sae · <b>do</b>·ce", "Mi · nhaal · ma · <b>tri</b> · na · me · lo · <b>dio</b> · so · <b>can</b>·to", "A · men · te · <b>va</b> · gaem · so · li · <b>dões</b> · lon · <b>gín</b>·quas", "Pul · sa · meu · <b>pei</b> · to,e · de · pai · <b>xão</b> · seex · <b>al</b>·ta", "De · lí · rio · <b>va</b> · go, · se · du · <b>tor</b> · que · <b>bran</b>·to", "Qual · be · lo · <b>í</b> · ris, · meu · de · <b>se</b> · joes · <b>mal</b>·ta", "Vem · co · mi · go · go · <b>zar</b> · des · tas · de · <b>lí</b>·cias", "Des · tea · mor, · que · meins · <b>pi</b> · ra · po · e · <b>si</b>·a", "Vem · pro · <b>var</b> · -me · a · ter · <b>nu</b> · ra · de · <b>tu'al</b>·ma", "Ao · som · des · ta · po · <b>é</b> · ti · caar · mo · <b>ni</b>·a", "Sen · ti · rás · ao · ru · <b>í</b> · do · des · tas · <b>á</b>·guas", "Ao · do · ce · sus · pi · <b>rar</b> · da · vi · ra · <b>ção</b>", "Quan · toé · gra · too · a · <b>mor</b> · a · qui · ju · <b>ra</b>·do", "Nas · ri · bas · des · te · <b>mar,</b> · na · so · li · <b>dão</b>", "Vem · co · mi · go · go · <b>zar</b> · um · só · mo · <b>men</b>·to", "Tan · ta · be · <b>le</b> · zaa · meins · pi · <b>rar</b> · poe · <b>si</b>·a", "Ah! · vem · pro · <b>var</b> · -me · teu · sin · <b>ge</b> · loa · <b>mor</b>", "Ao · som · das · <b>va</b> · gas, · no · ca · <b>ir</b> · do · <b>di</b>·a"];
+const NSIL=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];
+const MAP=[[0, "Introdução", "Só instrumentos, antes da primeira linha (22 s)."], [22.15, "Verso", "1.ª quadra (versos 1–4), em linhas encurtadas pela adaptação. É o trecho cantado de menor energia."], [46.03, "Interlúdio", "27 s sem versos, entre a 1.ª e a 2.ª quadra."], [72.74, "Verso", "2.ª quadra (versos 5–8), também encurtada. Depois de “Ligeiro barco a correr”, 12 s sem versos."], [109.89, "Pré-refrão", "A canção salta as quadras 3 a 5 e canta “Vem comigo...” e, logo, o último verso do poema: “Ao som das vagas no cair do dia!”."], [124.26, "Interlúdio", "39 s sem versos, antes do refrão. É o trecho sem versos mais longo."], [162.85, "Refrão", "Versos 21, 22 e 23 e, no lugar do 24, o verso 32. Em seguida voltam o verso 22 e o verso 32, este em pedaços: “Ao som das vagas...”, “No cair do dia!”, duas vezes."], [224.15, "Final", "Três pedaços, na ordem inversa da do poema: “Minh'alma expande-se...” (verso 1), “No cair do dia...”, “Ao som das vagas.” (verso 32). Pouco antes, aos 3:40, a energia cai."], [242.4, "Coda", "26 s só de instrumentos; é o trecho de maior energia da faixa (pico aos 4:05)."]];
+const SECS=MAP.map(m=>[m[0],m[1]]);
+const DUR=268.49;
+const COLORS={"Introdução": "var(--line)", "Verso": "#7A5A22", "Refrão": "#C9A66B", "Pré-refrão": "#a8874f", "Ponte": "#6b5a7e", "Interlúdio": "var(--bg2)", "Clímax": "#9c3d2e", "Final": "#4a4252", "Coda": "var(--line)"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+const $=id=>document.getElementById(id);
+// linha medida só no verso inteiro: acende de uma vez
+const WORDS=L.map(l=>l[3]||[[l[2],l[0]]]);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of WORDS[i]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0&&VERSE[shown]!==null){const v=document.querySelector('.verse[data-i="'+VERSE[shown]+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;WORDS[shown].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=Math.max(0,t);tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+// poema
+const poem=$("poem");
+for(const [a,b] of STANZAS){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=a;k<b;k++){
+    const t0=FIRST[k]===null?null:L[FIRST[k]][0];
+    const bt=document.createElement("button");bt.className="verse";bt.dataset.i=k;
+    bt.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+POEM[k]+'</span><span class="scan">'+SCAN[k]+'  <span style="color:var(--fg2)">('+NSIL[k]+')</span></span><span class="ts">'+(t0===null?"":fmt(t0))+'</span>';
+    if(t0!==null)bt.onclick=()=>seek(t0-0.6);
+    d.appendChild(bt);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// mapa
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+MAP.forEach(([s,name],k)=>{const e=k+1<MAP.length?MAP[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;if(name==="Interlúdio")d.style.boxShadow="inset 0 0 0 1px var(--line)";tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+(name==="Interlúdio"?";box-shadow:inset 0 0 0 1px var(--line)":"")+'"></i>'+name+'</span>')}});
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// perguntas
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
+tick();
+</script>
+
+</body>
+</html>
