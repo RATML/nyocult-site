@@ -70,6 +70,15 @@
   .abertura h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(30px,4.4vw,52px);line-height:1.18;color:var(--papel);max-width:800px;margin-top:44px;text-wrap:balance;animation:surgir 1.5s .25s ease both}
   .abertura h1 span{color:var(--ouro)}
   .abertura .sub{margin-top:22px;font-family:var(--sans);font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--suave);animation:surgir 1.5s .45s ease both}
+  /* assinatura sonora (Três Notas: Mi, Si, Sol, uma nota para cada gesto do logo) */
+  .assina{margin-top:30px;display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:8px 10px;cursor:pointer;
+    font-family:var(--sans);font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--suave);transition:color .3s;animation:surgir 1.5s .85s ease both}
+  .assina:hover,.assina:focus-visible{color:var(--papel)}
+  .assina .notas{display:inline-flex;gap:6px;align-items:flex-end;height:12px}
+  .assina .notas i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45;transition:opacity .25s,transform .25s,background .25s}
+  .assina .notas i:nth-child(1){transform:translateY(-3px)}.assina .notas i:nth-child(3){transform:translateY(-6px)}
+  .assina .notas i.on{opacity:1;background:var(--prata);box-shadow:0 0 10px rgba(201,204,211,.7)}
+  .assina[aria-pressed="true"]{color:var(--papel)}
   .acoes{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:surgir 1.5s .65s ease both}
   .botao{display:inline-block;text-decoration:none;font-family:var(--sans);font-weight:400;letter-spacing:.24em;text-transform:uppercase;font-size:12px;padding:17px 30px 15px;border:1px solid var(--prata);color:var(--papel);transition:background .3s,color .3s,border-color .3s}
   .botao:hover,.botao:focus-visible{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
@@ -310,6 +319,7 @@
     <a class="botao cheio" href="#ouvir">Ouvir</a>
     <a class="botao" href="#assistir">Assistir</a>
   </div>
+  <button class="assina" type="button" aria-pressed="false" title="Mi, Si, Sol: uma nota para cada gesto do logo"><span class="notas" aria-hidden="true"><i></i><i></i><i></i></span>Ouvir a assinatura</button>
 </header>
 
 <main>
@@ -573,6 +583,29 @@
   addEventListener('scroll',function(){if(seg.t&&!seg.ativo){clearTimeout(seg.t);seg.t=null}},{passive:true});
   doc.addEventListener('contextmenu',function(e){if(seg.ativo||doc.body.classList.contains('segurando'))e.preventDefault()});
   addEventListener('resize',function(){if(seg.ativo)desenha(abertura,giro)});
+
+  /* ---------- assinatura sonora: o obturador fecha no Si (0,90 s) e reabre no Sol (1,42 s) ---------- */
+  (function(){
+    var bt=doc.querySelector('.assina');if(!bt)return;
+    var pontos=bt.querySelectorAll('.notas i'), logo=doc.querySelector('.abertura .logo'), som=null, timers=[];
+    function acende(i){pontos[i].classList.add('on');timers.push(setTimeout(function(){pontos[i].classList.remove('on')},900))}
+    bt.addEventListener('click',function(){
+      if(!som){som=new Audio('audio/assinatura-nyocult.mp3');som.preload='auto'}
+      timers.forEach(clearTimeout);timers=[];
+      for(var k=0;k<pontos.length;k++)pontos[k].classList.remove('on');
+      som.currentTime=0;var p=som.play();if(p&&p.catch)p.catch(function(){});
+      bt.setAttribute('aria-pressed','true');
+      timers.push(setTimeout(function(){acende(0)},450));
+      timers.push(setTimeout(function(){acende(1)},900));
+      timers.push(setTimeout(function(){acende(2);if(logo){logo.classList.remove('lua-pulso');void logo.getBoundingClientRect();logo.classList.add('lua-pulso')}},1420));
+      timers.push(setTimeout(function(){bt.setAttribute('aria-pressed','false')},3000));
+      if(calmo||seg.ativo)return;
+      iris.style.visibility='visible';
+      desenha(maxAbertura(),-Math.PI/6);
+      anima(maxAbertura(),0,-Math.PI/6,Math.PI/6,880);
+      timers.push(setTimeout(function(){anima(0,maxAbertura(),Math.PI/6,-Math.PI/6,820,esconde)},1420));
+    });
+  })();
 
   /* ---------- a lua de hoje no logotipo (3), vista do hemisfério sul ---------- */
   (function(){
