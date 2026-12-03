@@ -70,6 +70,18 @@
   .abertura h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(30px,4.4vw,52px);line-height:1.18;color:var(--papel);max-width:800px;margin-top:44px;text-wrap:balance;animation:surgir 1.5s .25s ease both}
   .abertura h1 span{color:var(--ouro)}
   .abertura .sub{margin-top:22px;font-family:var(--sans);font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--suave);animation:surgir 1.5s .45s ease both}
+  /* logo animado como na vinheta do estúdio: anel se desenha, lâminas fecham, eclipse no clique (Si), nome (Sol) */
+  .abertura .logo.desenha{animation:none}
+  .logo.desenha > g > circle{stroke-dasharray:553 553;stroke-dashoffset:553;animation:anel .45s cubic-bezier(.65,0,.35,1) var(--d,0s) forwards}
+  .logo.desenha > g > path{stroke-dasharray:62 62;stroke-dashoffset:-62;opacity:0;animation:lamina .55s cubic-bezier(.55,0,1,.45) calc(var(--d,0s) + .35s) forwards}
+  .logo.desenha .lua{transform-box:fill-box;transform-origin:center;opacity:0;animation:eclipse .55s cubic-bezier(.22,1,.36,1) calc(var(--d,0s) + .9s) forwards}
+  .logo.desenha > path{opacity:0;animation:nome .6s cubic-bezier(.22,1,.36,1) calc(var(--d,0s) + 1.35s) forwards}
+  .logo.desenha > path:last-of-type{animation-delay:calc(var(--d,0s) + 1.5s)}
+  .logo.desenha.clique{animation:lua-pulso 1.1s ease calc(var(--d,0s) + .9s)}
+  @keyframes anel{to{stroke-dashoffset:0}}
+  @keyframes lamina{0%{opacity:0}30%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
+  @keyframes eclipse{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
+  @keyframes nome{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   /* assinatura sonora (Três Notas: Mi, Si, Sol, uma nota para cada gesto do logo) */
   .assina{margin-top:30px;display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:8px 10px;cursor:pointer;
     font-family:var(--sans);font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--suave);transition:color .3s;animation:surgir 1.5s .85s ease both}
@@ -528,6 +540,8 @@
     iris.classList.add('parado');desenha(0,Math.PI/6);
     var voltou=guarda('nyo-visto');guarda('nyo-visto','1');
     setTimeout(function(){anima(0,maxAbertura(),Math.PI/6,-Math.PI/6,voltou?480:820,esconde)},voltou?60:180);
+    var lg=doc.querySelector('.abertura .logo');
+    if(lg){lg.style.setProperty('--d',(voltou?.45:.8)+'s');lg.classList.add('desenha','clique')}
   }
   /* versos do escuro: um sorteado a cada vez que a cortina fecha, sem repetir o anterior (obras em domínio público) */
   var VERSOS=[
@@ -597,13 +611,11 @@
       bt.setAttribute('aria-pressed','true');
       timers.push(setTimeout(function(){acende(0)},450));
       timers.push(setTimeout(function(){acende(1)},900));
-      timers.push(setTimeout(function(){acende(2);if(logo){logo.classList.remove('lua-pulso');void logo.getBoundingClientRect();logo.classList.add('lua-pulso')}},1420));
+      timers.push(setTimeout(function(){acende(2)},1420));
       timers.push(setTimeout(function(){bt.setAttribute('aria-pressed','false')},3000));
-      if(calmo||seg.ativo)return;
-      iris.style.visibility='visible';
-      desenha(maxAbertura(),-Math.PI/6);
-      anima(maxAbertura(),0,-Math.PI/6,Math.PI/6,880);
-      timers.push(setTimeout(function(){anima(0,maxAbertura(),Math.PI/6,-Math.PI/6,820,esconde)},1420));
+      if(calmo||!logo)return;
+      logo.classList.remove('desenha','clique');void logo.getBoundingClientRect();
+      logo.style.setProperty('--d','0s');logo.classList.add('desenha','clique');
     });
   })();
 
