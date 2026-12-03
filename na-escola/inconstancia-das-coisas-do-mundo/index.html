@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inconstância das Coisas do Mundo · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: um soneto barroco atribuído a Gregório de Matos sobre o que não dura, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="Inconstância das Coisas do Mundo · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: um soneto barroco atribuído a Gregório de Matos sobre o que não dura, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/inconstancia-das-coisas-do-mundo/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+/* celular (igual às páginas publicadas) */
+.vol{flex-wrap:wrap;row-gap:8px}
+@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* estudar com IA */
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px">
+<a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+</p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 04</div>
+  <h1>Inconstância das Coisas do Mundo</h1>
+  <p class="sub">Um soneto atribuído a Gregório de Matos (Bahia, século XVII), lido em canção. Para ouvir, contar, comparar e discutir o que há dentro de um poema cantado. Faixa do álbum <em>Alucinália</em>.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, com a letra no tempo</h2>
+  <p>Os versos acendem no momento em que são cantados. A faixa tem 4 min 37 s. Os quartetos são cantados em seguida; entre o primeiro e o segundo terceto, a canção põe quase um minuto sem versos. Repare onde ela parte um verso em dois.</p>
+  <div class="player">
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="277" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 4:37</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">Nasce o Sol, e não dura mais que um dia,</div>
+    </div>
+    <div class="k-note">Tempos medidos na faixa. A maior parte acende palavra a palavra; nos versos 9, 11 e 12 e na repetição do verso 14, a medição é só do verso inteiro, e eles acendem de uma vez.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Este kit traz só a canção completa. Não há trilhas separadas de voz e de base: a leitura da turma usa os trechos sem versos da própria faixa.</p>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>Catorze versos sobre o que não dura</h2>
+  <p>Toque um verso para ouvi-lo cantado. Ligue a métrica para ver a contagem de sílabas poéticas: todos os versos têm dez. É o decassílabo do soneto clássico, em dois quartetos e dois tercetos.</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note">Na métrica, as sílabas se contam até a última tônica, e vogais vizinhas entre palavras se fundem numa só sílaba (sinalefa, ou elisão quando uma das vogais cai): “Nasce o” vira <em>ceo</em>, “segue a” vira <em>guea</em>, “pela ignorância” vira <em>laig</em>. Dentro da palavra também pode haver fusão (sinérese): em “contínuas”, <em>nuas</em> conta como uma sílaba. O contrário é o hiato: em “alegria”, no verso 11, <em>gri-a</em> conta duas sílabas.</p>
+  <p class="note">Em negrito estão as sílabas tônicas que sustentam o verso. Os catorze versos são decassílabos heroicos, com tônica na 6ª e na 10ª sílaba. Nos versos 5, 6 e 9, a 6ª sílaba é a própria palavra “Sol” ou “luz”: o verso se apoia no meio justamente naquilo que não dura.</p>
+  <p class="note">Rimas: os quartetos usam rima interpolada (ABBA ABBA), a do soneto clássico; os tercetos alternam duas rimas (CDC DCD). Todos os versos terminam em palavra paroxítona. Nos tercetos, “constância” rima com “ignorância” e com “inconstância”: a última palavra do soneto contém, negada, a palavra do verso 10.</p>
+  <p class="note">Na canção, a melodia às vezes alonga ou junta sílabas de outro jeito. A métrica acima é a do poema lido; comparar as duas é parte da atividade.</p>
+  <p class="note"><strong>Texto e letra.</strong> O texto acima segue a edição da Academia Brasileira de Letras (<em>Obras de Gregório de Matos</em>, II, <em>Lírica</em>, 1923, página 174), com a grafia atualizada e a pontuação mantida. A canção canta outra forma do texto em dois pontos. No verso 9, a edição traz “falta a firmeza”, que afirma; a canção canta “falte a firmeza”, que ordena ou deseja, como “não se dê” e “sinta-se” nos versos seguintes. No verso 11, a edição traz “sinta-se tristeza”; a letra publicada da faixa traz “sinta-se a tristeza”. E há mudanças de corte e de repetição: o verso 1 é cantado em dois pedaços; o verso 9 é interrompido em “Mas no Sol, e na Luz...” e retomado doze segundos depois, com um “E” a mais (“E na Luz falte a firmeza”); o verso 14 é cantado duas vezes. O mapa (seção 3) mostra onde.</p>
+  <p class="label" style="margin-top:18px">Atribuído a Gregório de Matos · <em style="text-transform:none;letter-spacing:.05em">Obras</em>, II, <em style="text-transform:none;letter-spacing:.05em">Lírica</em>, 1923 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o soneto</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>O verso para no Sol e na Luz.</strong> A canção parte dois versos, e nos dois o corte vem logo depois de “Sol” ou de “Luz”: “Nasce o Sol” (0:46) e “Mas no Sol, e na Luz...” (1:46). No segundo corte, a espera é de doze segundos, no trecho de menor energia da parte cantada. No poema, esses versos não têm pausa tão longa. O que a espera faz com palavras que falam do que não dura?</p>
+  <p><strong>Quase um minuto antes da conclusão.</strong> No soneto, o segundo terceto vem logo depois do primeiro. Na canção, há 58 segundos sem versos entre eles (2:14 a 3:13), e esse é o trecho de maior energia da faixa. “Começa o mundo enfim pela ignorância” entra depois, com menos energia. A conclusão soa como resposta, como cansaço ou como outra coisa?</p>
+  <p><strong>A última palavra, duas vezes.</strong> O soneto diz “A firmeza somente na inconstância” uma vez. A canção canta o verso duas vezes (3:32 e 3:43), e depois os instrumentos seguem por 49 segundos, até o volume sumir. Repetir um verso que fala de inconstância é dar firmeza a ele?</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma explica, com versos e momentos da faixa, como uma leitura cantada interpreta o soneto, e produz a sua. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O soneto</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar a faixa de 0:46 a 1:44, sem mostrar o texto. Pergunta única: a voz afirma ou pergunta? Em que momento ela muda?</span></li>
+    <li><span class="min">5–20 min</span><span><strong>Leitura e contagem.</strong> Dois estudantes leem: um os quartetos, outro os tercetos. Com o glossário (seção 5) à mão, ligar “Ouvir a métrica” e contar juntos só dois versos, o 4 e o 12.</span></li>
+    <li><span class="min">20–42 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): o que os quartetos fazem com Sol, Luz, formosura e alegria, e o que diz o último verso. Correção oral.</span></li>
+    <li><span class="min">42–50 min</span><span><strong>Fecho.</strong> Voltar à pergunta inicial: cada dupla responde em uma frase, agora com um verso. Passar a tarefa de casa: o esquema de rimas e as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–8 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha e o esquema de rimas (estão no guia). Discutir só a alternativa tentadora: a (c) da questão 3.</span></li>
+    <li><span class="min">8–30 min</span><span><strong>Canção com o mapa.</strong> Ouvir a faixa de 0:46 a 3:48, com o texto na tela (3 min 2 s). Marcar o que a canção repete, onde parte um verso e como termina (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre o interlúdio (seção 6).</span></li>
+    <li><span class="min">30–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: uma leitura falada do soneto e esta faixa (seção 8). Preencher a tabela da ficha. A leitura falada pode ser a de um estudante ou a sua.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco. Cada grupo escolhe o trecho sem versos em que vai ler e começa a marcação do roteiro: ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–15 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a faixa ou com fones. Um grupo por vez testa a entrada na caixa de som, no trecho escolhido.</span></li>
+    <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê o soneto ao vivo sobre o seu trecho, em cerca de 1 minuto. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">35–50 min</span><span><strong>De quem é este soneto?</strong> Debate de autoria com o apoio da seção 9: o soneto é atribuído a Gregório e chegou em cópias de outras mãos; a canção foi feita com uma ferramenta de IA sob direção humana; a leitura é da turma. Quem é autor de cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use o MP3 e os PDFs da seção 13.</p>
+  <p class="note"><strong>Protocolo de leitura em grupo.</strong> Quatro passos, com um papel para cada pessoa. (1) O grupo escolhe o trecho da faixa e anota o tempo de entrada. (2) Divide os versos por momentos do poema (as constatações, as perguntas, a retomada, a conclusão), e não em partes iguais. (3) Distribui os papéis: vozes, quem marca o roteiro no papel, quem opera o som e dá a entrada, quem apresenta à turma a justificativa. (4) Ensaia duas vezes: uma sem a faixa, para acertar pausas e ênfases, e uma com ela, para acertar a entrada e o volume.</p>
+  <p class="note"><strong>Como dividir o soneto no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por momento do poema; solo com eco (uma voz lê, o grupo repete só a palavra-chave, como “Sol” e “Luz” ou “inconstância”); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que a letra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais, e os trechos sem versos aparecem na linha do tempo. Na escuta comparada, esses estudantes comparam as escolhas textuais (o que a canção repete, troca e parte, e como termina) a partir da letra, sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Onde o soneto está, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>Gregório de Matos Guerra nasceu em Salvador, então capital do Brasil, em 1636, e formou-se em Direito em Coimbra. A sátira lhe deu o apelido de Boca do Inferno e um degredo em Angola. Morreu no Recife, em 1695; a data tradicionalmente aceita era 1696. Esses dados são da biografia publicada pela Academia Brasileira de Letras.</p>
+  <p>Gregório não publicou nenhum livro. No seu tempo, a imprensa era proibida no Brasil, e os poemas corriam em manuscritos, de mão em mão. Do próprio poeta não ficou manuscrito algum. O que existe são códices: cadernos copiados por outras pessoas, cerca de vinte, que não trazem sempre os mesmos poemas nem as mesmas palavras. São apógrafos (cópias), e não autógrafos. Por isso, hoje se prefere dizer “poemas atribuídos a Gregório de Matos”: não há unanimidade sobre a autoria do que leva o nome dele, e ela não pode ser comprovada poema a poema. As fontes dessas afirmações estão no guia do professor.</p>
+  <p>Este soneto mostra o problema em ponto pequeno. A edição da Academia Brasileira de Letras (1923), feita a partir de códices, traz no verso 9 “Mas no Sol, e na luz falta a firmeza”; a letra cantada diz “falte a firmeza”. Uma letra muda o modo do verbo: “falta” constata, “falte” ordena ou deseja. Não há original do poeta para decidir. Até o título é de outra mão: na edição, o soneto vem com a legenda “À instabilidade das cousas do Mundo”, e a faixa adapta a legenda com a palavra do último verso, “inconstância”.</p>
+  <p>O soneto é um exemplo do Barroco em língua portuguesa. O tema é a passagem do tempo: nada do que é bom dura. A construção é de raciocínio: quatro constatações, quatro perguntas, a retomada dos mesmos quatro termos e uma conclusão que parece contradizer-se, “A firmeza somente na inconstância”. Esse gosto pelas antíteses (luz e noite, alegria e tristeza) e pelo argumento engenhoso é o que os manuais chamam de cultismo e conceptismo.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Soneto</span>Poema de forma fixa, com catorze versos em dois quartetos e dois tercetos. A ideia costuma virar entre os quartetos e os tercetos e fechar no último verso, a “chave de ouro”.</div>
+    <div class="card"><span class="label">Decassílabo</span>Verso de dez sílabas poéticas, contadas até a última tônica. Heroico: tônicas na 6ª e na 10ª. Aqui, os catorze versos são heroicos.</div>
+    <div class="card"><span class="label">Sinalefa (ou elisão)</span>Sinalefa é a fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “segue a”, <em>guea</em>. Elisão é a queda de uma vogal átona nesse encontro. Na contagem, o efeito é o mesmo.</div>
+    <div class="card"><span class="label">Sinérese e hiato</span>Sinérese é a fusão de duas vogais dentro da palavra: “contínuas”, <em>nuas</em>. Hiato é o contrário: as vogais ficam em sílabas separadas, como em “alegri-a”, no verso 11.</div>
+    <div class="card"><span class="label">Antítese e paradoxo</span>A antítese aproxima ideias opostas: luz e noite, alegria e tristeza. No paradoxo, os opostos são afirmados da mesma coisa: a “firmeza” que só existe “na inconstância”.</div>
+    <div class="card"><span class="label">Anáfora e paralelismo</span>Anáfora é a repetição no começo dos versos: “Em tristes... / Em contínuas...”, “Como a... / Como o...”. Paralelismo é a repetição da mesma construção, como nas quatro perguntas.</div>
+    <div class="card"><span class="label">Pergunta retórica</span>Pergunta feita para fazer pensar, sem esperar resposta de alguém: “Porém se acaba o Sol, por que nascia?”.</div>
+    <div class="card"><span class="label">Disseminação e recolha</span>Procedimento comum no Barroco: os termos são espalhados ao longo do poema e depois reunidos. Sol, Luz, formosura e alegria aparecem nos versos 1 a 4 e voltam, na mesma ordem, nos versos 9 a 11.</div>
+  </div>
+  <h3>Palavras do soneto</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Formosura</span>Beleza.</div>
+    <div class="card"><span class="label">Contínuas</span>Que não param, seguidas.</div>
+    <div class="card"><span class="label">Transfigura</span>Muda de figura, de aparência.</div>
+    <div class="card"><span class="label">Gosto · pena</span>Gosto é prazer; pena é dor, sofrimento.</div>
+    <div class="card"><span class="label">Fiar-se</span>Confiar, entregar-se. O verso 8 pergunta como o prazer fica assim entregue à dor. É uma leitura possível; discuta outras.</div>
+    <div class="card"><span class="label">Firmeza · constância</span>Qualidade do que não muda nem acaba.</div>
+    <div class="card"><span class="label">Enfim</span>Afinal, por fim: palavra de quem conclui.</div>
+    <div class="card"><span class="label">Por natureza</span>Pelo modo de ser próprio de cada coisa.</div>
+  </div>
+  <h3>Universo de Gregório</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Barroco</span>Estilo do século XVII, que gosta de contrastes, de jogos de palavras e de raciocínios engenhosos. A passagem do tempo é um dos seus temas.</div>
+    <div class="card"><span class="label">Boca do Inferno</span>Apelido ligado à sátira, a parte mais conhecida da obra atribuída a Gregório. Este soneto é da parte lírica.</div>
+    <div class="card"><span class="label">Códice · apógrafo</span>Códice é um livro copiado à mão. Apógrafo é a cópia feita por outra pessoa; autógrafo é o texto escrito pelo próprio autor. De Gregório só há apógrafos.</div>
+    <div class="card"><span class="label">Lição</span>Cada forma que um trecho tem numa cópia ou numa edição. “Falta” e “falte” são duas lições do verso 9.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo soneto</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>No primeiro quarteto, cada verso fala de uma coisa boa e do que acontece com ela. Faça a lista: que coisa é, e em que ela se transforma?</li>
+    <li>Encontre, nos dois quartetos, as palavras que rimam com “dia” e as que rimam com “escura”. Em que ordem elas aparecem?</li>
+    <li>“Porém se acaba o Sol, por que nascia?” Explique com as suas palavras o que o eu não entende. Alguém responde a essa pergunta no poema?</li>
+    <li>A canção canta “Mas no Sol, e na Luz...”, espera doze segundos e só então continua. Por que alguém cantaria um verso assim, partido?</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> Os dois quartetos tratam das mesmas quatro coisas (Sol, Luz, formosura ou beleza, alegria ou gosto), mas de modos diferentes. Descreva o que cada quarteto faz com elas.</li>
+    <li><strong>Leitura cerrada.</strong> “A firmeza somente na inconstância” fecha o poema. Identifique o recurso e explique o que o verso afirma sobre os “bens” do mundo.</li>
+    <li>Nos versos 9 a 11, voltam Sol, luz, formosura e alegria. Compare a ordem com a do primeiro quarteto e diga que efeito tem essa retomada no raciocínio do soneto.</li>
+    <li>Observe os verbos dos versos 9 a 11 no texto da edição: “falta”, “não se dê”, “sinta-se”. Em que modo está cada um? O que muda se o primeiro for “falte”, como a canção canta?</li>
+    <li>Conte as sílabas dos versos 4 e 12. Em cada um há fusões de vogais; no verso 4 há também uma sinérese. Relacione o ritmo de cada verso com o que ele diz.</li>
+    <li>No soneto, o segundo terceto vem logo depois do primeiro. A canção põe 58 segundos sem versos entre eles, no trecho de maior energia da faixa, e a conclusão entra com menos energia. Essa escolha muda o modo de entender os versos 12 a 14? Argumente com o texto e com a faixa.</li>
+    <li>A edição de 1923 traz, no verso 11, “sinta-se tristeza”; a letra publicada da faixa traz “sinta-se a tristeza”. Compare as duas formas: o que o artigo muda? A métrica ajuda a escolher?</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O soneto trata da passagem do tempo sobre as coisas boas. <strong>a)</strong> Identifique o metro e o esquema de rimas. <strong>b)</strong> Explique como os quartetos e os tercetos dividem o raciocínio (constatação, pergunta, retomada, conclusão) e que papel tem o paradoxo do último verso.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>No primeiro quarteto, o Sol, a Luz, a formosura e a alegria têm em comum o fato de que: (a) são dádivas que o eu agradece; (b) são imagens usadas para descrever a pessoa amada; (c) todos acabam, e cada um dá lugar ao seu contrário; (d) duram só para quem os sabe aproveitar; (e) são ilusões dos sentidos, que não existem de verdade.</li>
+    <li>As quatro perguntas do segundo quarteto: (a) pedem a Deus que faça durar a beleza; (b) questionam por que as coisas boas existem, se não duram, e ficam sem resposta direta; (c) acusam o Sol e a Luz de enganar os homens; (d) são respondidas uma a uma no primeiro terceto; (e) mostram que o eu duvida de que o Sol volte a nascer.</li>
+    <li>No último verso, “A firmeza somente na inconstância”, o soneto afirma que, nos bens do mundo: (a) só é firme quem aceita mudar de opinião; (b) a firmeza é desejada apenas pelos inconstantes; (c) nada é firme, nem mesmo a mudança; (d) a única coisa que não muda é o fato de mudarem; (e) os bens são firmes para quem os ignora.</li>
+    <li>Nos versos 9 a 11, as palavras “Sol”, “luz”, “formosura” e “alegria”: (a) retomam, na mesma ordem, os quatro termos do primeiro quarteto, antes da conclusão; (b) aparecem na ordem inversa à do primeiro quarteto; (c) apresentam quatro termos novos, que ainda não tinham aparecido; (d) deixam de ser coisas passageiras e passam a ser eternas; (e) são comparadas umas com as outras, para decidir qual dura mais.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>A canção canta os versos 9 a 11 e só volta a cantar, com o verso 12, quase um minuto depois. Com isso, a canção: (a) deixa de fora o último terceto do soneto; (b) separa os dois tercetos com um trecho só de instrumentos, e a conclusão chega depois de uma espera que o poema não tem; (c) muda a ordem dos versos do soneto; (d) repete o primeiro terceto antes de seguir; (e) mantém intacto o sentido, porque uma espera não interfere na interpretação.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>Os estudos recentes falam em “poemas atribuídos a Gregório de Matos”, porque só há cópias de outras mãos. Discuta: o que muda na leitura deste soneto quando o nome do autor passa a ser uma atribuição? A que se liga a autoria, então: a uma pessoa, a um códice, a uma tradição de leitura?</li>
+    <li>Analise a escansão do soneto: a regularidade dos catorze heroicos, a posição de “Sol” e “luz” na 6ª sílaba dos versos 5, 6 e 9, a sinérese de “contínuas”, o hiato de “alegria” no verso 11. Onde o ritmo faz o que o verso diz?</li>
+    <li>A brevidade do que é belo é um tema antigo da lírica europeia e está em Camões. Compare o tratamento do tema neste soneto com o de um soneto de Camões à sua escolha (por exemplo, “Mudam-se os tempos, mudam-se as vontades”). Não pressuponha influência direta: trabalhe com os textos.</li>
+    <li>Uma canção que parte dois versos depois de “Sol” e de “Luz”, canta outra forma do verso 9 e põe quase um minuto de instrumentos entre os tercetos é tradução intersemiótica, adaptação ou mais uma lição do texto? Fundamente e discuta quem ocupa a função de autor em cada camada da faixa.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, dentro da faixa</h2>
+  <p>Na Aula 3, cada grupo lê o soneto ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo o soneto sobre um trecho sem versos da faixa (a introdução, o interlúdio ou a coda; os tempos estão no mapa). Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: o soneto anotado com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, o trecho da faixa) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 12–14)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true">Começa o <u>mun</u>do en<u>fim</u> / pela igno<u>rân</u>cia, ↘ //<br>E tem qual<u>quer</u> dos bens / por natureza ↗<br>A fir<u>me</u>za // so<u>men</u>te na incons<u>tân</u>cia. ↘ //</div>
+  <p class="sr">Descrição do exemplo. Verso 12: ênfase em “mundo” e em “enfim”, pausa curta, ênfase na sílaba “rân” de “ignorância”, entonação que desce, pausa longa. Verso 13: ênfase em “qualquer”, pausa curta depois de “bens”, entonação que sobe no fim, sem pausa. Verso 14: ênfase em “firmeza”, pausa longa, ênfase em “somente” e na sílaba “tân” de “inconstância”, entonação que desce, pausa longa.</p>
+  <p class="note" style="margin-top:12px">Por quê: a pausa depois de “enfim” marca a conclusão; o verso 13 termina subindo e sem pausa, porque a frase só se completa no verso 14; a pausa longa depois de “firmeza” faz o ouvinte esperar pela palavra que a contradiz. O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o soneto com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Gravação ou roteiro: nenhuma escolha perceptível.</td><td>Gravação ou roteiro: uma escolha perceptível (uma pausa, uma ênfase, o trecho da faixa).</td><td>Gravação ou roteiro: escolhas claras e coerentes entre si, do primeiro ao último verso.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Gravação: mesmo tom e ritmo do começo ao fim. Roteiro: quase sem sinais.</td><td>Gravação: varia a entonação na pontuação (“nascia?”, “dura?”) e faz ao menos uma pausa marcada. Roteiro: sinais em parte dos versos.</td><td>Gravação: cumpre as pausas e ênfases planejadas e entra na faixa num ponto escolhido. Roteiro: sinais verso a verso e indicação do trecho da faixa (o tempo exato é opcional).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Parágrafo: opina sem citar.</td><td>Parágrafo: cita um verso.</td><td>Parágrafo: cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Parágrafo: não comenta a versão cantada.</td><td>Parágrafo: aponta uma decisão da canção (repetição, trecho sem versos, final).</td><td>Parágrafo: explica o que a decisão faz com o sentido do soneto e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">A rubrica vale para os dois formatos. Os três primeiros critérios olham a gravação ou o roteiro; os dois últimos olham o parágrafo, que é igual para todos. No roteiro, nenhum critério depende de ouvir a faixa.</p>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O mesmo soneto dito e cantado</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Leitura falada</span><strong>Uma voz, sem música.</strong> A de um estudante ou a do professor.</div>
+    <div class="card"><span class="label">Rock psicodélico · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>.</div>
+    </div>
+  <p class="note" style="margin-top:14px">Numa busca rápida, não encontramos outra versão cantada deste soneto. Por isso a comparação da Aula 2 é entre a palavra dita e a palavra cantada, com a tabela abaixo (a mesma do guia e da ficha). Se a turma conhecer outra versão, ela entra como terceira coluna.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Leitura falada</th><th>Esta faixa (rock)</th></tr></thead>
+    <tbody>
+      <tr><td>Duração total</td><td></td><td></td></tr>
+      <tr><td>Andamento e ritmo da fala ou do canto</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Palavras que troca ou acrescenta</td><td></td><td></td></tr>
+      <tr><td>Versos que parte ou repete</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas, trechos sem versos)</td><td></td><td></td></tr>
+      <tr><td>Como diz as perguntas dos versos 5 a 8</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem a leitura falada nem o rock fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Atribuído a Gregório de Matos (século XVII). Chegou até nós em cópias manuscritas de outras mãos. Texto do kit: edição da Academia Brasileira de Letras, 1923. Domínio público.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do soneto e da letra cantada (com “falte” no verso 9), o título da faixa, os cortes nos versos 1 e 9, o trecho instrumental entre os tercetos, a repetição do verso 14, gênero, direção da voz e seleção entre versões.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. E dizer “Gregório escreveu assim” apaga os copistas e os editores. O soneto diz que nada fica como está, e a pergunta serve para a aula: quando um poema chega por cópias e uma canção chega por uma ferramenta, de quem é cada parte?</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>O poeta e os copistas.</strong> Não há manuscrito do próprio Gregório: os poemas vêm de códices copiados por outras pessoas, e as formas divergem (“falta” ou “falte”?). Quando um editor escolhe uma das formas, ele é um pouco autor?</li>
+    <li><strong>A ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o soneto, a letra, o gênero, os cortes, a espera entre os tercetos e a versão final foi uma pessoa. Que decisões são de quem?</li>
+    <li><strong>A leitura.</strong> Ao ler em voz alta, a turma também escolheu pausas, ênfases e um trecho da faixa. Uma leitura é uma autoria?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP52 (obras significativas das literaturas brasileiras e de outros países, com atenção às “inserções em movimentos estéticos e culturais”), EM13LP48 (a constituição da literatura brasileira lida com obras do cânone ocidental, “em especial da literatura portuguesa”), EM13LP03 e EM13LP50 (relações intertextuais entre obras), EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas, “fanclipes”). A BNCC não lista autores nem escolas literárias; Gregório de Matos costuma entrar no estudo do Barroco, em geral na 1.ª série do Ensino Médio.</div>
+    <div class="card"><span class="label">Portugal · literatura em língua portuguesa</span>Para turmas portuguesas, o soneto entra como literatura em língua portuguesa: um poeta nascido na Bahia e formado em Coimbra, lido ao lado da lírica de Camões trabalhada no 10.º ano (a mudança, o desconcerto do mundo). Serve a projetos de leitura, a clubes de poesia e à educação literária em geral; não substitui os autores previstos nas Aprendizagens Essenciais. O guia e a ficha têm versão em português de Portugal.</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Anotação na faixa</span>Cada estudante ancora um comentário num tempo exato da canção (“aos 1:46, a voz para em Luz...”). Juntas, as notas viram uma edição anotada do soneto cantado, que pode ser publicada como playlist comentada.</div>
+    <div class="card"><span class="label">Edição da turma</span>Com as duas formas do verso 9 e as do verso 11, a turma monta a sua edição do soneto: escolhe palavra por palavra, justifica por sentido, métrica e paralelismo, e escreve uma nota de editor de cinco linhas.</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do soneto.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o soneto “Nasce o Sol, e não dura mais que um dia”, atribuído a Gregório de Matos, e a canção deste kit. Use só as fontes do caderno. Explique por que se diz “atribuído”, cite os tempos da faixa em que a canção interrompe o verso “Mas no Sol, e na luz falta a firmeza” e termine lendo o último terceto, sem resumir o sentido dele.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre o soneto verso a verso e, ao lado, o que a canção faz com ele: as palavras diferentes nos versos 9 e 11, os versos cantados em dois pedaços, o trecho sem versos entre os tercetos e a repetição do último verso. Use só as fontes do caderno e mostre os tempos da faixa.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do soneto (métrica, rimas, figuras), o texto e as suas formas (edição de 1923 e letra cantada), o mapa da canção (seções e tempos) e a autoria (poeta, copistas e editores, adaptação, ferramenta). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 8 sobre o vocabulário e as figuras do soneto (antítese, paradoxo, anáfora, pergunta retórica, disseminação e recolha), 6 sobre métrica e rimas, com versos como exemplo, e 6 sobre a diferença entre autógrafo e apógrafo e sobre as diferenças entre o poema e a letra cantada. Em cada resposta, indique o verso ou o tempo da faixa.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido dos versos, 3 sobre métrica e rimas e 3 sobre o que a canção muda no soneto. Depois de cada resposta minha, diga em que verso ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o soneto e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar um soneto. Quero contar as sílabas poéticas do verso “Começa o mundo enfim pela ignorância”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar um soneto. Faça-me uma pergunta de cada vez sobre o verso “A firmeza somente na inconstância” e só comente depois da minha resposta. Quero chegar sozinho ao nome da figura de linguagem e ao efeito dela no poema. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando um soneto atribuído a Gregório de Matos, do qual só existem cópias feitas por outras pessoas, e uma canção feita com uma ferramenta de IA sob direção humana. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (o poeta, os copistas, os editores, quem adaptou, a ferramenta, quem lê em voz alta), espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
+<section id="baixar">
+  <div class="label">13 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 3 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 3 páginas</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px">
+<a href="notebooklm-inconstancia-das-coisas-do-mundo.zip" download>Pacote para o NotebookLM <small>ZIP</small>
+</a>
+</div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+// Dados gerados a partir do arquivo de conteúdo. Não edite aqui: edite o conteudo.yaml e rode o gerador.
+const L=[[46.1, 53.33, "Nasce o Sol, e não dura mais que um dia,", [["Nasce", 46.1], ["o", 47.75], ["Sol,", 48.03], ["e", 50.09], ["não", 50.27], ["dura", 50.65], ["mais", 51.21], ["que", 52.31], ["um", 52.55], ["dia,", 52.75]]], [57.7, 63.02, "Depois da Luz se segue a noite escura,", [["Depois", 57.7], ["da", 59.32], ["Luz", 59.6], ["se", 59.92], ["segue", 60.44], ["a", 60.98], ["noite", 61.18], ["escura,", 62.34]]], [64.1, 68.69, "Em tristes sombras morre a formosura,", [["Em", 64.1], ["tristes", 64.69], ["sombras", 65.43], ["morre", 66.65], ["a", 67.25], ["formosura,", 67.51]]], [69.85, 74.44, "Em contínuas tristezas a alegria.", [["Em", 69.85], ["contínuas", 70.65], ["tristezas", 71.93], ["a", 73.09], ["alegria.", 73.38]]], [79.95, 84.15, "Porém se acaba o Sol, por que nascia?", [["Porém", 79.95], ["se", 80.56], ["acaba", 80.74], ["o", 81.34], ["Sol,", 81.58], ["por", 82.1], ["que", 82.68], ["nascia?", 83.21]]], [84.8, 89.83, "Se é tão formosa a Luz, por que não dura?", [["Se", 84.8], ["é", 85.69], ["tão", 85.89], ["formosa", 86.21], ["a", 87.39], ["Luz,", 87.55], ["por", 88.29], ["que", 88.81], ["não", 89.03], ["dura?", 89.35]]], [90.8, 95.64, "Como a beleza assim se transfigura?", [["Como", 90.8], ["a", 91.71], ["beleza", 91.83], ["assim", 93.04], ["se", 94.04], ["transfigura?", 94.32]]], [98.15, 103.81, "Como o gosto da pena assim se fia?", [["Como", 98.15], ["o", 99.04], ["gosto", 99.18], ["da", 100.12], ["pena", 100.5], ["assim", 100.96], ["se", 101.82], ["fia?", 102.14]]], [106.85, 119.05, "Mas no Sol, e na Luz...", null], [119.05, 123.55, "E na Luz falte a firmeza,", null], [123.5, 128.27, "Na formosura não se dê constância,", [["Na", 123.5], ["formosura", 123.97], ["não", 125.23], ["se", 125.77], ["dê", 126.01], ["constância,", 126.81]]], [128.6, 134.82, "E na alegria sinta-se a tristeza.", null], [193.0, 201.45, "Começa o mundo enfim pela ignorância,", null], [201.45, 207.33, "E tem qualquer dos bens por natureza", [["E", 201.45], ["tem", 201.71], ["qualquer", 202.01], ["dos", 202.71], ["bens", 203.03], ["por", 205.55], ["natureza", 205.93]]], [212.35, 215.9, "A firmeza somente na inconstância.", [["A", 212.35], ["firmeza", 212.74], ["somente", 213.48], ["na", 214.2], ["inconstância.", 214.56]]], [223.6, 227.79, "A firmeza somente na inconstância.", null]];
+const POEM=["Nasce o Sol, e não dura mais que um dia,", "Depois da Luz, se segue a noite escura,", "Em tristes sombras morre a formosura,", "Em contínuas tristezas a alegria.", "Porém se acaba o Sol, por que nascia?", "Se é tão formosa a luz, por que não dura?", "Como a beleza assim se transfigura?", "Como o gosto da pena assim se fia?", "Mas no Sol, e na luz falta a firmeza", "Na formosura não se dê constância,", "E na alegria sinta-se tristeza.", "Começa o mundo enfim pela ignorância,", "E tem qualquer dos bens por natureza", "A firmeza somente na inconstância."];
+const FIRST=[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14];
+const VERSE=[0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 12, 13, 13];
+const STANZAS=[[0, 4], [4, 8], [8, 11], [11, 14]];
+const SCAN=["Nas · ceo · Sol, · e · não · <b>du</b> · ra · mais · queum · <b>di</b>·a", "De · pois · da · Luz, · se · <b>se</b> · guea · noi · tees · <b>cu</b>·ra", "Em · tris · tes · som · bras · <b>mo</b> · rrea · for · mo · <b>su</b>·ra", "Em · con · tí · nuas · tris · <b>te</b> · zas · aa · le · <b>gri</b>·a", "Po · rém · sea · ca · bao · <b>Sol*,</b> · por · que · nas · <b>ci</b>·a", "Seé · tão · for · mo · saa · <b>luz*,</b> · por · que · não · <b>du</b>·ra", "Co · moa · be · le · zaa · <b>ssim</b> · se · trans · fi · <b>gu</b>·ra", "Co · moo · gos · to · da · <b>pe</b> · naa · ssim · se · <b>fi</b>·a", "Mas · no · Sol, · e · na · <b>luz</b> · fal · taa · fir · <b>me</b>·za", "Na · for · mo · su · ra · <b>não</b> · se · dê · cons · <b>tân</b>·cia", "E · naa · le · gri · a · <b>sin</b> · ta · -se · tris · <b>te</b>·za", "Co · me · çao · mun · doen · <b>fim</b> · pe · laig · no · <b>rân</b>·cia", "E · tem · qual · quer · dos · <b>bens</b> · por · na · tu · <b>re</b>·za", "A · fir · me · za · so · <b>men</b> · te · nain · cons · <b>tân</b>·cia"];
+const NSIL=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];
+const MAP=[[0, "Introdução", "Só instrumentos, antes do primeiro verso (46 s)."], [46.1, "Verso", "1.º quarteto (versos 1–4). O verso 1 é cantado em dois pedaços: “Nasce o Sol” e, quatro segundos depois, “E não dura mais que um dia”."], [79.95, "Verso", "2.º quarteto (versos 5–8): as quatro perguntas."], [106.85, "Virada", "1.º terceto (versos 9–11). A voz canta “Mas no Sol, e na Luz...” e para; é o trecho de menor energia da parte cantada. Doze segundos depois (1:59), retoma com “E na Luz falte a firmeza”, e a energia sobe."], [134.82, "Interlúdio", "58 s sem versos, entre os dois tercetos. É o trecho de maior energia da faixa (pico aos 2:55)."], [193.0, "Final", "2.º terceto (versos 12–14). A conclusão entra com menos energia que o interlúdio. O verso 14 é cantado aos 3:32 e de novo aos 3:43."], [227.79, "Coda", "49 s só de instrumentos; no fim, o volume vai baixando até sumir."]];
+const SECS=MAP.map(m=>[m[0],m[1]]);
+const DUR=277.34;
+const COLORS={"Introdução": "var(--line)", "Verso": "#7A5A22", "Refrão": "#C9A66B", "Pré-refrão": "#a8874f", "Ponte": "#6b5a7e", "Interlúdio": "var(--bg2)", "Clímax": "#9c3d2e", "Final": "#4a4252", "Coda": "var(--line)", "Virada": "#6b5a7e"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+const $=id=>document.getElementById(id);
+// linha medida só no verso inteiro: acende de uma vez
+const WORDS=L.map(l=>l[3]||[[l[2],l[0]]]);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of WORDS[i]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0&&VERSE[shown]!==null){const v=document.querySelector('.verse[data-i="'+VERSE[shown]+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;WORDS[shown].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=Math.max(0,t);tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+// poema
+const poem=$("poem");
+for(const [a,b] of STANZAS){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=a;k<b;k++){
+    const t0=FIRST[k]===null?null:L[FIRST[k]][0];
+    const bt=document.createElement("button");bt.className="verse";bt.dataset.i=k;
+    bt.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+POEM[k]+'</span><span class="scan">'+SCAN[k]+'  <span style="color:var(--fg2)">('+NSIL[k]+')</span></span><span class="ts">'+(t0===null?"":fmt(t0))+'</span>';
+    if(t0!==null)bt.onclick=()=>seek(t0-0.6);
+    d.appendChild(bt);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// mapa
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+MAP.forEach(([s,name],k)=>{const e=k+1<MAP.length?MAP[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;if(name==="Interlúdio")d.style.boxShadow="inset 0 0 0 1px var(--line)";tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+(name==="Interlúdio"?";box-shadow:inset 0 0 0 1px var(--line)":"")+'"></i>'+name+'</span>')}});
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// perguntas
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
+tick();
+</script>
+
+</body>
+</html>

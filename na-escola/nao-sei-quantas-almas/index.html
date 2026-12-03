@@ -112,6 +112,9 @@ th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:up
 .dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
 footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
 @media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
 </style>
 
 <style>.vol{flex-wrap:wrap;row-gap:8px}@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}</style>
@@ -124,7 +127,7 @@ footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color
   <h1>Não sei quantas almas tenho</h1>
   <p class="sub">Um poema de Fernando Pessoa (1930), lido em canção. Para ouvir, contar, comparar e discutir quem é o autor de um poema cantado.</p>
   <nav class="toc" aria-label="Seções">
-    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
   </nav>
 </header>
 
@@ -205,7 +208,7 @@ footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color
     <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê a sua oitava ao vivo, em 2 a 3 minutos. A turma comenta um único critério da rubrica por grupo.</span></li>
     <li><span class="min">35–50 min</span><span><strong>Fui eu?</strong> Debate de autoria com o apoio da seção 9: Pessoa escreveu sob outros nomes; esta canção foi feita com uma ferramenta de IA sob direção humana; a leitura é da turma. Quem é autor de cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
   </ol>
-  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use os três MP3 e os PDFs da seção 12.</p>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use os três MP3 e os PDFs da seção 13.</p>
   <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que cada palavra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais. Na escuta comparada, esses estudantes comparam as escolhas textuais das duas versões a partir da letra ou da legenda (o que cada uma repete, corta, reordena e como termina), sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
   <p class="note"><strong>Como dividir a oitava no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por ideia (cada voz assume um movimento do pensamento, não dois versos fixos); solo com eco (uma voz lê, o grupo repete só a palavra-chave); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
   <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
@@ -361,12 +364,41 @@ footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color
   <div class="cards">
     <div class="card"><span class="label">Anotação na faixa</span>Cada estudante ancora um comentário num tempo exato da canção (“aos 4:09, a pergunta…”). Juntas, as notas viram uma edição anotada do poema cantado, que pode ser publicada como playlist comentada.</div>
     <div class="card"><span class="label">Remix crítico</span>Com a voz e a base separadas, a turma monta outra versão (só voz, outra ordem, voz falada sobre a base) e defende por escrito que leitura do poema ela produz.</div>
-    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas e um pedido de resumo em áudio.</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
   </div>
 </section>
 
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do poema.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o poema “Não sei quantas almas tenho”, de Fernando Pessoa, e a canção deste kit. Use só as fontes do caderno. Cite os tempos da faixa em que a canção repete versos ou fica sem voz e termine com a pergunta “Fui eu?”, sem respondê-la.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre o poema estrofe a estrofe e, ao lado, o que a canção faz com ele: os versos que repete, os momentos em que a voz silencia e o modo como termina. Use só as fontes do caderno e mostre os tempos da faixa.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do poema (três oitavas, versos de sete sílabas, rimas), as imagens de leitura e de escrita da terceira oitava, o mapa da canção (seções e tempos) e a autoria (poeta, adaptação, ferramenta, leitura da turma). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 8 sobre o vocabulário e as imagens do poema, 6 sobre métrica e rimas, com versos como exemplo, e 6 sobre o que a canção muda no poema e sobre ortônimo e heterônimos. Em cada resposta, indique o verso ou o tempo da faixa.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido dos versos, 3 sobre métrica e rimas e 3 sobre o que a canção faz com o poema. Depois de cada resposta minha, diga em que verso ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o poema e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar um poema. Quero contar as sílabas poéticas do verso “Quem tem alma não tem calma”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar um poema. Faça-me uma pergunta de cada vez sobre o verso “Sou minha própria paisagem” e só comente depois da minha resposta. Quero chegar sozinho ao nome da figura de linguagem e ao efeito dela no poema. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando um poema de Fernando Pessoa, que assinou também com nomes de autores inventados por ele, e uma canção feita a partir do poema com uma ferramenta de IA sob direção humana. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (o poeta, quem adaptou, a ferramenta, quem lê em voz alta), espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
 <section id="baixar">
-  <div class="label">12 · Para baixar</div>
+  <div class="label">13 · Para baixar</div>
   <h2>Leve para a sala</h2>
   <div class="dl">
     <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
@@ -377,7 +409,7 @@ footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color
     <a href="voz.mp3" download>Só a voz <small>MP3</small></a>
     <a href="base.mp3" download>Só a base <small>MP3</small></a>
   </div>
-  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias e fontes, prontos para enviar como fontes de um caderno.</p>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
   <div class="dl" style="margin-top:8px"><a href="notebooklm-nao-sei-quantas-almas.zip" download>Pacote para o NotebookLM <small>ZIP</small></a></div>
 </section>
 
@@ -468,6 +500,7 @@ $("vol").oninput=e=>{audio.volume=e.target.value/100};
 $("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
 (function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
 $("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
 tick();
 </script>
 
