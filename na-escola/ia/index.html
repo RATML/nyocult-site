@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IA na escola · NyoCult Studios</title>
+<meta name="description" content="Oficinas gratuitas para ler, criar e julgar com inteligência artificial a partir de poemas da língua portuguesa lidos em canção. Quem estuda decide, a IA executa, quem estuda julga e assina.">
+<meta property="og:title" content="IA na escola · NyoCult Studios">
+<meta property="og:description" content="Oficinas para ler, criar e julgar com IA a partir de poemas lidos em canção. Para professores do Brasil e de Portugal.">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/ia/">
+<meta name="theme-color" content="#17131C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17131C;--card:#201A27;--fg:#F4EEE3;--fg2:#C9CCD3;--line:#3A3243;--gold:#C9A66B;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Josefin Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:20px;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 48px}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--sans);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.topo a{color:var(--fg2);text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.topo img{width:26px;height:26px}
+.label{font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:500;font-size:clamp(40px,8vw,64px);line-height:1.05;margin:48px 0 12px}
+.sub{color:var(--fg2);font-size:22px;margin:0 0 28px}
+.kits{display:grid;gap:14px;margin:28px 0}
+.kit{display:block;padding:22px 20px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);text-decoration:none;transition:border-color .2s}
+.kit:hover,.kit:focus-visible{border-color:var(--gold)}
+.kit h2{font-weight:500;font-size:30px;line-height:1.15;margin:6px 0 6px}
+.kit p{margin:0;color:var(--fg2);font-size:18px}
+.kit .mais{display:inline-block;margin-top:12px;font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+ul{padding-left:20px;margin:8px 0 0}
+li{margin:4px 0}
+.nota{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;color:var(--fg2);font-size:17px}
+.serie{margin-top:10px!important;font-family:var(--sans);font-size:13px!important;letter-spacing:.04em}
+.periodos{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0;font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.periodos a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.periodo{font-weight:500;font-size:28px;margin:40px 0 0;scroll-margin-top:16px}
+.kits{margin:16px 0 28px}
+footer{margin-top:40px;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg2)}
+h2{font-weight:500;font-size:32px;line-height:1.15;margin:44px 0 10px}
+.regra{font-size:26px;line-height:1.3;border-left:2px solid var(--gold);padding-left:16px;margin:24px 0}
+.grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0}
+.cx{min-width:0;overflow-wrap:break-word;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.cx strong{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:600}
+.cx p{margin:0;color:var(--fg2);font-size:17px}
+.ferr{display:grid;gap:12px;margin:16px 0}
+.ferr .cx p+p{margin-top:6px}
+.tag{overflow-wrap:anywhere;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+ol{padding-left:22px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo">
+    <a href="/" aria-label="NyoCult Studios, início"><img src="/img/simbolo.svg" alt="" width="26" height="26"><span>NyoCult</span></a>
+    <a href="/na-escola/">Todos os kits</a>
+  </div>
+
+  <div class="label" style="margin-top:40px">Na escola · IA</div>
+  <h1>Ler, criar e julgar com IA</h1>
+  <p class="sub">Oficinas de uma aula que partem de um poema e da canção feita a partir dele. A turma usa a inteligência artificial como instrumento, confere o que ela diz contra o texto e decide o que assina.</p>
+
+  <p class="regra">Quem estuda decide. A IA executa. Quem estuda julga e assina.</p>
+  <p>As canções destes kits foram feitas com uma ferramenta de IA sob direção humana, e cada kit mostra quem fez o quê: o poeta, a adaptação e a ferramenta. As oficinas usam essa história real como material de aula. Nenhuma pede que a máquina faça a tarefa; todas pedem que a turma pegue os erros dela.</p>
+
+  <h2>Quatro competências</h2>
+  <p>Os nomes vêm do framework de fluência em IA publicado pela <a href="https://www.anthropic.com/ai-fluency">Anthropic</a>. Cada oficina treina uma delas mais que as outras.</p>
+  <div class="grade">
+    <div class="cx"><strong>Delegar</strong><p>Escolher o que entregar à máquina e o que guardar para si.</p></div>
+    <div class="cx"><strong>Descrever</strong><p>Pedir com precisão: forma, tom, regras, o que não fazer.</p></div>
+    <div class="cx"><strong>Discernir</strong><p>Conferir a resposta contra o poema, a métrica, a fonte.</p></div>
+    <div class="cx"><strong>Diligência</strong><p>Responder pelo uso: citar a ferramenta, dizer o que foi seu.</p></div>
+  </div>
+
+  <h2>Trilha de um bimestre</h2>
+  <p>Quatro oficinas, uma por semana, depois da primeira aula de cada kit. Cada uma tem roteiro para o professor, folha de trabalho e pedidos prontos.</p>
+  <div class="kits">
+    <a class="kit" href="/na-escola/se-eu-morresse-amanha/#oficina">
+      <div class="label">Semana 1 · Discernir · Romantismo</div>
+      <h2>Detetive de desvios</h2>
+      <p>A canção troca dois versos e assume. A máquina, recitando de memória, troca versos e não avisa. Quem inventa com mais confiança?</p>
+      <span class="mais">Se Eu Morresse Amanhã!</span>
+    </a>
+    <a class="kit" href="/na-escola/inconstancia-das-coisas-do-mundo/#oficina">
+      <div class="label">Semana 2 · Discernir · Barroco</div>
+      <h2>A máquina inconstante</h2>
+      <p>A mesma pergunta três vezes, três respostas. A turma mede a inconstância da IA e testa se ela sabe fazer antítese de verdade.</p>
+      <span class="mais">Inconstância das Coisas do Mundo</span>
+    </a>
+    <a class="kit" href="/na-escola/o-morcego/#oficina">
+      <div class="label">Semana 3 · Discernir · Pré-Modernismo</div>
+      <h2>Como é ser um morcego? E uma IA?</h2>
+      <p>O soneto, o ensaio de Thomas Nagel sobre a consciência do morcego e uma conversa com a máquina sobre a consciência dela.</p>
+      <span class="mais">O Morcego</span>
+    </a>
+    <a class="kit" href="/na-escola/nao-sei-quantas-almas/#oficina">
+      <div class="label">Semana 4 · Descrever · Modernismo português</div>
+      <h2>Um heterônimo dirigido</h2>
+      <p>Cada estudante inventa um poeta à mão, dirige a IA para escrever na voz dele e decide o que assina. De quem é o poema?</p>
+      <span class="mais">Não Sei Quantas Almas Tenho</span>
+    </a>
+  </div>
+  <p>Os outros doze kits ganham as suas oficinas depois da validação destas com professores.</p>
+
+  <h2>Musicar o poema</h2>
+  <p>Uma oficina extra, para qualquer kit, quando a turma tiver acesso a uma ferramenta de música com IA.</p>
+  <ol>
+    <li>Escolher uma estrofe do poema do kit (texto em domínio público).</li>
+    <li>Escrever o pedido de estilo com palavras próprias: gênero, andamento, instrumentos, clima.</li>
+    <li>Gerar duas versões e comparar com a canção do kit.</li>
+    <li>Marcar na letra cada palavra que a voz cantou diferente do texto.</li>
+    <li>Escrever a nota de autoria: o que foi da turma, o que foi da ferramenta, o que recusaram.</li>
+  </ol>
+  <p><strong>Regras:</strong> só textos em domínio público ou escritos pela turma; nunca pedir “no estilo de” um artista vivo; nunca enviar áudio de outras pessoas; não publicar nem monetizar o que sair de um plano gratuito; dar o crédito que cada plataforma pede.</p>
+  <div class="ferr">
+    <div class="cx"><strong>Suno</strong><p>Plano gratuito com créditos diários, canções com voz e letra própria. A partir de 13 anos; menores de 18 com consentimento dos responsáveis (na União Europeia, a idade mínima varia de 13 a 16). Uso pessoal e não comercial no plano gratuito. É a ferramenta usada nas canções destes kits.</p><p class="tag">suno.com</p></div>
+    <div class="cx"><strong>MusicGen</strong><p>Modelo aberto da Meta, com demonstração gratuita no navegador e sem cadastro. Só instrumental, sem voz: serve de trilha para declamar por cima. Licença não comercial. Bom ponto de partida para falar de dados de treino: o modelo foi treinado com música licenciada.</p><p class="tag">huggingface.co/spaces/facebook/MusicGen</p></div>
+    <div class="cx"><strong>Gemini</strong><p>Gera trechos de 30 segundos com marca d’água invisível (SynthID). Só para maiores de 18: use na tela do professor, como demonstração, e aproveite para falar de como se identifica conteúdo feito por IA.</p><p class="tag">gemini.google.com</p></div>
+    <div class="cx"><strong>Eleven Music</strong><p>Plano gratuito com alguns minutos por mês, sem download e com crédito obrigatório. Serve para comparar dois modelos com o mesmo pedido.</p><p class="tag">elevenlabs.io</p></div>
+  </div>
+  <p class="nota" style="margin-top:12px">Planos, limites e idades conferidos em dezembro de 2026 e mudam com frequência. Confira os termos de cada serviço e as regras da escola antes da aula.</p>
+
+  <h2>Nos currículos</h2>
+  <ul>
+    <li><strong>Brasil.</strong> A BNCC Computação traz a habilidade EM13CO10: conhecer os fundamentos da IA, compará-la com a inteligência humana e analisar potencialidades, riscos e limites. O MEC publicou em 2026 o documento orientador <a href="https://www.gov.br/mec/pt-br/escolas-conectadas/documentos/ia-educacao-basica.pdf">Inteligência Artificial na Educação Básica</a>, que pede articular ensinar sobre IA e ensinar com IA.</li>
+    <li><strong>Portugal.</strong> As <a href="https://portugal.gov.pt/gc25/comunicacao/comunicados/orientacoes-para-uso-responsavel-da-inteligencia-artificial-na-educacao-em-consulta-publica-por-30-dias">orientações para a utilização responsável da IA nas escolas</a> chegam às escolas a partir de janeiro de 2027: IA só quando amplia a aprendizagem, a participação e a criação, sem tirar a autonomia intelectual do aluno.</li>
+    <li><strong>UNESCO.</strong> O marco de competências em IA para estudantes (2024) organiza doze competências em quatro dimensões: mentalidade centrada no humano, ética da IA, técnicas e aplicações, desenho de sistemas. Cada oficina indica a sua.</li>
+  </ul>
+
+  <h2>Formação gratuita para o professor</h2>
+  <ul>
+    <li><a href="https://www.anthropic.com/ai-fluency">AI Fluency</a> (Anthropic): cursos gratuitos para estudantes e para educadores, em inglês.</li>
+    <li><a href="https://experience-ai.org/pt-BR/themes/ai-and-critical-thinking">Experience AI</a> (Raspberry Pi Foundation e Google DeepMind): aulas gratuitas de pensamento crítico sobre IA, em português do Brasil e de Portugal.</li>
+  </ul>
+
+  <p class="nota">Oficinas em primeira edição, em validação com professores. Retorno, correções e pedidos de parceria para <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>. Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. As oficinas citam empresas e organizações como referência; nenhuma delas patrocina este material.</p>
+
+  <footer>© 2026 NyoCult Studios · Brasil</footer>
+</div>
+</body>
+</html>
