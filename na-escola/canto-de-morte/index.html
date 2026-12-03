@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canto de Morte · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: o canto de morte de “I-Juca-Pirama”, de Gonçalves Dias, e a canção que parte dele, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="Canto de Morte · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: o canto de morte de “I-Juca-Pirama”, de Gonçalves Dias, e a canção que parte dele, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/canto-de-morte/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+/* celular (igual às páginas publicadas) */
+.vol{flex-wrap:wrap;row-gap:8px}
+@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* estudar com IA */
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px">
+<a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+</p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 15</div>
+  <h1>Canto de Morte</h1>
+  <p class="sub">O canto de morte do guerreiro tupi, do poema “I-Juca-Pirama”, de Gonçalves Dias (1851), e uma canção que canta os versos mais conhecidos dele e acrescenta versos novos. Para ouvir, contar, comparar e discutir a imagem do indígena que o poema criou. Faixa do álbum <em>Alucinália</em>.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, com a letra no tempo</h2>
+  <p>Os versos acendem no momento em que são cantados. A faixa tem 3 min 59 s, e o primeiro verso só entra em 1:04. Repare no que o guerreiro diz de si mesmo na canção, e guarde a pergunta para a leitura do poema: ele diz só isso?</p>
+  <div class="player">
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="239" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 3:59</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">Meu canto de morte</div>
+    </div>
+    <div class="k-note">Tempos medidos na faixa, verso a verso: cada verso acende inteiro no momento em que começa a ser cantado. Esta faixa não tem medição palavra a palavra. As linhas marcadas com [verso da adaptação] foram escritas para a canção por NyoCult Studios e não são de Gonçalves Dias. As outras são do poeta; uma delas foi alterada (“amigas” no lugar de “imigas”), e as repetições do refrão são arranjo da adaptação.</div>
+  </div>
+  <p class="note" style="margin-top:14px"><strong>O que é do poeta e o que é da adaptação.</strong> De Gonçalves Dias, a canção canta dez versos do começo do canto: os versos 1, 2 e 11 a 18, com uma palavra trocada no verso 16 (“amigas” no lugar de “imigas”, isto é, inimigas). São versos novos da adaptação, de NyoCult Studios, as dez linhas marcadas no karaokê, de “Nas quais, sempre bravo” a “A morte convida o bravo a morrer!” e de “Guerreiros, descende” a “Não teme a morte”. O refrão final repete versos do poeta, numa ordem decidida pela adaptação.</p>
+  <p class="note" style="margin-top:14px">Este kit traz só a canção completa. Não há trilhas separadas de voz e de base: a leitura da turma usa os trechos sem versos da própria faixa, que aqui são longos.</p>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>O que o guerreiro canta antes de morrer</h2>
+  <p>Este é um recorte do canto IV de “I-Juca-Pirama”: as três primeiras estrofes e as duas últimas. O canto inteiro tem doze estrofes e está no guia do professor. Toque um verso com tempo ao lado para ouvi-lo cantado. Ligue a métrica para ver a contagem: todos os versos têm cinco sílabas poéticas.</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note"><strong>Numeração.</strong> Os versos 1 a 22 são os versos 1 a 22 do canto IV. Os versos 23 a 38 deste recorte são as duas últimas estrofes do canto (no canto inteiro, versos 79 a 94). Entre uns e outros há sete estrofes, em que o guerreiro conta as guerras, a morte do último amigo e a caminhada com o pai cego até ser preso. Elas estão no guia do professor.</p>
+  <p class="note">Na métrica, a contagem vai até a última sílaba tônica, e vogais vizinhas entre palavras podem fundir-se numa só sílaba (sinalefa): “Que agora anda errante” conta <em>quea-go-raan-dae-rran</em>. O verso de cinco sílabas chama-se redondilha menor. Aqui, as tônicas caem sempre na 2ª e na 5ª sílaba: é uma batida regular, de tambor ou de passo.</p>
+  <p class="note">Rimas: na primeira estrofe, só os versos pares rimam (“ouvi”, “cresci”, “tupi”). Nas oitavas, três versos rimam em seguida e o quarto termina em sílaba tônica (“pujante”, “errante”, “inconstante”, e depois “nasci”); o oitavo verso rima com o quarto.</p>
+  <p class="note"><strong>Texto e letra.</strong> A canção “Canto de Morte” canta dez versos do poeta (1, 2 e 11 a 18), troca “imigas” por “amigas” no verso 16 e acrescenta dez versos novos, escritos para a canção por NyoCult Studios, em que o guerreiro diz que nunca tremeu e que não teme a morte. No poema, o canto termina de outro modo: o guerreiro chora e pede para viver, para cuidar do pai cego (versos 23 a 38). A canção não canta esse pedido. O guia do professor traz a letra linha a linha, com a origem de cada uma.</p>
+  <p class="label" style="margin-top:18px">Gonçalves Dias · <em style="text-transform:none;letter-spacing:.05em">Últimos cantos</em>, 1851 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o canto</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>O que a canção corta.</strong> A canção fica com o começo do canto, em que o guerreiro se apresenta, e não canta o fim, em que ele chora e pede para viver por causa do pai cego. No poema inteiro, é esse choro que move a história. O que se perde, e o que se ganha, quando o guerreiro só diz “sou bravo, sou forte”?</p>
+  <p><strong>O que a canção acrescenta.</strong> Os versos novos dizem “Nem um só instante / Covarde tremi!” e “Não teme a morte”. Não são de Gonçalves Dias. Eles combinam com o que o guerreiro prova no fim do poema, ou contradizem o que ele diz no canto IV?</p>
+  <p><strong>Mais música do que palavra.</strong> Em 3 min 59 s, os trechos sem versos somam mais de dois minutos e meio, e o ponto de maior energia medida (2:55 a 3:00) não tem voz. O que a música conta sozinha, entre a ponte e o último verso? É nesse trecho longo que a turma pode ler o que a canção não canta.</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma lê o canto de morte de “I-Juca-Pirama”, distingue na canção o que é de Gonçalves Dias e o que é da adaptação, discute a imagem do indígena que o poema criou, com apoio em fontes, e produz a sua leitura. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O canto no poema</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar a faixa de 1:04 a 1:16 (seis versos de Gonçalves Dias), sem mostrar o texto. Pergunta única: quem fala, a quem, e em que situação?</span></li>
+    <li><span class="min">5–20 min</span><span><strong>Leitura e contagem.</strong> Situar o canto no poema (seção 5). Cinco estudantes leem, um por estrofe. Com o glossário à mão, ligar “Ouvir a métrica” e contar juntos só dois versos, o 1 e o 8.</span></li>
+    <li><span class="min">20–42 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): como o guerreiro se apresenta, e o que ele pede no fim. Correção oral.</span></li>
+    <li><span class="min">42–50 min</span><span><strong>Fecho.</strong> Cada dupla diz em uma frase se o guerreiro do canto é corajoso, com um verso de apoio. Passar a tarefa de casa: o esquema de rimas e as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–8 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha e o esquema de rimas (estão no guia). Discutir só a alternativa tentadora: a (a) da questão 3.</span></li>
+    <li><span class="min">8–30 min</span><span><strong>Canção com o mapa.</strong> Ouvir a faixa de 1:04 a 3:51, com o texto na tela (2 min 47 s). Marcar quais versos são de Gonçalves Dias, o que dizem os versos novos e o que a canção não canta (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre a autoria dos versos (seção 6).</span></li>
+    <li><span class="min">30–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: uma leitura falada do recorte do canto e esta faixa (seção 8). Preencher a tabela da ficha. A leitura falada pode ser a de um estudante ou a do professor.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco. Cada grupo escolhe o trecho sem versos em que vai ler e as estrofes que vai ler ali, e começa a marcação do roteiro: ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma, a imagem do indígena e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–12 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a faixa ou com fones. Um grupo por vez testa a entrada na caixa de som, no trecho escolhido.</span></li>
+    <li><span class="min">12–30 min</span><span><strong>Leituras.</strong> Cada grupo lê as suas estrofes ao vivo sobre o seu trecho, em cerca de 1 minuto. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">30–50 min</span><span><strong>De quem é a voz?</strong> Debate em duas partes, com o apoio das seções 5 e 9. Primeiro: o guerreiro do poema é um personagem criado em 1851 por um poeta que leu viajantes; o que isso tem a ver com os povos indígenas de hoje? Depois: dez versos da canção são do poeta, dez são da adaptação, e voz, melodia e arranjo foram gerados com uma ferramenta de IA sob direção humana. Quem fala em cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use o MP3 e os PDFs da seção 13.</p>
+  <p class="note"><strong>Protocolo de leitura em grupo.</strong> Quatro passos, com um papel para cada pessoa. (1) O grupo escolhe o trecho da faixa e anota o tempo de entrada. (2) Divide os versos por momentos do poema (a apresentação, a memória das guerras, o pai, o pedido), e não em partes iguais. (3) Distribui os papéis: vozes, quem marca o roteiro no papel, quem opera o som e dá a entrada, quem apresenta à turma a justificativa. (4) Ensaia duas vezes: uma sem a faixa, para acertar pausas e ênfases, e uma com ela, para acertar a entrada e o volume.</p>
+  <p class="note"><strong>Como dividir o canto no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por momento do poema; solo com eco (uma voz lê, o grupo repete só a palavra-chave, como “Guerreiros”); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que a letra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais, e os trechos sem versos aparecem na linha do tempo. Na escuta comparada, esses estudantes comparam as escolhas textuais (o que a canção repete, troca e parte, e como termina) a partir da letra, sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+  <p class="note"><strong>Cuidado com a imagem do indígena</strong> O guerreiro de “I-Juca-Pirama” é um personagem de 1851, criado por um poeta romântico a partir de livros de viajantes. Não é um retrato dos povos indígenas, nem dos de ontem nem dos de hoje. Evite encenações com cocar, pintura ou “grito de guerra”. Diga “povos indígenas”, no plural, e trate Tupi e Timbira como nomes de povos e de línguas, não de “tribos” genéricas. As fontes estão na seção 5 e no guia.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Onde o canto está, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>Antônio Gonçalves Dias nasceu em Caxias, no Maranhão, em 10 de agosto de 1823, e morreu num naufrágio na costa do Maranhão, em 3 de novembro de 1864. Era filho de um comerciante português e de Vicência Ferreira, que a biografia da Academia Brasileira de Letras descreve como “mestiça”. Formou-se em Direito em Coimbra e estudou línguas e costumes indígenas: a mesma biografia o chama de “etnólogo”.</p>
+  <p>“I-Juca-Pirama” saiu no livro <em>Últimos cantos</em>, em 1851. Numa nota do livro, o poeta explica o título: traduzido da língua tupi, vale por “o que há de ser morto”. O poema tem dez cantos. Um guerreiro tupi é preso pelos Timbiras e vai ser morto num ritual. Antes, pedem que ele cante os seus feitos. É o canto IV, o deste kit. Ele conta quem é e, no fim, chora e pede para viver, porque é o guia do pai cego. O chefe o solta, mas com desprezo: quem chora não serve para o ritual. O pai, ao saber, o amaldiçoa. O filho volta, luta sozinho contra os Timbiras e prova a sua coragem. No último canto, um velho timbira conta tudo aos mais novos: “Meninos, eu vi!”.</p>
+  <p>Nos livros escolares, Gonçalves Dias é o principal poeta da primeira geração do Romantismo brasileiro e do Indianismo, que fez do indígena o herói de uma literatura nacional. O herói é uma criação literária. O poeta diz, em nota, que descreveu o ritual com base em viajantes como Hans Staden e Jean de Léry. Já o Instituto Socioambiental, ao apresentar os povos Timbira, escreve que o poeta lhes atribuiu “costumes dos Tupi do litoral, que leu nos livros dos viajantes, combinados com projeções de normas, sentimentos e aspirações próprias do meio urbano em que ele próprio viveu”.</p>
+  <p>Os povos indígenas não são personagens do passado. Os povos Timbira de hoje (Apinayé, Canela, Gavião, Krahô, Krinkatí) vivem no Maranhão, no Pará e no Tocantins e falam a língua timbira, da família jê, e não tupi. No Brasil, a lei 11.645, de 2008, torna obrigatório o estudo da história e da cultura indígena na escola. Ler “I-Juca-Pirama” é ler como o Brasil do século XIX imaginou o indígena; para conhecer os povos indígenas, é preciso ouvir as vozes deles.</p>
+  <p>A canção deste kit fica com os versos mais famosos do canto e acrescenta outros, novos, em que o guerreiro nunca tremeu. Por isso o kit pede duas leituras: a do canto, como Gonçalves Dias o escreveu, e a da canção, sabendo de quem é cada verso.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Redondilha menor</span>Verso de cinco sílabas poéticas, contadas até a última tônica. Aqui, com tônicas fixas na 2ª e na 5ª.</div>
+    <div class="card"><span class="label">Sinalefa</span>Fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “Que agora”, <em>quea-go</em>.</div>
+    <div class="card"><span class="label">Verso grave e verso agudo</span>Grave termina em palavra paroxítona (“morte”); agudo, em oxítona (“ouvi”). Nas oitavas, três graves e um agudo.</div>
+    <div class="card"><span class="label">Vocativo</span>Chamado a quem ouve: “Guerreiros”. Aparece cinco vezes no canto e marca que a fala tem plateia.</div>
+    <div class="card"><span class="label">Anáfora</span>Repetição no começo de versos seguidos: “Sou bravo, sou forte, / Sou filho do Norte”.</div>
+    <div class="card"><span class="label">Antítese</span>Aproximação de ideias opostas: “Se a vida deploro, / Também sei morrer”.</div>
+    <div class="card"><span class="label">Refrão</span>Versos que voltam. No poema, “Meu canto de morte, / Guerreiros, ouvi” abre o canto e fecha a segunda estrofe.</div>
+    <div class="card"><span class="label">Poema narrativo</span>Poema que conta uma história, com personagens e cenas. “I-Juca-Pirama” tem dez cantos.</div>
+  </div>
+  <h3>Palavras do canto</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Pujante</span>Forte, poderosa.</div>
+    <div class="card"><span class="label">Fado</span>Destino. “Fado inconstante”: sorte que muda.</div>
+    <div class="card"><span class="label">Imigas</span>Inimigas. Forma antiga e poética.</div>
+    <div class="card"><span class="label">Mendaces</span>Mentirosas, enganadoras. “Ondas mendaces”: águas traiçoeiras.</div>
+    <div class="card"><span class="label">Silvos fugaces</span>Assobios rápidos, que passam logo (fugazes).</div>
+    <div class="card"><span class="label">De penas ralado</span>Consumido pelos sofrimentos.</div>
+    <div class="card"><span class="label">Ignavo</span>Covarde, fraco.</div>
+    <div class="card"><span class="label">Corar</span>Ficar vermelho de vergonha. “Não coro do pranto”: não me envergonho de chorar.</div>
+    <div class="card"><span class="label">Deplorar</span>Lamentar, chorar a perda de algo.</div>
+  </div>
+  <h3>Universo de Gonçalves Dias</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Romantismo</span>Movimento do século XIX que valoriza o eu, o sentimento e a nação. No Brasil, os manuais costumam dividi-lo em três gerações de poetas.</div>
+    <div class="card"><span class="label">Indianismo</span>Nome escolar da literatura romântica que faz do indígena um herói nacional. É uma imagem criada por escritores não indígenas.</div>
+    <div class="card"><span class="label">Tupi</span>Nome de um conjunto de povos e de línguas. O poeta estudou a língua tupi e publicou um dicionário dela.</div>
+    <div class="card"><span class="label">Timbira</span>Conjunto de povos (Apinayé, Canela, Gavião, Krahô, Krinkatí) que vivem hoje no Maranhão, no Pará e no Tocantins e falam a língua timbira, da família jê.</div>
+    <div class="card"><span class="label">Últimos cantos</span>Livro de 1851, o terceiro de poemas de Gonçalves Dias. Traz “I-Juca-Pirama”, “Leito de folhas verdes” e “Marabá”.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo canto</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>Quem fala no canto, com quem fala e o que está para acontecer?</li>
+    <li>Liste três coisas que o guerreiro diz de si mesmo nas duas primeiras estrofes.</li>
+    <li>Nas duas últimas estrofes, o que o guerreiro pede? Por quê?</li>
+    <li>A canção tem versos que não são de Gonçalves Dias. Indique um modo de descobrir quais são.</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> Descreva como o guerreiro se apresenta nas três primeiras estrofes: de onde vem, o que viveu, que qualidades afirma. Que versos mostram que o povo dele já não é o que era?</li>
+    <li><strong>Leitura cerrada.</strong> Explique o pedido das duas últimas estrofes e a condição que o guerreiro oferece. Como ele responde, de antemão, a quem o acusar de covardia?</li>
+    <li>No resto do poema, o chefe timbira solta o prisioneiro, mas diz que quem chorou não serve para o ritual, e o pai amaldiçoa o filho. Compare o que o guerreiro diz de si nos versos 35 a 38 com o julgamento dos outros. O poema dá razão a quem?</li>
+    <li>Conte as sílabas dos versos 1 e 8. Onde há fusão de vogais? Em que sílabas caem as tônicas?</li>
+    <li>A batida do verso é sempre a mesma: tônicas na 2ª e na 5ª sílaba, em 38 versos seguidos. Que efeito tem essa regularidade num canto que fala de guerra, de marcha e de morte?</li>
+    <li>A canção canta dez versos de Gonçalves Dias e acrescenta versos da adaptação: “Nem um só instante / Covarde tremi!”, “Não teme a morte”. Compare o guerreiro da canção com o guerreiro do canto IV. O que muda?</li>
+    <li>O guerreiro do poema é um personagem criado por um poeta do século XIX a partir de livros de viajantes. Explique, com apoio no texto do contexto, por que razão não se deve ler o poema como retrato dos povos indígenas.</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O canto IV começa com “Sou bravo, sou forte” e termina com “Também sei morrer”. <strong>a)</strong> Descreva a forma do canto (medida dos versos, tônicas, rimas das oitavas). <strong>b)</strong> Explique como o guerreiro concilia, nas duas últimas estrofes, o pedido para viver com a afirmação de coragem.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>Nos versos 7 a 10, o guerreiro diz que a sua tribo: (a) nunca foi vencida; (b) foi poderosa e hoje anda sem lugar; (c) vive em paz com os vizinhos; (d) mora à beira do mar; (e) foi fundada por ele.</li>
+    <li>No verso 16, “De tribos imigas”, a palavra “imigas” quer dizer: (a) amigas; (b) inimigas; (c) antigas; (d) pequenas; (e) distantes.</li>
+    <li>Nas duas últimas estrofes do canto, o guerreiro: (a) diz que nunca tremeu e pede o golpe; (b) pede para viver enquanto o pai viver e promete voltar; (c) ameaça os que o prenderam; (d) nega ter chorado; (e) pede que matem também o pai.</li>
+    <li>Em “Guerreiros, não coro / Do pranto que choro”, o guerreiro afirma que: (a) não se envergonha de chorar; (b) não chora; (c) não sabe cantar; (d) tem vergonha de ter sido preso; (e) despreza os guerreiros.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>Na canção “Canto de Morte”, o verso “Nem um só instante / Covarde tremi!”: (a) é de Gonçalves Dias e está no canto IV; (b) é da adaptação e não está no poema; (c) é de Gonçalves Dias, mas de outro canto do poema; (d) é uma tradução de um canto tupi; (e) é o último verso do poema.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>Analise a função do canto IV na economia de “I-Juca-Pirama”: é a única fala longa do prisioneiro e o motivo da acusação de covardia. Como a redondilha menor, de batida fixa, convive com a passagem da bravata ao pranto?</li>
+    <li>Gonçalves Dias afirma em nota que a descrição do ritual “é rigorosamente exata”, com base em Staden e Léry. O Instituto Socioambiental diz que o poeta atribuiu aos Timbira costumes dos Tupi lidos nos viajantes. Discuta o estatuto do “documento” na poesia indianista.</li>
+    <li>A canção retira o pedido para viver e acrescenta versos de destemor. Isso é adaptação, redução ou reescrita? Discuta o efeito sobre a imagem do indígena: a canção reforça ou questiona o estereótipo do guerreiro que não chora?</li>
+    <li>Compare o herói deste canto com outro herói do Romantismo de língua portuguesa que você conheça (por exemplo, Peri, de “O Guarani”, de José de Alencar, ou Eurico, de “Eurico, o Presbítero”, de Alexandre Herculano). Não pressuponha influência direta: trabalhe com os textos.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, dentro da faixa</h2>
+  <p>Na Aula 3, cada grupo lê o canto ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo o canto sobre um trecho sem versos da faixa (a introdução ou o interlúdio longo; os tempos estão no mapa). Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: o canto anotado com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, o trecho da faixa) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 35–38)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true">Guer<u>rei</u>ros, / não <u>co</u>ro<br>Do <u>pran</u>to que choro; ↘ //<br>Se a vida de<u>plo</u>ro, /<br>Tam<u>bém</u> // sei mor<u>rer</u>. ↘</div>
+  <p class="sr">Descrição do exemplo. Verso 35: ênfase na sílaba “rei” de “Guerreiros”, pausa curta, ênfase em “coro”. Verso 36: ênfase em “pranto”, entonação que desce, pausa longa. Verso 37: ênfase na sílaba “plo” de “deploro”, pausa curta. Verso 38: ênfase em “Também”, pausa longa, ênfase em “morrer”, entonação que desce.</p>
+  <p class="note" style="margin-top:12px">Por quê: a pausa depois de “Guerreiros” lembra que ele fala para quem vai matá-lo; a pausa longa depois de “choro” deixa o choro existir antes da resposta; a pausa depois de “Também” separa as duas metades da frase, para que “sei morrer” soe como afirmação, e não como desculpa. O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o canto com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Gravação ou roteiro: nenhuma escolha perceptível.</td><td>Gravação ou roteiro: uma escolha perceptível (uma pausa, uma ênfase, o trecho da faixa).</td><td>Gravação ou roteiro: escolhas claras e coerentes entre si, do primeiro ao último verso.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Gravação: mesmo tom e ritmo do começo ao fim. Roteiro: quase sem sinais.</td><td>Gravação: varia a entonação na pontuação (“viver!”, “morrer.”) e faz ao menos uma pausa marcada. Roteiro: sinais em parte dos versos.</td><td>Gravação: cumpre as pausas e ênfases planejadas e entra na faixa num ponto escolhido. Roteiro: sinais verso a verso e indicação do trecho da faixa (o tempo exato é opcional).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Parágrafo: opina sem citar.</td><td>Parágrafo: cita um verso.</td><td>Parágrafo: cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Parágrafo: não comenta a versão cantada.</td><td>Parágrafo: aponta uma decisão da canção (repetição, trecho sem versos, final).</td><td>Parágrafo: explica o que a decisão faz com o sentido do canto e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">A rubrica vale para os dois formatos. Os três primeiros critérios olham a gravação ou o roteiro; os dois últimos olham o parágrafo, que é igual para todos. No roteiro, nenhum critério depende de ouvir a faixa.</p>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O canto dito e a canção que parte dele</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Leitura falada</span><strong>Uma voz, sem música</strong>, lendo o recorte do canto de Gonçalves Dias. A de um estudante ou a do professor.</div>
+    <div class="card"><span class="label">Rock psicodélico · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>: dez versos de Gonçalves Dias e dez versos novos da adaptação.</div>
+    </div>
+  <p class="note" style="margin-top:14px">Este kit não indica outra versão cantada ou gravada do poema: não fizemos uma busca sistemática de gravações. A comparação da Aula 2 é entre o canto dito e a canção, com a tabela abaixo (a mesma do guia e da ficha). Se a turma conhecer uma gravação do poema, ela entra como terceira coluna.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Canto lido</th><th>Esta faixa (rock)</th></tr></thead>
+    <tbody>
+      <tr><td>Duração total</td><td></td><td></td></tr>
+      <tr><td>O que o guerreiro diz de si</td><td></td><td></td></tr>
+      <tr><td>O que ele pede</td><td></td><td></td></tr>
+      <tr><td>Fala do pai? Chora?</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas, trechos sem versos)</td><td></td><td></td></tr>
+      <tr><td>Que imagem do guerreiro fica</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem a leitura falada nem o rock fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Gonçalves Dias (1823–1864), “I-Juca-Pirama”, canto IV, em <em>Últimos cantos</em>, 1851. Domínio público. Da canção, são dele os versos 1, 2 e 11 a 18 (o verso 16, com uma palavra trocada) e as repetições desses versos no refrão.</td></tr>
+      <tr><th>Versos novos</th><td>NyoCult Studios. Não são do poeta: “Nas quais, sempre bravo / Fiel, constante / Nem um só instante / Covarde tremi!”, “Não tremo a partida! / A morte convida o bravo a morrer!” e “Guerreiros, descende / A clava insolente! / Que um filho do Norte / Não teme a morte”.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do canto, o recorte de dez versos, a troca de “imigas” por “amigas”, a ordem e as repetições do refrão, o título da faixa, a divisão em seções, os trechos sem versos, gênero, direção da voz e seleção entre versões.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. E pôr versos novos entre versos de um poeta famoso, sem aviso, apaga a fronteira entre ele e quem adapta. Por isso este kit separa, linha a linha, o que é de Gonçalves Dias e o que é da adaptação. Há ainda uma terceira fronteira: a voz do guerreiro é a de um personagem, escrita por um poeta não indígena e cantada por uma voz gerada. Nenhuma dessas vozes fala pelos povos indígenas.</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>O poeta e a adaptação.</strong> A canção tem versos de Gonçalves Dias e versos da adaptação, que mudam o que o guerreiro diz. Como o crédito deveria aparecer para ninguém atribuir ao poeta o que ele não escreveu?</li>
+    <li><strong>A ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o canto, escreveu os versos novos e decidiu o gênero, os cortes e a versão final foi uma pessoa. Que decisões são de quem?</li>
+    <li><strong>A voz do personagem.</strong> O poema dá voz a um guerreiro tupi imaginado em 1851. A canção dá a essa voz um timbre gerado. Quem fala quando um personagem indígena é escrito e cantado por não indígenas? O que muda quando sabemos disso?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP52 (obras significativas das literaturas brasileiras, considerando “visões de mundo, diálogos com outros textos, inserções em movimentos estéticos e culturais” e “o modo como dialogam com o presente”), EM13LP49 (“a manifestação livre e subjetiva do eu lírico diante do mundo nos poemas”), EM13LP50 (relações intertextuais entre obras: aqui, entre o canto e a canção que o reescreve), EM13LP46 (compartilhar sentidos construídos na leitura e na escuta), EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas, “fanclipes”). A lei 11.645, de 2008, torna obrigatório o estudo da história e da cultura afro-brasileira e indígena. A BNCC não lista autores nem escolas literárias; Gonçalves Dias costuma entrar no estudo do Romantismo (primeira geração, Indianismo), em geral na 2.ª série do Ensino Médio.</div>
+    <div class="card"><span class="label">Portugal · literatura em língua portuguesa</span>Para turmas portuguesas, o canto entra como literatura em língua portuguesa: as Aprendizagens Essenciais de Português do Ensino Secundário falam, na introdução, da fruição de “textos literários do património português e de literaturas de língua portuguesa”. Pode ser lido ao lado do Romantismo trabalhado no 11.º ano, em que as Aprendizagens Essenciais preveem Almeida Garrett e Camilo Castelo Branco; Gonçalves Dias formou-se em Coimbra. Serve a projetos de leitura e a clubes de poesia; não substitui os autores previstos. O guia e a ficha têm versão em português de Portugal.</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Edição em duas cores</span>A turma copia a letra da canção e pinta de uma cor os versos de Gonçalves Dias e de outra os da adaptação, conferindo cada linha no poema. Depois escreve o crédito da faixa em duas linhas, como gostaria de vê-lo numa plataforma de música.</div>
+    <div class="card"><span class="label">Quem são os Timbira hoje</span>Em grupos, a turma pesquisa um povo Timbira na enciclopédia Povos Indígenas no Brasil, do Instituto Socioambiental (onde vive, que língua fala, quantas pessoas são), e compara em cinco linhas com o que o poema de 1851 mostra.</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do canto.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o canto de morte de “I-Juca-Pirama”, de Gonçalves Dias, e a canção “Canto de Morte” deste kit. Use só as fontes do caderno. Conte a situação do guerreiro, explique o que ele pede no fim do canto e deixe claro quais versos da canção são de Gonçalves Dias e quais são da adaptação, de NyoCult Studios. Não atribua nenhum verso novo ao poeta e não trate o poema como retrato dos povos indígenas.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre de um lado o canto IV de “I-Juca-Pirama”, de Gonçalves Dias, e do outro a letra da canção, com os tempos da faixa. Marque com clareza que versos como “Nem um só instante / Covarde tremi!” e “Não teme a morte” são da adaptação e que o pedido “Deixai-me viver!” não é cantado. Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do canto (redondilha menor, tônicas na 2ª e na 5ª, oitavas), o que o guerreiro diz (apresentação, guerras, o pai, o pedido), a canção (versos do poeta, versos da adaptação, seções e tempos) e a imagem do indígena (personagem de 1851, fontes do poeta, o que dizem as fontes atuais). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 7 sobre o vocabulário e as figuras do canto (imigas, mendaces, ignavo, corar, vocativo, anáfora, antítese), 6 sobre métrica e rimas, com versos como exemplo, e 7 sobre as diferenças entre o canto e a canção, incluindo quais versos são do poeta e quais são da adaptação. Em cada resposta, indique o verso do poema ou o tempo da faixa.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido do canto IV de “I-Juca-Pirama”, 3 sobre métrica e rimas e 3 sobre a canção, incluindo a autoria de cada verso cantado. Depois de cada resposta minha, diga em que verso do poema ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o canto e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar um canto de Gonçalves Dias. Quero contar as sílabas poéticas do verso “Que agora anda errante”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar um canto de Gonçalves Dias. Faça-me uma pergunta de cada vez sobre os versos “Se a vida deploro, / Também sei morrer” e só comente depois da minha resposta. Quero chegar sozinho ao nome da figura de linguagem e ao efeito dela no fim do canto. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando o canto de morte de “I-Juca-Pirama”, de Gonçalves Dias, e uma canção que canta dez versos dele, acrescenta versos novos escritos por quem adaptou e foi feita com uma ferramenta de IA sob direção humana. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (o poeta, quem escreveu os versos novos, quem dirigiu, a ferramenta, quem lê em voz alta) e sobre quem fala quando um personagem indígena é escrito por um poeta não indígena. Espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
+<section id="baixar">
+  <div class="label">13 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 3 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 3 páginas</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px">
+<a href="notebooklm-canto-de-morte.zip" download>Pacote para o NotebookLM <small>ZIP</small>
+</a>
+</div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+// Dados gerados a partir do arquivo de conteúdo. Não edite aqui: edite o conteudo.yaml e rode o gerador.
+const L=[[64.0, 66.45, "Meu canto de morte", null], [66.45, 68.95, "Guerreiros, ouvi", null], [68.95, 70.95, "Sou bravo, sou forte", null], [70.95, 72.35, "Sou filho do Norte", null], [72.35, 73.75, "Meu canto de morte", null], [73.75, 75.79, "Guerreiros, ouvi!", null], [95.5, 97.36, "Já vi cruas brigas", null], [97.36, 98.78, "De tribos amigas [no poema: “imigas”]", null], [98.78, 100.1, "E as duras fadigas", null], [100.1, 101.46, "Da guerra provei", null], [101.46, 102.84, "Nas quais, sempre bravo [verso da adaptação]", null], [102.84, 104.24, "Fiel, constante [verso da adaptação]", null], [104.24, 105.64, "Nem um só instante [verso da adaptação]", null], [105.64, 109.35, "Covarde tremi! [verso da adaptação]", null], [109.35, 111.69, "Não tremo a partida! [verso da adaptação]", null], [111.69, 114.83, "A morte convida o bravo a morrer! [verso da adaptação]", null], [182.6, 185.05, "Guerreiros, descende [verso da adaptação]", null], [185.05, 187.85, "A clava insolente! [verso da adaptação]", null], [187.85, 189.57, "Que um filho do Norte [verso da adaptação]", null], [189.57, 190.99, "Não teme a morte [verso da adaptação]", null], [190.99, 192.75, "Guerreiros, ouvi!", null], [192.75, 195.13, "Sou bravo, sou forte", null], [195.13, 196.51, "Sou filho do Norte", null], [196.51, 198.98, "Meu canto de morte", null], [198.98, 203.82, "Guerreiros, ouvi!", null], [203.82, 206.58, "Guerreiros, ouvi!", null], [206.58, 209.9, "Sou bravo! Sou forte!", null], [209.9, 212.55, "Sou filho do Norte", null], [212.55, 217.2, "Meu canto de morte", null], [217.2, 222.85, "Guerreiros, ouvi!", null], [222.85, 228.65, "Guerreiros, ouvi!", null], [228.65, 231.87, "Sou bravo! Sou forte!", null]];
+const POEM=["Meu canto de morte,", "Guerreiros, ouvi:", "Sou filho das selvas,", "Nas selvas cresci;", "Guerreiros, descendo", "Da tribo tupi.", "Da tribo pujante,", "Que agora anda errante", "Por fado inconstante,", "Guerreiros, nasci:", "Sou bravo, sou forte,", "Sou filho do Norte;", "Meu canto de morte,", "Guerreiros, ouvi.", "Já vi cruas brigas", "De tribos imigas,", "E as duras fadigas", "Da guerra provei;", "Nas ondas mendaces", "Senti pelas faces", "Os silvos fugaces", "Dos ventos que amei.", "Ao velho coitado", "De penas ralado,", "Já cego e quebrado,", "Que resta? — Morrer.", "Enquanto descreve", "O giro tão breve", "Da vida que teve,", "Deixai-me viver!", "Não vil, não ignavo,", "Mas forte, mas bravo,", "Serei vosso escravo:", "Aqui virei ter.", "Guerreiros, não coro", "Do pranto que choro;", "Se a vida deploro,", "Também sei morrer."];
+const FIRST=[0, 1, null, null, null, null, null, null, null, null, 2, 3, 4, 5, 6, 7, 8, 9, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];
+const VERSE=[0, 1, 10, 11, 12, 13, 14, 15, 16, 17, null, null, null, null, null, null, null, null, null, null, 1, 10, 11, 12, 13, 13, 10, 11, 12, 13, 13, 10];
+const STANZAS=[[0, 6], [6, 14], [14, 22], [22, 30], [30, 38]];
+const SCAN=["Meu · <b>can</b> · to · de · <b>mor</b>·te", "Gue · <b>rrei</b> · ros · ou · <b>vi</b>", "Sou · <b>fi</b> · lho · das · <b>sel</b>·vas", "Nas · <b>sel</b> · vas · cres · <b>ci</b>", "Gue · <b>rrei</b> · ros · des · <b>cen</b>·do", "Da · <b>tri</b> · bo · tu · <b>pi</b>", "Da · <b>tri</b> · bo · pu · <b>jan</b>·te", "Quea · <b>go</b> · raan · dae · <b>rran</b>·te", "Por · <b>fa</b> · doin · cons · <b>tan</b>·te", "Gue · <b>rrei</b> · ros · nas · <b>ci</b>", "Sou · <b>bra</b> · vo · sou · <b>for</b>·te", "Sou · <b>fi</b> · lho · do · <b>Nor</b>·te", "Meu · <b>can</b> · to · de · <b>mor</b>·te", "Gue · <b>rrei</b> · ros · ou · <b>vi</b>", "Já · <b>vi</b> · cru · as · <b>bri</b>·gas", "De · <b>tri</b> · bos · i · <b>mi</b>·gas", "Eas · <b>du</b> · ras · fa · <b>di</b>·gas", "Da · <b>gue</b> · rra · pro · <b>vei</b>", "Nas · <b>on</b> · das · men · <b>da</b>·ces", "Sen · <b>ti</b> · pe · las · <b>fa</b>·ces", "Os · <b>sil</b> · vos · fu · <b>ga</b>·ces", "Dos · <b>ven</b> · tos · quea · <b>mei</b>", "Ao · <b>ve</b> · lho · coi · <b>ta</b>·do", "De · <b>pe</b> · nas · ra · <b>la</b>·do", "Já · <b>ce</b> · goe · que · <b>bra</b>·do", "Que · <b>res</b> · ta · Mo · <b>rrer</b>", "En · <b>quan</b> · to · des · <b>cre</b>·ve", "O · <b>gi</b> · ro · tão · <b>bre</b>·ve", "Da · <b>vi</b> · da · que · <b>te</b>·ve", "Dei · <b>xai</b> · me · vi · <b>ver</b>", "Não · <b>vil</b> · não · ig · <b>na</b>·vo", "Mas · <b>for</b> · te · mas · <b>bra</b>·vo", "Se · <b>rei</b> · vo · ssoes · <b>cra</b>·vo", "A · <b>qui</b> · vi · rei · <b>ter</b>", "Gue · <b>rrei</b> · ros · não · <b>co</b>·ro", "Do · <b>pran</b> · to · que · <b>cho</b>·ro", "Sea · <b>vi</b> · da · de · <b>plo</b>·ro", "Tam · <b>bém</b> · sei · mo · <b>rrer</b>"];
+const NSIL=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5];
+const MAP=[[0, "Introdução", "Só instrumentos, por 1 min 4 s, antes do primeiro verso."], [64.0, "Refrão", "Seis versos de Gonçalves Dias: 1, 2 e 11 a 14. “Meu canto de morte, / Guerreiros, ouvi”. É o trecho cantado de menor energia."], [75.79, "Interlúdio", "20 s sem versos."], [95.5, "Verso", "Quatro versos do poeta (15 a 18), com “amigas” no lugar de “imigas”, e, a partir de 1:41, quatro versos da adaptação: “Nem um só instante / Covarde tremi!”."], [109.35, "Ponte", "Dois versos da adaptação: “Não tremo a partida! / A morte convida o bravo a morrer!”."], [114.83, "Interlúdio", "1 min 8 s sem versos. A energia sobe até o ponto mais alto da faixa (2:55 a 3:00)."], [182.6, "Verso", "Quatro versos da adaptação: “Guerreiros, descende / A clava insolente! / Que um filho do Norte / Não teme a morte”."], [190.99, "Refrão", "Os versos 2 e 11 a 14 do poeta, repetidos até 3:51 em ordem decidida pela adaptação. A última linha cantada é “Sou bravo! Sou forte!” (3:48)."], [231.87, "Final", "Os instrumentos fecham a faixa (7 s)."]];
+const SECS=MAP.map(m=>[m[0],m[1]]);
+const DUR=239.38;
+const COLORS={"Introdução": "var(--line)", "Verso": "#7A5A22", "Refrão": "#C9A66B", "Pré-refrão": "#a8874f", "Ponte": "#6b5a7e", "Interlúdio": "var(--bg2)", "Clímax": "#9c3d2e", "Final": "#4a4252", "Coda": "var(--line)"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+const $=id=>document.getElementById(id);
+// linha medida só no verso inteiro: acende de uma vez
+const WORDS=L.map(l=>l[3]||[[l[2],l[0]]]);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of WORDS[i]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0&&VERSE[shown]!==null){const v=document.querySelector('.verse[data-i="'+VERSE[shown]+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;WORDS[shown].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=Math.max(0,t);tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+// poema
+const poem=$("poem");
+for(const [a,b] of STANZAS){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=a;k<b;k++){
+    const t0=FIRST[k]===null?null:L[FIRST[k]][0];
+    const bt=document.createElement("button");bt.className="verse";bt.dataset.i=k;
+    bt.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+POEM[k]+'</span><span class="scan">'+SCAN[k]+'  <span style="color:var(--fg2)">('+NSIL[k]+')</span></span><span class="ts">'+(t0===null?"":fmt(t0))+'</span>';
+    if(t0!==null)bt.onclick=()=>seek(t0-0.6);
+    d.appendChild(bt);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// mapa
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+MAP.forEach(([s,name],k)=>{const e=k+1<MAP.length?MAP[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;if(name==="Interlúdio")d.style.boxShadow="inset 0 0 0 1px var(--line)";tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+(name==="Interlúdio"?";box-shadow:inset 0 0 0 1px var(--line)":"")+'"></i>'+name+'</span>')}});
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// perguntas
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
+tick();
+</script>
+
+</body>
+</html>

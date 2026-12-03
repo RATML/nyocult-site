@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Morcego · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: o soneto “O Morcego”, de Augusto dos Anjos, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="O Morcego · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: o soneto “O Morcego”, de Augusto dos Anjos, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/o-morcego/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+/* celular (igual às páginas publicadas) */
+.vol{flex-wrap:wrap;row-gap:8px}
+@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* estudar com IA */
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px">
+<a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+</p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 06</div>
+  <h1>O Morcego</h1>
+  <p class="sub">Um soneto de Augusto dos Anjos (<em>Eu</em>, 1912), lido em canção. Para ouvir, contar, comparar e discutir o que há dentro de um poema cantado. Faixa do álbum <em>Alucinália</em>.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, com a letra no tempo</h2>
+  <p>Cada verso acende no momento em que começa a ser cantado. A faixa tem 4 min 21 s. Os quartetos são separados por 35 segundos sem versos; o último terceto vira refrão. Repare no que acontece com a palavra “Chego”.</p>
+  <div class="player">
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="260" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 4:20</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">Meia-noite. Ao meu quarto me recolho.</div>
+    </div>
+    <div class="k-note">Tempos medidos na faixa, verso a verso: cada verso acende inteiro no momento em que começa a ser cantado. Esta faixa não tem medição palavra a palavra. O último grito, “A Consciência!”, é cantado perto de 3:56 e não acende: o arquivo de tempos o registra dez segundos depois, e esse registro não confere com o áudio.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Este kit traz só a canção completa. Não há trilhas separadas de voz e de base: a leitura da turma usa os trechos sem versos da própria faixa.</p>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>Catorze versos, um quarto e um morcego</h2>
+  <p>Toque um verso para ouvi-lo cantado. Ligue a métrica para ver a contagem de sílabas poéticas: todos os versos têm dez. É o decassílabo do soneto clássico, em dois quartetos e dois tercetos.</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note">Na métrica, as sílabas são contadas até a última tônica, e vogais vizinhas entre palavras cabem numa só sílaba (sinalefa, ou elisão quando uma das vogais cai): “quarto me” não muda, mas “bruta ardência” vira <em>taar</em> e “de um” vira <em>deum</em>. A fusão passa até por cima de um ponto: em “Meia-noite. Ao meu”, <em>teAo</em> conta uma sílaba. Dentro da palavra também pode haver fusão (sinérese): “goela” conta duas sílabas, <em>goe-la</em>.</p>
+  <p class="note">Em negrito estão as sílabas tônicas que sustentam o verso. Quase todos os versos têm tônica na 6ª e na 10ª sílaba (decassílabo heroico). O verso 4 apoia-se na 4ª, na 8ª e na 10ª, como o decassílabo sáfico. O verso 7 é o mais apertado do soneto: para caber em dez sílabas, funde vogais cinco vezes (“E olho o”, “teto. E”, “vejo-o ainda”, “ainda, igual”, “a um”). O verso 14 é o contrário: uma palavra só, “Imperceptivelmente”, ocupa seis das dez sílabas.</p>
+  <p class="note">Rimas: ABBA nos primeiros quatro versos e BAAB nos quatro seguintes, com as mesmas duas rimas trocando de lugar; CDE CDE nos tercetos. Todos os versos terminam em palavra paroxítona. No verso 7, “olho” aparece duas vezes: primeiro é verbo (“E olho o teto”), depois é nome (“igual a um olho”). O eu olha, e a coisa olha de volta.</p>
+  <p class="note">Na canção, a melodia às vezes alonga ou junta sílabas de outro jeito. A métrica acima é a do poema lido; comparar as duas é parte da atividade.</p>
+  <p class="note"><strong>Texto e letra.</strong> O texto acima segue a primeira edição do livro <em>Eu</em> (Rio de Janeiro, 1912, página 13), com a grafia atualizada e a pontuação mantida. A canção canta as mesmas palavras, com três tipos de mudança. Na pontuação: ponto de exclamação no fim dos versos 4, 6 e 13, e reticências no verso 5 e no primeiro terceto. No corte: o poema termina o verso 9 em “Chego” e começa o 10 em “A tocá-lo”; a canção canta “Pego de um pau... esforços faço...” e, depois, “Chego a tocá-lo! Minh’alma se concentra...”. Na repetição: o verso 12 é cantado duas vezes, a segunda entre os versos 13 e 14; no final voltam só pedaços, “À noite ele entra!”, “Em nosso quarto!” e “A Consciência!”. O mapa (seção 3) mostra onde.</p>
+  <p class="label" style="margin-top:18px">Augusto dos Anjos · <em style="text-transform:none;letter-spacing:.05em">Eu</em>, 1912 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o soneto</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>“Chego” muda de verso.</strong> No soneto, o verso 9 para em “Chego”, e o leitor só descobre no verso seguinte aonde o eu chega: “A tocá-lo”. A canção junta as duas partes (“Chego a tocá-lo!”, 2:23). A frase fica inteira, mas “Chego” já não rima com “morcego” no fim do verso. O que a turma prefere: o braço suspenso do poema ou o golpe inteiro da canção?</p>
+  <p><strong>A pergunta fica sem resposta por meio minuto.</strong> “Que ventre produziu tão feio parto?!” (2:30) é seguido de 29 segundos sem versos. No poema, a resposta vem na linha seguinte. O que esse intervalo faz com a revelação do verso 12?</p>
+  <p><strong>A resposta vira refrão.</strong> O poema diz uma vez “A Consciência Humana é este morcego!”. A canção diz duas (3:04 e 3:17), e a segunda entra no meio da frase “ele entra / Imperceptivelmente em nosso quarto”. No fim sobram três gritos, e o último é “A Consciência!”. Uma coisa que entra “imperceptivelmente” pode ser gritada?</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma explica, com versos e momentos da faixa, como uma leitura cantada interpreta o soneto, e produz a sua. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O soneto</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar a faixa de 0:41 a 1:09, sem mostrar o texto. Pergunta única: onde está quem canta, e o que há com ele nesse lugar?</span></li>
+    <li><span class="min">5–20 min</span><span><strong>Leitura e contagem.</strong> Dois estudantes leem: um os quartetos, outro os tercetos. Com o glossário (seção 5) à mão, ligar “Ouvir a métrica” e contar juntos só dois versos, o 1 e o 14.</span></li>
+    <li><span class="min">20–42 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): o que o eu faz contra o morcego e o que muda de “meu quarto” para “nosso quarto”. Correção oral.</span></li>
+    <li><span class="min">42–50 min</span><span><strong>Fecho.</strong> Voltar à pergunta inicial: cada dupla responde em uma frase, agora com um verso. Passar a tarefa de casa: o esquema de rimas e as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–8 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha e o esquema de rimas (estão no guia). Discutir só a alternativa tentadora: a (b) da questão 3.</span></li>
+    <li><span class="min">8–30 min</span><span><strong>Canção com o mapa.</strong> Ouvir a faixa de 0:41 a 4:00, com o texto na tela (3 min 19 s). Marcar o que a canção repete, onde muda o corte dos versos e como termina (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre “Chego” (seção 6).</span></li>
+    <li><span class="min">30–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: uma leitura falada do soneto e esta faixa (seção 8). Preencher a tabela da ficha. A leitura falada pode ser a de um estudante ou a sua.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco. Cada grupo escolhe o trecho sem versos em que vai ler e começa a marcação do roteiro: ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–15 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a faixa ou com fones. Um grupo por vez testa a entrada na caixa de som, no trecho escolhido.</span></li>
+    <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê o soneto ao vivo sobre o seu trecho, em cerca de 1 minuto. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">35–50 min</span><span><strong>Quem fez o quê?</strong> Debate de autoria com o apoio da seção 9: o soneto é de Augusto dos Anjos; a canção foi feita com uma ferramenta de IA sob direção humana; a leitura é da turma. Quem é autor de cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use o MP3 e os PDFs da seção 13.</p>
+  <p class="note"><strong>Protocolo de leitura em grupo.</strong> Quatro passos, com um papel para cada pessoa. (1) O grupo escolhe o trecho da faixa e anota o tempo de entrada. (2) Divide os versos por momentos do poema (a cena, a defesa, o ataque, a revelação), e não em partes iguais. (3) Distribui os papéis: vozes, quem marca o roteiro no papel, quem opera o som e dá a entrada, quem apresenta à turma a justificativa. (4) Ensaia duas vezes: uma sem a faixa, para acertar pausas e ênfases, e uma com ela, para acertar a entrada e o volume.</p>
+  <p class="note"><strong>Como dividir o soneto no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por momento do poema; solo com eco (uma voz lê, o grupo repete só a palavra-chave, como “ainda” ou “à noite, ele entra”); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que a letra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais, e os trechos sem versos aparecem na linha do tempo. Na escuta comparada, esses estudantes comparam as escolhas textuais (o que a canção repete, troca e parte, e como termina) a partir da letra, sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Onde o soneto está, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>Augusto dos Anjos nasceu em 1884 no Engenho Pau d’Arco, na Paraíba, formou-se em Direito no Recife e viveu de dar aulas. Publicou um único livro, <em>Eu</em>, em 1912, pago por ele mesmo com a ajuda de um irmão. Morreu de pneumonia em Leopoldina, Minas Gerais, em 1914, aos 30 anos. Depois da morte, o amigo Órris Soares reuniu outros poemas, e o livro passou a circular como <em>Eu e outras poesias</em>.</p>
+  <p>“O Morcego” está no <em>Eu</em>, na página 13 da primeira edição. É um soneto que conta uma cena de terror doméstico em catorze versos: um homem se recolhe à meia-noite, encontra um morcego no quarto, tranca a porta, olha o teto e vê o bicho “ainda” lá, em voltas sobre a rede. Tenta acertá-lo com um pau. Só no último terceto o poema diz o que o morcego é.</p>
+  <p>Os livros didáticos brasileiros costumam pôr Augusto dos Anjos no Pré-Modernismo, nome dado aos autores das duas primeiras décadas do século XX que não cabem bem nas escolas anteriores. A forma dele é a dos parnasianos, com soneto, decassílabo e rima rica. O gosto pela noite e pelo símbolo lembra os simbolistas. O vocabulário vem também da ciência do seu tempo: neste soneto, a sede é uma “ardência orgânica”. E a fala do dia a dia entra no verso: “Pego de um pau”, “a gente”.</p>
+  <p>O morcego do poema é uma alegoria: uma imagem concreta que, do começo ao fim, está no lugar de uma ideia. A ideia só é nomeada no verso 12, com maiúsculas: a Consciência Humana. A palavra pode ser lida como a consciência moral, a que acusa e não deixa dormir, ou como o simples fato de pensar e de saber de si. O poema não escolhe.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Soneto</span>Poema de forma fixa, com catorze versos em dois quartetos e dois tercetos. A ideia costuma virar entre os quartetos e os tercetos e fechar no último verso, a “chave de ouro”.</div>
+    <div class="card"><span class="label">Decassílabo</span>Verso de dez sílabas poéticas, contadas até a última tônica. Heroico: tônicas na 6ª e na 10ª. Sáfico: tônicas na 4ª, na 8ª e na 10ª.</div>
+    <div class="card"><span class="label">Sinalefa (ou elisão)</span>Sinalefa é a fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “de um”, <em>deum</em>. Elisão é a queda de uma vogal átona nesse encontro. Na contagem, o efeito é o mesmo.</div>
+    <div class="card"><span class="label">Cavalgamento</span>A frase não acaba no fim do verso e continua no seguinte. Também se diz encadeamento ou <em>enjambement</em>. Exemplo: “Chego / A tocá-lo”.</div>
+    <div class="card"><span class="label">Alegoria</span>Imagem concreta que representa uma ideia do começo ao fim do texto. Aqui, o morcego está no lugar da Consciência Humana.</div>
+    <div class="card"><span class="label">Comparação</span>Aproximação de duas coisas com uma palavra de ligação: o morcego é “igual a um olho”.</div>
+    <div class="card"><span class="label">Apóstrofe</span>Chamamento direto a alguém. Em “E, agora, vede”, o eu fala com quem lê.</div>
+    <div class="card"><span class="label">Chave de ouro</span>O fecho do soneto, que resume ou vira o sentido de tudo o que veio antes.</div>
+  </div>
+  <h3>Palavras do soneto</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Recolher-se</span>Ir para o quarto, para dormir.</div>
+    <div class="card"><span class="label">Vede</span>Forma do verbo ver: “vejam vocês”. É um pedido a quem lê.</div>
+    <div class="card"><span class="label">Ardência</span>Sensação de queimação.</div>
+    <div class="card"><span class="label">Goela</span>Garganta.</div>
+    <div class="card"><span class="label">Ígneo · escaldante</span>Ígneo é o que é de fogo. Escaldante é o que queima como água fervente.</div>
+    <div class="card"><span class="label">Molho</span>Aqui, um líquido espesso e quente: é a imagem da sede, que queima a garganta.</div>
+    <div class="card"><span class="label">Ferrolho</span>Tranca de ferro que corre para fechar a porta.</div>
+    <div class="card"><span class="label">Rede</span>Rede de dormir, pendurada no quarto. O morcego gira sobre ela.</div>
+  </div>
+  <h3>Universo de Augusto dos Anjos</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Eu (1912)</span>O único livro que o poeta publicou. O título é o pronome.</div>
+    <div class="card"><span class="label">Pré-Modernismo</span>Nome que os livros didáticos brasileiros dão aos autores do começo do século XX, entre o Parnasianismo e o Simbolismo, de um lado, e o Modernismo de 1922, do outro.</div>
+    <div class="card"><span class="label">Vocabulário científico</span>Palavras de laboratório dentro do verso. Neste soneto: “ardência orgânica”.</div>
+    <div class="card"><span class="label">Fala comum</span>Ao lado das palavras raras, o poema usa as do dia a dia: “Pego de um pau”, “a gente”.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo soneto</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>Conte com as suas palavras o que acontece no quarto, do verso 1 ao verso 11. O que o homem faz para se livrar do morcego?</li>
+    <li>Encontre, nos dois quartetos, as palavras que rimam com “recolho” e as que rimam com “vede”. Em que ordem elas aparecem em cada estrofe?</li>
+    <li>No verso 7, o morcego é “igual a um olho”. Por que razão um morcego que gira no teto lembraria um olho?</li>
+    <li>No fim, a canção grita três coisas: “À noite ele entra!”, “Em nosso quarto!” e “A Consciência!”. De que versos do soneto saíram esses pedaços?</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> Nos versos 5 a 9, o eu tenta três coisas contra o morcego. Localize cada uma e diga o que a palavra “ainda”, no verso 7, informa sobre o resultado.</li>
+    <li><strong>Leitura cerrada.</strong> O verso 1 fala em “meu quarto”; o verso 14, em “nosso quarto”. O verso 13 diz “a gente”. Explique o que essa passagem do singular para o plural faz com a história contada nos quartetos.</li>
+    <li>“A Consciência Humana é este morcego!” Identifique o recurso que sustenta o soneto inteiro e diga que qualidades do morcego passam para a consciência. Use ao menos dois versos.</li>
+    <li>No verso 4, “Morde-me a goela ígneo e escaldante molho”. Quem ou o que morde? Há mais de uma resposta possível: apresente duas e diga qual o texto apoia melhor.</li>
+    <li>Conte as sílabas dos versos 1 e 14. O verso 1 tem duas frases e sete palavras; o verso 14 tem uma palavra de seis sílabas. Relacione o ritmo de cada verso com o que ele diz.</li>
+    <li>No poema, o verso 9 termina em “Chego” e o verso 10 começa em “A tocá-lo”. A canção canta “Pego de um pau... esforços faço...” e depois “Chego a tocá-lo!”. Essa escolha muda o modo de entender o gesto? Argumente com o texto e com a faixa.</li>
+    <li>O poema mistura palavras raras (“ígneo”, “ardência orgânica”) e fala comum (“Pego de um pau”, “a gente”). Que efeito tem essa mistura num soneto sobre a consciência?</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O soneto conta uma cena e, no fim, diz o que ela significa. <strong>a)</strong> Identifique o metro e o esquema de rimas. <strong>b)</strong> Explique como os quartetos e os tercetos dividem a ação (cena, defesa, ataque, revelação) e que papel tem o último terceto.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>Nos quartetos, diante do morcego, o eu lírico: (a) consegue expulsá-lo do quarto ao fechar o ferrolho; (b) tenta barrá-lo com parede e ferrolho, mas continua a vê-lo sobre a rede; (c) foge do quarto e passa a noite fora; (d) descobre que tudo era um sonho; (e) pede ajuda a quem está na casa.</li>
+    <li>Em “E vejo-o ainda, igual a um olho, / Circularmente sobre a minha rede!”, a comparação sugere que o morcego: (a) é cego e voa sem direção; (b) tem um olho só; (c) vigia o eu de cima, como um olhar de que não se escapa; (d) está com sono e procura onde pousar; (e) é pequeno demais para ser visto.</li>
+    <li>No último terceto, o morcego passa a ser: (a) um animal real, que transmite doenças; (b) um símbolo da morte, que vem buscar o eu; (c) a imagem da Consciência Humana, que entra à noite por mais que se faça para impedir; (d) uma lembrança da infância do eu; (e) um castigo enviado por Deus.</li>
+    <li>O soneto começa em “meu quarto” (verso 1) e termina em “nosso quarto” (verso 14). A mudança indica que: (a) o eu passou a dividir o quarto com alguém; (b) o caso de uma pessoa vale, no fim, para todas; (c) o poeta trocou a palavra para acertar a rima; (d) o morcego também é dono do quarto; (e) o eu fala, no fim, com a família.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>No poema, “Chego” é a última palavra do verso 9. Na canção, é a primeira da linha seguinte: “Chego a tocá-lo!”. Com isso, a canção: (a) acrescenta ao soneto uma palavra que o poema não tem; (b) junta numa linha a frase que o poema corta em duas, e tira “Chego” do fim do verso, onde rimava com “morcego”; (c) corrige o metro, já que o verso 9 tem sílabas a mais; (d) muda o sentido, porque agora o eu acerta o morcego; (e) não muda nada, porque as palavras e a ordem são as mesmas.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>Discuta o uso da alegoria no soneto. O que se ganha e o que se perde quando o próprio poema nomeia, no verso 12, aquilo que a imagem representa? Compare com um poema em que o símbolo fica sem tradução.</li>
+    <li>Analise a sintaxe do soneto: o número de frases por verso, os cavalgamentos dos versos 9 e 10 e dos versos 13 e 14, e a pontuação. Onde o ritmo da frase faz o que o verso diz?</li>
+    <li>O poema é de 1912 e usa o soneto, forma que os parnasianos tinham levado ao máximo de polimento. Discuta: o que Augusto dos Anjos conserva dessa forma e o que põe dentro dela que ela não costumava receber? Trabalhe com o texto, sem depender do rótulo da escola literária.</li>
+    <li>Uma canção que não troca nenhuma palavra do soneto, mas muda o corte de dois versos, repete o verso 12 no meio de uma frase e termina em três gritos é tradução intersemiótica, adaptação ou edição? Fundamente e discuta quem ocupa a função de autor em cada camada da faixa.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, dentro da faixa</h2>
+  <p>Na Aula 3, cada grupo lê o soneto ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo o soneto sobre um trecho sem versos da faixa (a introdução ou um dos dois interlúdios; os tempos estão no mapa). Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: o soneto anotado com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, o trecho da faixa) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 9–11)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true">Pego de um <u>pau</u>. / Esforços faço. / <u>Che</u>go ↗ //<br>A to<u>cá</u>-lo. // Minh’alma se concentra. ↘ /<br>Que <u>ven</u>tre produziu tão feio <u>par</u>to?! ↗ //</div>
+  <p class="sr">Descrição do exemplo. Verso 9: ênfase em “pau”, pausa curta, pausa curta depois de “faço”, ênfase na sílaba “Che” de “Chego”, entonação que sobe, pausa longa. Verso 10: ênfase na sílaba “cá” de “tocá-lo”, pausa longa, entonação que desce em “concentra”, pausa curta. Verso 11: ênfase em “ventre” e em “parto”, entonação que sobe, pausa longa.</p>
+  <p class="note" style="margin-top:12px">Por quê: a pausa longa depois de “Chego” respeita o corte do poema e deixa o gesto no ar, ao contrário da canção; a voz desce em “concentra”, porque ali o eu para e pensa; a pergunta do verso 11 sobe e fica sem resposta até o terceto seguinte. O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o soneto com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Gravação ou roteiro: nenhuma escolha perceptível.</td><td>Gravação ou roteiro: uma escolha perceptível (uma pausa, uma ênfase, o trecho da faixa).</td><td>Gravação ou roteiro: escolhas claras e coerentes entre si, do primeiro ao último verso.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Gravação: mesmo tom e ritmo do começo ao fim. Roteiro: quase sem sinais.</td><td>Gravação: varia a entonação na pontuação (“parto?!”, “morcego!”) e faz ao menos uma pausa marcada. Roteiro: sinais em parte dos versos.</td><td>Gravação: cumpre as pausas e ênfases planejadas e entra na faixa num ponto escolhido. Roteiro: sinais verso a verso e indicação do trecho da faixa (o tempo exato é opcional).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Parágrafo: opina sem citar.</td><td>Parágrafo: cita um verso.</td><td>Parágrafo: cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Parágrafo: não comenta a versão cantada.</td><td>Parágrafo: aponta uma decisão da canção (repetição, trecho sem versos, final).</td><td>Parágrafo: explica o que a decisão faz com o sentido do soneto e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">A rubrica vale para os dois formatos. Os três primeiros critérios olham a gravação ou o roteiro; os dois últimos olham o parágrafo, que é igual para todos. No roteiro, nenhum critério depende de ouvir a faixa.</p>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O mesmo soneto dito e cantado</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Leitura falada</span><strong>Uma voz, sem música.</strong> A de um estudante ou a do professor.</div>
+    <div class="card"><span class="label">Rock psicodélico · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>.</div>
+    </div>
+  <p class="note" style="margin-top:14px">Este kit não traz outra versão cantada deste soneto, por isso a comparação da Aula 2 é entre a palavra dita e a palavra cantada, com a tabela abaixo (a mesma do guia e da ficha). Se a turma conhecer outra versão, ou uma gravação de ator, ela entra como terceira coluna.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Leitura falada</th><th>Esta faixa (rock)</th></tr></thead>
+    <tbody>
+      <tr><td>Duração total</td><td></td><td></td></tr>
+      <tr><td>Andamento e ritmo da fala ou do canto</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Onde corta os versos 9 e 10</td><td></td><td></td></tr>
+      <tr><td>Versos que repete</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas, trechos sem versos)</td><td></td><td></td></tr>
+      <tr><td>Como diz a pergunta do verso 11</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem a leitura falada nem o rock fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Augusto dos Anjos (1884–1914). Publicado no livro <em>Eu</em>, em 1912. Domínio público.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do soneto, a pontuação da letra, o corte de “Chego a tocá-lo!”, a divisão em estrofes, ponte e refrão, a repetição do verso 12, os gritos do final, gênero, direção da voz e seleção entre versões.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. O soneto fala de uma coisa que entra no quarto sem ser chamada, e a pergunta serve para a aula: quando uma ferramenta entra no trabalho de fazer uma canção, que decisões continuam a ser de uma pessoa?</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>O poeta.</strong> Augusto dos Anjos escreveu as catorze linhas, escolheu onde cortar cada verso e pôs “Chego” no fim do verso 9. Quando a canção muda esse corte sem mudar as palavras, ela mexe na obra dele?</li>
+    <li><strong>A ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o soneto, a pontuação, o corte, o refrão, os gritos do final e a versão que ficou foi uma pessoa. Que decisões são de quem?</li>
+    <li><strong>A leitura.</strong> Ao ler em voz alta, a turma também escolheu pausas, ênfases e um trecho da faixa. Uma leitura é uma autoria?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP52 (obras significativas das literaturas brasileiras e de outros países, com atenção às “inserções em movimentos estéticos e culturais”), EM13LP48 (a constituição da literatura brasileira lida com obras do cânone ocidental, “em especial da literatura portuguesa”), EM13LP03 e EM13LP50 (relações intertextuais entre obras), EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas, “fanclipes”). A BNCC não lista autores nem escolas literárias; nos livros didáticos, Augusto dos Anjos costuma entrar no estudo do Pré-Modernismo, em geral na 3.ª série do Ensino Médio.</div>
+    <div class="card"><span class="label">Portugal · literatura em língua portuguesa</span>Para turmas portuguesas, o soneto entra como literatura em língua portuguesa: um poeta brasileiro do começo do século XX, lido numa forma que os estudantes já conhecem, o soneto em decassílabos. Serve a projetos de leitura, a clubes de poesia e à educação literária em geral; não substitui os autores previstos nas Aprendizagens Essenciais. O guia e a ficha têm versão em português de Portugal.</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Anotação na faixa</span>Cada estudante ancora um comentário num tempo exato da canção (“aos 2:23, a frase fica inteira...”). Juntas, as notas viram uma edição anotada do soneto cantado, que pode ser publicada como playlist comentada.</div>
+    <div class="card"><span class="label">O morcego de cada um</span>A turma reescreve só o último terceto e troca “A Consciência Humana” por outra coisa que entra à noite sem ser chamada. A regra é manter dez sílabas por verso e as rimas com “Chego”, “concentra” e “parto”.</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do soneto.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o soneto “O Morcego”, de Augusto dos Anjos, e a canção deste kit. Use só as fontes do caderno. Conte a cena dos quartetos sem revelar logo o que o morcego é, cite os tempos da faixa em que a canção canta “Chego a tocá-lo!” e repete “A Consciência Humana é este morcego!”, e termine lendo o último terceto, sem resumir o sentido dele.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre o soneto “O Morcego” verso a verso e, ao lado, o que a canção faz com ele: a pontuação diferente, a mudança de lugar da palavra “Chego”, os dois trechos sem versos, o refrão com o verso 12 repetido e os gritos do final. Use só as fontes do caderno e mostre os tempos da faixa.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do soneto (métrica, rimas ABBA BAAB CDE CDE, cavalgamento), a alegoria (o que o morcego faz e o que isso diz da consciência), o mapa da canção (seções e tempos) e a autoria (poeta, adaptação, ferramenta, leitura da turma). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 8 sobre o vocabulário e os recursos do soneto “O Morcego” (alegoria, comparação, apóstrofe, cavalgamento, chave de ouro), 6 sobre métrica e rimas, com versos como exemplo, e 6 sobre as diferenças entre o poema e a letra cantada. Em cada resposta, indique o verso ou o tempo da faixa.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido dos versos de “O Morcego”, 3 sobre métrica e rimas e 3 sobre o que a canção muda no soneto. Depois de cada resposta minha, diga em que verso ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o soneto e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar o soneto “O Morcego”, de Augusto dos Anjos. Quero contar as sílabas poéticas do verso “E olho o teto. E vejo-o ainda, igual a um olho,”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar o soneto “O Morcego”, de Augusto dos Anjos. Faça-me uma pergunta de cada vez sobre o verso “A Consciência Humana é este morcego!” e só comente depois da minha resposta. Quero chegar sozinho ao nome do recurso que sustenta o poema inteiro e ao efeito dele. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando o soneto “O Morcego”, de Augusto dos Anjos, e uma canção feita com uma ferramenta de IA sob direção humana, que não troca nenhuma palavra do poema, mas muda o corte de dois versos. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (o poeta, quem adaptou, a ferramenta, quem lê em voz alta), espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
+<section id="baixar">
+  <div class="label">13 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 3 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 3 páginas</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px">
+<a href="notebooklm-o-morcego.zip" download>Pacote para o NotebookLM <small>ZIP</small>
+</a>
+</div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+// Dados gerados a partir do arquivo de conteúdo. Não edite aqui: edite o conteudo.yaml e rode o gerador.
+const L=[[41.15, 47.75, "Meia-noite. Ao meu quarto me recolho.", null], [47.75, 56.6, "Meu Deus! E este morcego! E, agora, vede:", null], [56.6, 62.47, "Na bruta ardência orgânica da sede,", null], [62.47, 69.25, "Morde-me a goela ígneo e escaldante molho!", null], [104.79, 111.8, "“Vou mandar levantar outra parede...”", null], [111.8, 118.67, "Digo. Ergo-me a tremer. Fecho o ferrolho!", null], [118.67, 124.0, "E olho o teto. E vejo-o ainda, igual a um olho,", null], [124.0, 136.75, "Circularmente sobre a minha rede!", null], [136.75, 143.15, "Pego de um pau... esforços faço...", null], [143.15, 150.1, "Chego a tocá-lo! Minh’alma se concentra...", null], [150.1, 154.97, "Que ventre produziu tão feio parto?!", null], [184.02, 191.6, "A Consciência Humana é este morcego!", null], [191.6, 197.18, "Por mais que a gente faça, à noite, ele entra!", null], [197.18, 206.62, "A Consciência Humana é este morcego!", null], [206.62, 222.35, "Imperceptivelmente em nosso quarto!", null], [222.35, 229.69, "À noite ele entra!", null], [229.69, 232.47, "Em nosso quarto!", null]];
+const POEM=["Meia-noite. Ao meu quarto me recolho.", "Meu Deus! E este morcego! E, agora, vede:", "Na bruta ardência orgânica da sede,", "Morde-me a goela ígneo e escaldante molho.", "“Vou mandar levantar outra parede.”", "— Digo. Ergo-me a tremer. Fecho o ferrolho", "E olho o teto. E vejo-o ainda, igual a um olho,", "Circularmente sobre a minha rede!", "Pego de um pau. Esforços faço. Chego", "A tocá-lo. Minh’alma se concentra.", "Que ventre produziu tão feio parto?!", "A Consciência Humana é este morcego!", "Por mais que a gente faça, à noite, ele entra", "Imperceptivelmente em nosso quarto!"];
+const FIRST=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14];
+const VERSE=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 11, 13, 12, 13];
+const STANZAS=[[0, 4], [4, 8], [8, 11], [11, 14]];
+const SCAN=["Mei · a · -noi · teAo · meu · <b>quar</b> · to · me · re · <b>co</b>·lho", "Meu · <b>Deus!</b> · Ees · te · mor · <b>ce</b> · goE,a · go · ra, · <b>ve</b>·de", "Na · bru · taar · <b>dên</b> · ciaor · <b>gâ</b> · ni · ca · da · <b>se</b>·de", "Mor · de · -mea · <b>goe</b> · laíg · neoees · cal · <b>dan</b> · te · <b>mo</b>·lho", "Vou · man · <b>dar</b> · le · van · <b>tar</b> · ou · tra · pa · <b>re</b>·de", "Di · goEr · go · -mea · tre · <b>mer.</b> · Fe · choo · fe · <b>rro</b>·lho", "Eo · lhoo · <b>te</b> · toE · ve · <b>jooain</b> · dai · gual · aum · <b>o</b>·lho", "Cir · cu · lar · <b>men</b> · te · <b>so</b> · brea · mi · nha · <b>re</b>·de", "Pe · go · deum · <b>pau.</b> · Es · <b>for</b> · ços · <b>fa</b> · ço. · <b>Che</b>·go", "A · to · <b>cá</b> · -lo. · Mi · <b>nh’al</b> · ma · se · con · <b>cen</b>·tra", "Que · <b>ven</b> · tre · pro · du · <b>ziu</b> · tão · <b>fei</b> · o · <b>par</b>·to", "A · Cons · ci · <b>ên</b> · ciaHu · <b>ma</b> · naées · te · mor · <b>ce</b>·go", "Por · <b>mais</b> · quea · <b>gen</b> · te · <b>fa</b> · çaà · <b>noi</b> · tee · <b>leen</b>·tra", "Im · per · cep · ti · vel · <b>men</b> · teem · no · sso · <b>quar</b>·to"];
+const NSIL=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];
+const MAP=[[0, "Introdução", "Só instrumentos, antes do primeiro verso (41 s)."], [41.15, "Verso", "1.º quarteto (versos 1–4): meia-noite, o quarto, o morcego, a sede."], [69.25, "Interlúdio", "35 s sem versos, entre os dois quartetos."], [104.79, "Verso", "2.º quarteto (versos 5–8): a parede, o ferrolho, e o morcego “ainda” sobre a rede."], [136.75, "Ponte", "1.º terceto (versos 9–11), com outro corte: “Pego de um pau... esforços faço...” e, aos 2:23, “Chego a tocá-lo!”. É o trecho de menor energia da faixa."], [154.97, "Interlúdio", "29 s sem versos, depois da pergunta do verso 11. A energia sobe."], [184.02, "Refrão", "2.º terceto: verso 12 (3:04), verso 13 (3:11), de novo o verso 12 (3:17) e só então o verso 14 (3:26)."], [222.35, "Final", "Voltam pedaços: “À noite ele entra!” (3:42), “Em nosso quarto!” (3:49) e, por último, “A Consciência!”. É o trecho de maior energia. Depois, só instrumentos até o fim (4:21)."]];
+const SECS=MAP.map(m=>[m[0],m[1]]);
+const DUR=260.88;
+const COLORS={"Introdução": "var(--line)", "Verso": "#7A5A22", "Refrão": "#C9A66B", "Pré-refrão": "#a8874f", "Ponte": "#6b5a7e", "Interlúdio": "var(--bg2)", "Clímax": "#9c3d2e", "Final": "#4a4252", "Coda": "var(--line)"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+const $=id=>document.getElementById(id);
+// linha medida só no verso inteiro: acende de uma vez
+const WORDS=L.map(l=>l[3]||[[l[2],l[0]]]);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of WORDS[i]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0&&VERSE[shown]!==null){const v=document.querySelector('.verse[data-i="'+VERSE[shown]+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;WORDS[shown].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=Math.max(0,t);tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+// poema
+const poem=$("poem");
+for(const [a,b] of STANZAS){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=a;k<b;k++){
+    const t0=FIRST[k]===null?null:L[FIRST[k]][0];
+    const bt=document.createElement("button");bt.className="verse";bt.dataset.i=k;
+    bt.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+POEM[k]+'</span><span class="scan">'+SCAN[k]+'  <span style="color:var(--fg2)">('+NSIL[k]+')</span></span><span class="ts">'+(t0===null?"":fmt(t0))+'</span>';
+    if(t0!==null)bt.onclick=()=>seek(t0-0.6);
+    d.appendChild(bt);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// mapa
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+MAP.forEach(([s,name],k)=>{const e=k+1<MAP.length?MAP[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;if(name==="Interlúdio")d.style.boxShadow="inset 0 0 0 1px var(--line)";tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+(name==="Interlúdio"?";box-shadow:inset 0 0 0 1px var(--line)":"")+'"></i>'+name+'</span>')}});
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// perguntas
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
+tick();
+</script>
+
+</body>
+</html>

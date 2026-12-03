@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autopsicografia · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: “Autopsicografia”, de Fernando Pessoa, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="Autopsicografia · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: “Autopsicografia”, de Fernando Pessoa, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/autopsicografia/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+/* celular (igual às páginas publicadas) */
+.vol{flex-wrap:wrap;row-gap:8px}
+@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* estudar com IA */
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px">
+<a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+</p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 12</div>
+  <h1>Autopsicografia</h1>
+  <p class="sub">Um poema de Fernando Pessoa (1932) sobre o fingimento do poeta, lido em canção. Para ouvir, contar, comparar e discutir o que há dentro de um poema cantado. Faixa do álbum <em>Alucinália</em>.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, com a letra no tempo</h2>
+  <p>Cada verso acende no momento em que começa a ser cantado. A faixa tem 3 min 21 s. As duas primeiras quadras vêm separadas por 16 segundos sem versos; antes da terceira, a canção espera 35 segundos. Repare no verso que a canção acrescenta e na palavra com que ela termina.</p>
+  <div class="player">
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="201" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 3:21</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">O poeta é um fingidor</div>
+    </div>
+    <div class="k-note">Tempos medidos na faixa, verso a verso: cada verso acende inteiro no momento em que começa a ser cantado. Esta faixa não tem medição palavra a palavra.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Este kit traz só a canção completa. Não há trilhas separadas de voz e de base: a leitura da turma usa os trechos sem versos da própria faixa.</p>
+  <p class="note" style="margin-top:14px">No verso 8 (“Mas só a que eles não têm”), a letra sincronizada marca 1:26, e uma transcrição automática da voz ouve o verso começar um pouco antes. O kit mantém o tempo da letra sincronizada: o verso pode acender com um ou dois segundos de atraso.</p>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>Doze versos sobre fingir a dor</h2>
+  <p>Toque um verso para ouvi-lo cantado. Ligue a métrica para ver a contagem de sílabas poéticas: todos os versos têm sete. É a redondilha maior, o verso das quadras populares, em três estrofes de quatro versos.</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note">Na métrica, as sílabas contam-se até a última tônica, e vogais vizinhas entre palavras fundem-se numa só sílaba (sinalefa, ou elisão quando uma das vogais cai): “chega a” vira <em>gaa</em>, “que é” vira <em>queé</em>, “que escreve” vira <em>quees</em>. No verso 10, a fusão junta três vogais por cima de uma vírgula: “Gira, a entreter” conta <em>Gi-raaen-tre-ter</em>. Dentro da palavra também pode haver fusão (sinérese): no verso 1, “poeta” conta duas sílabas (<em>poe-ta</em>).</p>
+  <p class="note">Em negrito estão as sílabas tônicas que sustentam o verso. A última tônica cai sempre na sétima sílaba. Seis versos terminam em palavra oxítona ou monossílaba (“fingidor”, “dor”, “bem”, “têm”, “razão”, “coração”) e seis em paroxítona (“completamente”, “sente”, “escreve”, “teve”, “roda”, “corda”): em cada quadra, os dois tipos alternam.</p>
+  <p class="note">Rimas: cruzadas (ABAB) nas três quadras. Na primeira, “fingidor” rima com “dor”: a palavra da dor está dentro da palavra do fingimento. Nem todas as rimas são perfeitas: em “roda” e “corda”, as vogais coincidem e as consoantes não (rima toante); em “escreve” e “teve”, a vogal tônica é aberta numa palavra e fechada na outra, na pronúncia mais comum.</p>
+  <p class="note">Na canção, a melodia às vezes alonga ou junta sílabas de outro jeito. A métrica acima é a do poema lido; comparar as duas é parte da atividade.</p>
+  <p class="note"><strong>Texto e letra.</strong> O poema saiu na revista <em>Presença</em>, n.º 36 (Coimbra, novembro de 1932). O texto acima segue a transcrição do Arquivo Pessoa, que reproduz <em>Poesias</em> (Lisboa, Ática, 1942, página 235), com a grafia atualizada: “lêem” passa a “leem”. As palavras cantadas são as do poema, na mesma ordem. A canção muda três coisas: acrescenta, depois do verso 8, a linha “Ah... a dor que não têm!”, que não é de Pessoa; troca o ponto final do último verso por uma exclamação; e, no fim, canta “Gira o comboio de corda” e “Coração”, que juntam palavras dos versos 10, 11 e 12. O mapa (seção 3) mostra onde.</p>
+  <p class="label" style="margin-top:18px">Fernando Pessoa · <em style="text-transform:none;letter-spacing:.05em">Presença</em>, n.º 36, 1932 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o poema</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>Um verso que não é de Pessoa.</strong> Depois de “Mas só a que eles não têm”, a canção canta “Ah... a dor que não têm!” (1:29). No poema, o verso 8 fala dos leitores (“eles”). Na linha acrescentada, o “eles” some. De quem é a dor que falta, agora: dos leitores, de quem canta, de quem ouve? E o que um “Ah” faz num poema que desconfia da dor dita?</p>
+  <p><strong>Trinta e cinco segundos antes do “E assim”.</strong> No poema, a terceira quadra começa com “E assim”, como quem tira a conclusão logo depois do argumento. Na canção, há 35 segundos sem versos antes dela (1:35 a 2:10), e a letra publicada a chama de refrão, embora ela seja cantada uma vez só. A conclusão ainda soa como conclusão?</p>
+  <p><strong>A última palavra, sozinha.</strong> O poema termina numa frase inteira: o comboio de corda “se chama coração”. A canção repete “Gira o comboio de corda” e deixa “Coração” sozinho (2:33); depois, os instrumentos seguem por 46 segundos. No poema, “coração” é o nome de um brinquedo. Dita sozinha, a palavra volta a ser sentimento?</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma explica, com versos e momentos da faixa, como uma leitura cantada interpreta o poema, e produz a sua. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O poema</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar a faixa de 0:33 a 1:35, sem mostrar o texto. Pergunta única: a voz fala de si ou de outra pessoa? Como você sabe?</span></li>
+    <li><span class="min">5–20 min</span><span><strong>Leitura e contagem.</strong> Três estudantes leem, uma quadra cada um. Com o glossário (seção 5) à mão, ligar “Ouvir a métrica” e contar juntos só dois versos, o 3 e o 10.</span></li>
+    <li><span class="min">20–42 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): quantas dores há no poema e de quem é cada uma, e o que a terceira quadra faz com o coração. Correção oral.</span></li>
+    <li><span class="min">42–50 min</span><span><strong>Fecho.</strong> Voltar à pergunta inicial: cada dupla responde em uma frase, agora com um verso. Passar a tarefa de casa: o esquema de rimas e as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–8 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha e o esquema de rimas (estão no guia). Discutir só a alternativa tentadora: a (b) da questão 1.</span></li>
+    <li><span class="min">8–30 min</span><span><strong>Canção com o mapa.</strong> Ouvir a faixa de 0:33 a 2:36, com o texto na tela (2 min 3 s). Marcar o que a canção acrescenta, onde fica sem versos e como termina (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre o verso acrescentado (seção 6).</span></li>
+    <li><span class="min">30–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: uma leitura falada do poema e esta faixa (seção 8). Preencher a tabela da ficha. A leitura falada pode ser a de um estudante ou a sua.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco. Cada grupo escolhe o trecho sem versos em que vai ler e começa a marcação do roteiro: ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–15 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a faixa ou com fones. Um grupo por vez testa a entrada na caixa de som, no trecho escolhido.</span></li>
+    <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê o poema ao vivo sobre o seu trecho, em cerca de meio minuto. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">35–50 min</span><span><strong>Quem finge aqui?</strong> Debate de autoria com o apoio da seção 9: o poema diz que o poeta finge; a canção foi feita com uma ferramenta de IA sob direção humana e acrescenta um verso; a leitura é da turma. Quem é autor de cada camada? No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use o MP3 e os PDFs da seção 13.</p>
+  <p class="note"><strong>Protocolo de leitura em grupo.</strong> Quatro passos, com um papel para cada pessoa. (1) O grupo escolhe o trecho da faixa e anota o tempo de entrada. (2) Divide os versos por momentos do poema (o poeta, os leitores, o comboio de corda), e não em partes iguais. (3) Distribui os papéis: vozes, quem marca o roteiro no papel, quem opera o som e dá a entrada, quem apresenta à turma a justificativa. (4) Ensaia duas vezes: uma sem a faixa, para acertar pausas e ênfases, e uma com ela, para acertar a entrada e o volume.</p>
+  <p class="note"><strong>Como dividir o poema no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por momento do poema; solo com eco (uma voz lê, o grupo repete só a palavra-chave, como “dor” ou “coração”); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que a letra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais, e os trechos sem versos aparecem na linha do tempo. Na escuta comparada, esses estudantes comparam as escolhas textuais (o que a canção repete, troca e parte, e como termina) a partir da letra, sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Onde o poema está, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>Fernando Pessoa nasceu em Lisboa, em 1888, passou a infância e a adolescência em Durban, na África do Sul, e voltou a Lisboa em 1905, onde morreu em 1935. Publicou pouco em vida: em livro, em português, só <em>Mensagem</em> (1934). O resto saiu em revistas ou ficou num espólio de milhares de papéis.</p>
+  <p>Pessoa criou os heterónimos, poetas inventados com biografia, estilo e ideias próprias: Alberto Caeiro, Ricardo Reis, Álvaro de Campos. “Autopsicografia” não é de nenhum deles: é do ortónimo, isto é, assinado com o nome do próprio Pessoa. O poema saiu em novembro de 1932 na revista <em>Presença</em>, de Coimbra.</p>
+  <p>O título junta três pedaços de origem grega: <em>auto</em> (de si mesmo), <em>psico</em> (alma, mente) e <em>grafia</em> (escrita). Promete, portanto, a descrição que alguém faz da própria alma. Mas o poema não diz “eu” nenhuma vez: fala de “o poeta”, de “ele” e de “eles”. Essa distância entre o título e os versos é a primeira coisa a discutir.</p>
+  <p>A ideia central costuma ser chamada de fingimento artístico. Fingir, aqui, não é o mesmo que mentir: o poeta sente uma dor, mas a dor que põe no poema é outra, construída com palavras. Quem lê não recebe nenhuma das duas; sente uma terceira, que é sua. No fim, o coração aparece como um brinquedo que gira para distrair a razão.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Quadra</span>Estrofe de quatro versos. O poema tem três.</div>
+    <div class="card"><span class="label">Redondilha maior</span>Verso de sete sílabas poéticas, contadas até a última tônica. É o verso das quadras e cantigas populares.</div>
+    <div class="card"><span class="label">Sinalefa (ou elisão)</span>Sinalefa é a fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “chega a”, <em>gaa</em>. Elisão é a queda de uma vogal átona nesse encontro. Na contagem, o efeito é o mesmo.</div>
+    <div class="card"><span class="label">Sinérese e hiato</span>Sinérese é a fusão de duas vogais dentro da palavra: “poeta”, <em>poe-ta</em>. Hiato é o contrário: as vogais ficam em sílabas separadas, como em “le-em”, no verso 5.</div>
+    <div class="card"><span class="label">Rima cruzada</span>Esquema ABAB: o primeiro verso rima com o terceiro, e o segundo com o quarto.</div>
+    <div class="card"><span class="label">Rima toante</span>Rima em que só as vogais coincidem, a partir da tônica: “roda” e “corda”.</div>
+    <div class="card"><span class="label">Metáfora</span>Dizer uma coisa com o nome de outra, por semelhança: o coração é um “comboio de corda”.</div>
+    <div class="card"><span class="label">Paradoxo</span>Afirmação que parece contradizer-se e faz pensar: fingir “que é dor a dor que deveras sente”.</div>
+  </div>
+  <h3>Palavras do poema</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Fingidor</span>Quem finge. No poema, fingir é dar forma, construir com palavras; não é simplesmente mentir.</div>
+    <div class="card"><span class="label">Deveras</span>De verdade, realmente.</div>
+    <div class="card"><span class="label">Dor lida</span>A dor que está escrita no poema e que o leitor lê.</div>
+    <div class="card"><span class="label">Calhas de roda</span>Os trilhos por onde correm as rodas. Em Portugal, “calha” é também o carril do trem ou do bonde.</div>
+    <div class="card"><span class="label">Comboio de corda</span>Trem de brinquedo, movido a corda. No Brasil, se diria “trenzinho de corda”.</div>
+    <div class="card"><span class="label">Entreter</span>Distrair, ocupar o tempo de alguém.</div>
+  </div>
+  <h3>Universo de Pessoa</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Ortónimo</span>O próprio Fernando Pessoa, quando assina com o seu nome. No Brasil, escreve-se “ortônimo”.</div>
+    <div class="card"><span class="label">Heterónimos</span>Poetas criados por Pessoa, com vida e estilo próprios: Alberto Caeiro, Ricardo Reis, Álvaro de Campos.</div>
+    <div class="card"><span class="label">Fingimento artístico</span>Nome que os manuais dão à ideia deste poema: a emoção do poema é construída, e não copiada da vida.</div>
+    <div class="card"><span class="label">Presença</span>Revista literária de Coimbra. “Autopsicografia” saiu no n.º 36, em novembro de 1932.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo poema</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>Leia a primeira quadra. O poeta sente dor de verdade? Copie o verso que responde.</li>
+    <li>Encontre, em cada quadra, as palavras que rimam. Que palavra da primeira quadra está escondida dentro de “fingidor”?</li>
+    <li>Na terceira quadra, o coração é comparado a um brinquedo. Que brinquedo é esse, o que ele faz e para quem?</li>
+    <li>A canção canta, depois do verso 8, uma linha que não está no poema: “Ah... a dor que não têm!”. De que verso vêm essas palavras? O que mudou?</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> Quantas dores há no poema, e de quem é cada uma? Responda com versos das duas primeiras quadras.</li>
+    <li><strong>Leitura cerrada.</strong> Na terceira quadra, “E assim” anuncia uma conclusão. Explique a imagem: o que são as “calhas de roda”, o “comboio de corda” e o que significa “entreter a razão”.</li>
+    <li>O título junta “auto”, “psico” e “grafia”. O que ele promete? Compare com as pessoas gramaticais usadas no poema e explique o efeito.</li>
+    <li>“Fingir” e “mentir” são sinônimos neste poema? Argumente com o verso 4.</li>
+    <li>Conte as sílabas dos versos 3 e 10. Em cada um há fusões de vogais. Relacione o tamanho do verso com o tom do poema.</li>
+    <li>No poema, a terceira quadra vem logo depois da segunda. A canção acrescenta “Ah... a dor que não têm!” e espera 35 segundos antes de “E assim”. Essas escolhas mudam o modo de entender a conclusão? Argumente com o texto e com a faixa.</li>
+    <li>As edições antigas trazem “lêem”; a grafia atual é “leem”. A canção termina com “Coração...”, e o poema com “Que se chama coração.”. Qual das duas mudanças altera o sentido? Explique.</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O poema apresenta uma ideia sobre a criação poética. <strong>a)</strong> Identifique o metro e o esquema de rimas. <strong>b)</strong> Explique como as três quadras dividem o raciocínio (o poeta, os leitores, a imagem final) e o que o poema afirma sobre a relação entre sentir e escrever.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>Na primeira quadra, o poeta “chega a fingir que é dor / A dor que deveras sente”. Isso quer dizer que o poeta: (a) não sente dor nenhuma e inventa tudo o que escreve; (b) mente aos leitores para parecer mais sofredor do que é; (c) sente uma dor real, mas a dor do poema é outra, construída com palavras; (d) só consegue escrever quando deixa de sentir dor; (e) copia no poema, sem mudar nada, a dor que sente.</li>
+    <li>Segundo a segunda quadra, os leitores sentem: (a) a mesma dor que o poeta sentiu; (b) a dor que o poeta fingiu, exatamente como ele a escreveu; (c) as duas dores do poeta, a sentida e a fingida; (d) uma dor própria, que não é nenhuma das duas do poeta; (e) alívio, porque percebem que a dor do poeta é falsa.</li>
+    <li>Na terceira quadra, o “comboio de corda / Que se chama coração”: (a) mostra que o coração manda na razão; (b) apresenta o coração como um brinquedo que gira para distrair a razão; (c) compara o coração a uma viagem de trem cheia de aventuras; (d) afirma que a razão e o coração são inimigos; (e) diz que o coração do poeta parou de funcionar.</li>
+    <li>O título “Autopsicografia” promete a descrição que alguém faz da própria alma. No poema: (a) o eu conta, em primeira pessoa, uma lembrança da infância; (b) o poeta fala de si na terceira pessoa (“o poeta”, “ele”), como quem faz uma teoria; (c) os leitores tomam a palavra e descrevem o que sentem; (d) o coração fala com a razão, num diálogo; (e) não há nenhuma relação entre o título e os versos.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>Depois do verso 8, a canção canta “Ah... a dor que não têm!”, que não está no poema. Com isso, a canção: (a) corrige um erro do poema; (b) acrescenta um lamento, com palavras do verso 8, a um poema que fala da dor sem se lamentar; (c) repete o verso 8 sem mudar nenhuma palavra; (d) troca a ordem das quadras; (e) mantém intacto o sentido, porque um verso a mais não interfere na interpretação.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>O poema afirma uma poética do fingimento. Discuta a relação entre essa ideia e a criação dos heterónimos, sem tomar o poema como explicação biográfica.</li>
+    <li>Analise a forma: redondilha maior, rimas cruzadas, alternância de finais agudos e graves, rima toante em “roda” e “corda”. Que efeito tem dizer uma teoria da criação num metro de cantiga?</li>
+    <li>A segunda quadra desloca a atenção do autor para os leitores. Relacione-a com uma teoria da leitura à sua escolha (estética da recepção, por exemplo). Trabalhe com os versos.</li>
+    <li>Uma canção que acrescenta um verso a um poema sobre fingimento, feita com uma ferramenta de IA sob direção humana, é tradução intersemiótica, adaptação ou outro poema? Fundamente e discuta quem ocupa a função de autor em cada camada da faixa.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, dentro da faixa</h2>
+  <p>Na Aula 3, cada grupo lê o poema ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo o poema sobre um trecho sem versos da faixa (a introdução, o segundo interlúdio ou a coda; os tempos estão no mapa). Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: o poema anotado com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, o trecho da faixa) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 9–12)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true">E as<u>sim</u> // nas calhas de <u>ro</u>da ↗<br><u>Gi</u>ra, / a entreter a ra<u>zão</u>, ↗ /<br>Esse com<u>boi</u>o de <u>cor</u>da ↗<br>Que se chama // cora<u>ção</u>. ↘ //</div>
+  <p class="sr">Descrição do exemplo. Verso 9: ênfase em “assim”, pausa longa, ênfase em “roda”, entonação que sobe, sem pausa. Verso 10: ênfase em “Gira”, pausa curta na vírgula, ênfase em “razão”, entonação que sobe, pausa curta. Verso 11: ênfase em “comboio” e em “corda”, entonação que sobe, sem pausa. Verso 12: pausa longa depois de “chama”, ênfase em “coração”, entonação que desce, pausa longa.</p>
+  <p class="note" style="margin-top:12px">Por quê: a pausa depois de “E assim” avisa que vem a conclusão; os três primeiros versos sobem e não param, porque a frase só se fecha no último; a pausa antes de “coração” faz o ouvinte esperar pelo nome do brinquedo. O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o poema com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Gravação ou roteiro: nenhuma escolha perceptível.</td><td>Gravação ou roteiro: uma escolha perceptível (uma pausa, uma ênfase, o trecho da faixa).</td><td>Gravação ou roteiro: escolhas claras e coerentes entre si, do primeiro ao último verso.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Gravação: mesmo tom e ritmo do começo ao fim. Roteiro: quase sem sinais.</td><td>Gravação: varia a entonação na pontuação (“fingidor.”, “coração.”) e faz ao menos uma pausa marcada. Roteiro: sinais em parte dos versos.</td><td>Gravação: cumpre as pausas e ênfases planejadas e entra na faixa num ponto escolhido. Roteiro: sinais verso a verso e indicação do trecho da faixa (o tempo exato é opcional).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Parágrafo: opina sem citar.</td><td>Parágrafo: cita um verso.</td><td>Parágrafo: cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Parágrafo: não comenta a versão cantada.</td><td>Parágrafo: aponta uma decisão da canção (repetição, trecho sem versos, final).</td><td>Parágrafo: explica o que a decisão faz com o sentido do poema e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">A rubrica vale para os dois formatos. Os três primeiros critérios olham a gravação ou o roteiro; os dois últimos olham o parágrafo, que é igual para todos. No roteiro, nenhum critério depende de ouvir a faixa.</p>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O mesmo poema dito e cantado</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Leitura falada</span><strong>Uma voz, sem música.</strong> A de um estudante ou a do professor.</div>
+    <div class="card"><span class="label">Canção · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>.</div>
+    </div>
+  <p class="note" style="margin-top:14px">A comparação da Aula 2 é entre a palavra dita e a palavra cantada, com a tabela abaixo (a mesma do guia e da ficha). Não procuramos outras versões cantadas deste poema; se a turma conhecer alguma, ela entra como terceira coluna. Para comparar duas canções sobre o mesmo poeta, use o kit companheiro: <a href="/na-escola/nao-sei-quantas-almas/">Não sei quantas almas tenho</a> (kit 01).</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Leitura falada</th><th>Esta faixa</th></tr></thead>
+    <tbody>
+      <tr><td>Duração total</td><td></td><td></td></tr>
+      <tr><td>Andamento e ritmo da fala ou do canto</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Palavras que troca ou acrescenta</td><td></td><td></td></tr>
+      <tr><td>Versos que repete</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas, trechos sem versos)</td><td></td><td></td></tr>
+      <tr><td>Como diz “A dor que deveras sente”</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem a leitura falada nem a canção fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Fernando Pessoa (1888–1935). Publicado na revista <em>Presença</em>, n.º 36, em 1932. Domínio público.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do poema, a linha acrescentada “Ah... a dor que não têm!”, o final com “Gira o comboio de corda” e “Coração”, os trechos sem versos, gênero, direção da voz e seleção entre versões.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. O poema ajuda a pensar: ele separa quem sente, quem escreve e quem lê. Numa canção feita com uma ferramenta, há ainda quem escolhe, quem gera e quem ouve. Em que ponto dessa cadeia alguém finge, e em que ponto alguém sente?</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>O poeta.</strong> O poema diz que a dor escrita não é a dor sentida. Se o próprio poeta já “finge”, a emoção de um texto depende de quem o escreveu ter sentido alguma coisa?</li>
+    <li><strong>A ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o poema, acrescentou um verso, decidiu o final e aprovou a versão foi uma pessoa. Que decisões são de quem? Uma voz gerada por uma ferramenta “finge” no sentido do poema?</li>
+    <li><strong>A leitura.</strong> Os leitores sentem “só a que eles não têm”. Ao ler em voz alta, a turma também escolheu pausas, ênfases e um trecho da faixa. Uma leitura é uma autoria?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP48 (a constituição da literatura brasileira lida com obras do cânone ocidental, “em especial da literatura portuguesa”), EM13LP52 (obras significativas das literaturas brasileiras e de outros países, com atenção às “inserções em movimentos estéticos e culturais”), EM13LP03 e EM13LP50 (relações intertextuais entre obras), EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas, “fanclipes”). A BNCC não lista autores nem escolas literárias; Fernando Pessoa costuma entrar no estudo do Modernismo português, em geral na 3.ª série do Ensino Médio.</div>
+    <div class="card"><span class="label">Portugal · Aprendizagens Essenciais</span>Português, 12.º ano. Na lista de obras e textos para Educação Literária, as Aprendizagens Essenciais trazem, em “Obra de Fernando Pessoa”, “Poesia do ortónimo (escolher oito poemas)” (documento de março de 2026; o de agosto de 2018 dizia “escolher seis poemas”). Oralidade: leitura expressiva e debate de autoria. Leitura: o mapa da canção e a escuta comparada. Escrita: apreciação crítica com citação. O guia e a ficha têm versão em português de Portugal. Kit companheiro, com outro poema do ortónimo: <a href="/na-escola/nao-sei-quantas-almas/">Não sei quantas almas tenho</a> (kit 01).</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Anotação na faixa</span>Cada estudante ancora um comentário num tempo exato da canção (“aos 1:29, a voz canta um verso que não é de Pessoa...”). Juntas, as notas viram uma edição anotada do poema cantado, que pode ser publicada como playlist comentada.</div>
+    <div class="card"><span class="label">Dois poemas do ortónimo</span>Com o kit 01 (<a href="/na-escola/nao-sei-quantas-almas/">Não sei quantas almas tenho</a>), a turma lê os dois poemas lado a lado e escreve dez linhas: o eu que não sabe quantas almas tem é o mesmo “poeta” que finge?</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do poema.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o poema “Autopsicografia”, de Fernando Pessoa, e a canção deste kit. Use só as fontes do caderno. Explique as três dores do poema com os versos, diga em que tempo da faixa a canção canta a linha “Ah... a dor que não têm!”, deixando claro que ela não é de Pessoa, e termine lendo a terceira quadra, sem resumir o sentido dela.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre o poema “Autopsicografia” quadra a quadra e, ao lado, o que a canção faz com ele: a linha acrescentada depois do verso 8, os trechos sem versos e o final com a palavra “Coração”. Use só as fontes do caderno e mostre os tempos da faixa.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do poema (redondilha maior, rimas cruzadas, rima toante), as três dores (a sentida, a fingida, a lida), o mapa da canção (seções e tempos) e a autoria (poeta, adaptação, ferramenta, leitura da turma). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 8 sobre o vocabulário e as figuras do poema (fingidor, deveras, calhas de roda, comboio de corda, metáfora, paradoxo), 6 sobre métrica e rimas, com versos como exemplo, e 6 sobre as diferenças entre o poema e a letra cantada. Em cada resposta, indique o verso ou o tempo da faixa.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido dos versos, 3 sobre métrica e rimas e 3 sobre o que a canção muda no poema. Depois de cada resposta minha, diga em que verso ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o poema e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar o poema “Autopsicografia”. Quero contar as sílabas poéticas do verso “Gira, a entreter a razão”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar o poema “Autopsicografia”. Faça-me uma pergunta de cada vez sobre os versos “Esse comboio de corda / Que se chama coração” e só comente depois da minha resposta. Quero chegar sozinho ao nome da figura de linguagem e ao efeito dela no poema. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando o poema “Autopsicografia”, de Fernando Pessoa, e uma canção feita com uma ferramenta de IA sob direção humana, que acrescenta ao poema uma linha que não é de Pessoa. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (o poeta, quem adaptou, a ferramenta, quem lê em voz alta), espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
+<section id="baixar">
+  <div class="label">13 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 3 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 3 páginas</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px">
+<a href="notebooklm-autopsicografia.zip" download>Pacote para o NotebookLM <small>ZIP</small>
+</a>
+</div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+// Dados gerados a partir do arquivo de conteúdo. Não edite aqui: edite o conteudo.yaml e rode o gerador.
+const L=[[33.25, 38.95, "O poeta é um fingidor", null], [38.95, 44.35, "Finge tão completamente", null], [44.35, 49.5, "Que chega a fingir que é dor", null], [49.5, 54.06, "A dor que deveras sente", null], [69.7, 75.2, "E os que leem o que escreve", null], [75.2, 80.55, "Na dor lida sentem bem", null], [80.55, 86.09, "Não as duas que ele teve", null], [86.09, 89.0, "Mas só a que eles não têm", null], [89.0, 95.14, "(Ah... a dor que não têm!)", null], [130.4, 135.35, "E assim nas calhas de roda", null], [135.35, 141.2, "Gira, a entreter a razão", null], [141.2, 146.3, "Esse comboio de corda", null], [146.3, 149.86, "Que se chama coração!", null], [149.86, 153.97, "Gira o comboio de corda", null], [153.97, 155.45, "Coração", null]];
+const POEM=["O poeta é um fingidor.", "Finge tão completamente", "Que chega a fingir que é dor", "A dor que deveras sente.", "E os que leem o que escreve,", "Na dor lida sentem bem,", "Não as duas que ele teve,", "Mas só a que eles não têm.", "E assim nas calhas de roda", "Gira, a entreter a razão,", "Esse comboio de corda", "Que se chama coração."];
+const FIRST=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12];
+const VERSE=[0, 1, 2, 3, 4, 5, 6, 7, null, 8, 9, 10, 11, 10, 11];
+const STANZAS=[[0, 4], [4, 8], [8, 12]];
+const SCAN=["O · <b>poe</b> · taé · um · fin · gi · <b>dor</b>", "Fin · ge · <b>tão</b> · com · ple · ta · <b>men</b>·te", "Que · <b>che</b> · gaa · fin · <b>gir</b> · queé · <b>dor</b>", "A · <b>dor</b> · que · de · <b>ve</b> · ras · <b>sen</b>·te", "Eos · que · <b>le</b> · em · o · quees · <b>cre</b>·ve", "Na · <b>dor</b> · li · da · <b>sen</b> · tem · <b>bem</b>", "Não · as · <b>du</b> · as · quee · le · <b>te</b>·ve", "Mas · <b>só</b> · a · quee · les · não · <b>têm</b>", "Ea · <b>ssim</b> · nas · <b>ca</b> · lhas · de · <b>ro</b>·da", "<b>Gi</b> · raaen · tre · <b>ter</b> · a · ra · <b>zão</b>", "<b>Es</b> · se · com · <b>boi</b> · o · de · <b>cor</b>·da", "Que · se · <b>cha</b> · ma · co · ra · <b>ção</b>"];
+const NSIL=[7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7];
+const MAP=[[0, "Introdução", "Só instrumentos, antes do primeiro verso (33 s)."], [33.25, "Verso", "1.ª quadra (versos 1–4): o poeta e a dor que ele finge."], [54.06, "Interlúdio", "16 s sem versos, entre a primeira e a segunda quadra."], [69.7, "Verso", "2.ª quadra (versos 5–8): os leitores e a dor que eles não têm."], [89.0, "Ponte", "A voz canta “Ah... a dor que não têm!”. A linha não está no poema: é um acréscimo da adaptação, com palavras do verso 8."], [95.14, "Interlúdio", "35 s sem versos, antes da terceira quadra."], [130.4, "Refrão", "3.ª quadra (versos 9–12): o comboio de corda. A letra publicada troca o ponto final por uma exclamação."], [149.86, "Final", "“Gira o comboio de corda” e, quatro segundos depois, “Coração”: palavras dos versos 10, 11 e 12, reunidas pela adaptação. É a última palavra cantada."], [155.45, "Coda", "46 s só de instrumentos, até o fim. A janela de cinco segundos de maior energia da faixa está aqui (3:00 a 3:05)."]];
+const SECS=MAP.map(m=>[m[0],m[1]]);
+const DUR=201.24;
+const COLORS={"Introdução": "var(--line)", "Verso": "#7A5A22", "Refrão": "#C9A66B", "Pré-refrão": "#a8874f", "Ponte": "#6b5a7e", "Interlúdio": "var(--bg2)", "Clímax": "#9c3d2e", "Final": "#4a4252", "Coda": "var(--line)"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+const $=id=>document.getElementById(id);
+// linha medida só no verso inteiro: acende de uma vez
+const WORDS=L.map(l=>l[3]||[[l[2],l[0]]]);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of WORDS[i]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0&&VERSE[shown]!==null){const v=document.querySelector('.verse[data-i="'+VERSE[shown]+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;WORDS[shown].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=Math.max(0,t);tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+// poema
+const poem=$("poem");
+for(const [a,b] of STANZAS){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=a;k<b;k++){
+    const t0=FIRST[k]===null?null:L[FIRST[k]][0];
+    const bt=document.createElement("button");bt.className="verse";bt.dataset.i=k;
+    bt.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+POEM[k]+'</span><span class="scan">'+SCAN[k]+'  <span style="color:var(--fg2)">('+NSIL[k]+')</span></span><span class="ts">'+(t0===null?"":fmt(t0))+'</span>';
+    if(t0!==null)bt.onclick=()=>seek(t0-0.6);
+    d.appendChild(bt);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// mapa
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+MAP.forEach(([s,name],k)=>{const e=k+1<MAP.length?MAP[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;if(name==="Interlúdio")d.style.boxShadow="inset 0 0 0 1px var(--line)";tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+(name==="Interlúdio"?";box-shadow:inset 0 0 0 1px var(--line)":"")+'"></i>'+name+'</span>')}});
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// perguntas
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
+tick();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vida Obscura · Kit didático · NyoCult Studios</title>
+<meta name="description" content="Kit didático gratuito: “Vida Obscura”, soneto simbolista de Cruz e Sousa, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:title" content="Vida Obscura · Kit didático · NyoCult Studios">
+<meta property="og:description" content="Kit didático gratuito: “Vida Obscura”, soneto simbolista de Cruz e Sousa, lido em canção, com karaokê, aulas, guia do professor e ficha do estudante (Brasil e Portugal).">
+<meta property="og:image" content="https://nyocult.com/img/og.png">
+<meta property="og:url" content="https://nyocult.com/na-escola/vida-obscura/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EEE3; --bg2:#E9E1D2; --fg:#17131C; --fg2:#4a4252; --line:#d6cbb6;
+  --accent:#7A5A22; --accent-soft:#C9A66B; --hi:#17131C; --hi-fg:#F4EEE3; --card:#fbf7ef;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Josefin Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131C; --bg2:#1E1925; --fg:#F4EEE3; --fg2:#C9CCD3; --line:#3a3242;
+  --accent:#C9A66B; --accent-soft:#7A5A22; --hi:#C9A66B; --hi-fg:#17131C; --card:#1E1925; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.label{font-family:var(--sans);text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 10px;font-style:italic}
+.sub{color:var(--fg2);font-size:21px;margin:0}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-weight:500;font-size:32px;margin:8px 0 16px;line-height:1.15}
+h3{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 8px;color:var(--fg2);font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+nav.toc a{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:var(--fg2)}
+nav.toc a:hover{color:var(--accent)}
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:8px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer}
+.mode,.chip{font-family:var(--sans);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;border-radius:999px;min-height:40px}
+.mode[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--hi);color:var(--hi-fg);border-color:var(--hi)}
+.ctrl{display:flex;align-items:center;gap:12px}
+.play{width:48px;height:48px;border-radius:50%;border:none;background:var(--hi);color:var(--hi-fg);display:grid;place-items:center;flex:none}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px}.vol input{flex:1;max-width:220px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;width:0}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bar:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .sec{pointer-events:none;position:absolute;top:6px;width:1px;height:16px;background:var(--fg2);opacity:.5}
+.time{font-family:var(--sans);font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.karaoke{margin-top:18px;min-height:150px;text-align:center}
+.k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
+.k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
+.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span.on{color:var(--fg);opacity:1}
+.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
+/* poem */
+.poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.stanza{margin:0 0 22px}
+.verse{display:flex;align-items:baseline;gap:12px;padding:3px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;border:none;background:none;color:inherit;width:calc(100% + 16px);text-align:left;font-size:21px}
+.verse:hover{background:var(--bg2)}
+.verse.now{background:var(--bg2);box-shadow:inset 3px 0 0 var(--accent)}
+.verse .n{font-family:var(--sans);font-size:11px;color:var(--fg2);min-width:18px;text-align:right}
+.verse .t{flex:1}
+.verse .ts{font-family:var(--sans);font-size:11px;color:var(--fg2);font-variant-numeric:tabular-nums}
+.verse .scan{display:none;font-family:var(--sans);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.show-scan .verse .scan{display:block}
+.show-scan .verse .t{display:none}
+.verse .scan b{font-weight:600;color:var(--fg)}
+.note{font-size:17px;color:var(--fg2);border-left:2px solid var(--accent-soft);padding-left:14px}
+/* map */
+.map{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:18px}
+.map dt{font-family:var(--sans);font-size:12px;color:var(--fg2);font-variant-numeric:tabular-nums;padding-top:5px}
+.map dd{margin:0}
+.map button{background:none;border:none;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.timeline{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:18px 0 8px}
+.timeline div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.08em}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+/* lesson */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps .min{font-family:var(--sans);font-size:13px;color:var(--accent);padding-top:4px}
+ol.steps strong{font-weight:600}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qset{display:none}.qset.on{display:block}
+.qset ol{padding-left:24px;margin:0}
+.qset li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-top:1px solid var(--line)}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);font-weight:600}
+.tablewrap{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;font-size:17px}
+.card .label{display:block;margin-bottom:6px}
+.dl{display:grid;gap:8px}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--fg);background:var(--card);font-size:18px}
+.dl a small{font-family:var(--sans);font-size:11px;color:var(--fg2);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap}
+footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color:var(--fg2)}
+@media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
+/* celular (igual às páginas publicadas) */
+.vol{flex-wrap:wrap;row-gap:8px}
+@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* estudar com IA */
+.pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
+.copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
+ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="note" style="margin:0 0 14px">
+<a href="/na-escola/">← Na escola</a> · Versão 1, em validação com professores. Retorno e sugestões: <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>
+</p>
+  <div class="label">NyoCult Studios · Na escola · Kit didático 11</div>
+  <h1>Vida Obscura</h1>
+  <p class="sub">Um soneto de Cruz e Sousa (<em>Últimos Sonetos</em>, 1905) sobre uma vida que ninguém viu, lido em canção. Para ouvir, contar, comparar e discutir o que há dentro de um poema cantado. Faixa do álbum <em>Alucinália</em>.</p>
+  <nav class="toc" aria-label="Seções">
+    <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
+  </nav>
+</header>
+
+<section id="ouvir">
+  <div class="label">1 · Ouvir</div>
+  <h2>A canção, com a letra no tempo</h2>
+  <p>Cada verso acende no momento em que começa a ser cantado. A faixa tem 4 min 32 s. O primeiro verso só chega depois de um minuto. O segundo quarteto e o primeiro terceto são cantados em seguida; o último terceto vem depois de 30 segundos sem versos. Repare no que a canção repete no fim.</p>
+  <div class="player">
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Tocar"><svg id="ico" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><input type="range" id="seek" min="0" max="272" step="1" value="0" aria-label="Posição na faixa" aria-valuetext="0:00"></div>
+      <div class="time" id="time">0:00 / 4:32</div>
+    </div>
+    <div class="vol"><label for="vol" class="label" style="font-size:10px">Volume</label><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"><button class="chip" id="mute" aria-pressed="false" style="padding:6px 12px;min-height:32px">Silenciar</button><button class="chip" id="leitor" aria-pressed="false" style="padding:6px 12px;min-height:32px">Anunciar a letra</button></div>
+    <noscript><audio controls src="faixa.mp3" style="width:100%;margin-top:12px"></audio></noscript>
+    <div class="sr" id="anuncio" aria-live="off"></div>
+    <div class="karaoke" id="kara">
+      <div class="k-sec" id="ksec">Introdução</div>
+      <div class="k-line" id="kline">&nbsp;</div>
+      <div class="k-next" id="knext">Ninguém sentiu o teu espasmo obscuro</div>
+    </div>
+    <div class="k-note">Tempos medidos na faixa, verso a verso: cada verso acende inteiro no momento em que começa a ser cantado. Esta faixa não tem medição palavra a palavra.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Este kit traz só a canção completa. Não há trilhas separadas de voz e de base: a leitura da turma usa os trechos sem versos da própria faixa.</p>
+</section>
+
+<section id="poema">
+  <div class="label">2 · O poema</div>
+  <h2>Catorze versos para quem ninguém viu</h2>
+  <p>Toque um verso para ouvi-lo cantado. Ligue a métrica para ver a contagem de sílabas poéticas: todos os versos têm dez. É o decassílabo do soneto clássico, em dois quartetos e dois tercetos.</p>
+  <div class="poem-tools">
+    <button class="chip" id="scanbtn" aria-pressed="false">Ouvir a métrica</button>
+  </div>
+  <div id="poem"></div>
+  <p class="note">Na métrica, as sílabas contam-se até a última tônica, e vogais vizinhas entre palavras fundem-se numa só sílaba (sinalefa, ou elisão quando uma das vogais cai): “espasmo obscuro” vira <em>moobs</em>, “humilde entre os” vira <em>deen-treos</em>, “negro e” vira <em>groe</em>. No verso 10, “oculto e aterrador” funde três vogais (<em>toea</em>). Dentro da palavra também pode haver fusão (sinérese): no mesmo verso, “Magoado” conta três sílabas (<em>Ma-goa-do</em>). O contrário é o hiato: no verso 3, “Embriagado” conta cinco (<em>Em-bri-a-ga-do</em>).</p>
+  <p class="note">Em negrito estão as sílabas tônicas que sustentam o verso. O soneto mistura dois tipos de decassílabo: o heroico, com tônica na 6ª e na 10ª sílaba (versos 3, 4, 6, 7, 8 e 13), e o sáfico, com tônicas na 4ª, na 8ª e na 10ª (versos 1, 2, 5, 9, 10, 11, 12 e 14).</p>
+  <p class="note">Rimas: os quartetos usam rima interpolada (ABBA ABBA), com “obscuro”, “duro”, “escuro” e “puro” por fora e “seres”, “prazeres”, “deveres” e “saberes” por dentro. Nos tercetos (CCD EED), “mundo” espera três versos por “profundo”, a última palavra do soneto. Todos os versos terminam em palavra paroxítona.</p>
+  <p class="note">Na canção, a melodia às vezes alonga ou junta sílabas de outro jeito. A métrica acima é a do poema lido; comparar as duas é parte da atividade.</p>
+  <p class="note"><strong>Texto e letra.</strong> O texto acima segue a primeira edição de <em>Últimos Sonetos</em> (Paris, Aillaud, 1905, páginas 17 e 18), com a grafia atualizada e a pontuação mantida. A canção muda uma palavra: no verso 5, a edição traz “no silêncio escuro”, e a canção canta “num silêncio escuro”. A letra publicada troca vários pontos e vírgulas por exclamações. E há cortes e repetições: depois do verso 11, a voz repete “Apunhalou”; o verso 14 é cantado em dois pedaços; no fim, voltam “Cruz infernal prendeu-te os braços!” e “Como foi profundo!”, e a faixa termina com “Silêncio escuro” e “Tão profundo”. O “Tão” não está no poema. O mapa (seção 3) mostra onde.</p>
+  <p class="label" style="margin-top:18px">Cruz e Sousa · <em style="text-transform:none;letter-spacing:.05em">Últimos Sonetos</em>, 1905 · domínio público</p>
+</section>
+
+<section id="mapa">
+  <div class="label">3 · Mapa da canção</div>
+  <h2>O que a canção faz com o soneto</h2>
+  <div class="timeline" id="tl" aria-hidden="true"></div><p class="label" style="position:absolute;left:-9999px">A lista abaixo descreve as mesmas seções, com tempos.</p>
+  <div class="legend" id="lg"></div>
+  <dl class="map" id="map" style="margin-top:22px"></dl>
+  <h3>Três decisões para discutir</h3>
+  <p><strong>Um minuto antes do primeiro verso.</strong> O soneto começa dizendo que ninguém sentiu, e a canção faz esperar 63 segundos pela primeira palavra. Uma transcrição automática ouve, nesse trecho, uma voz sem palavras. O que essa espera faz com um poema sobre alguém que atravessou a vida “no silêncio escuro”?</p>
+  <p><strong>O “Mas eu” como refrão.</strong> No soneto, o último terceto vem logo depois do primeiro. Na canção, há 30 segundos sem versos antes dele (2:56 a 3:26), a energia sobe, e a letra publicada chama o trecho de refrão. O ponto mais forte da faixa cai em “Como foi profundo!”. A testemunha do poema fala baixo ou grita?</p>
+  <p><strong>O fim que a canção escreve.</strong> O soneto termina em “como foi profundo!”. A canção repete esse pedaço duas vezes, traz de volta “Cruz infernal prendeu-te os braços!” e fecha com duas linhas feitas de palavras do poema, “Silêncio escuro” e “Tão profundo”. O “tu” e o “eu” somem dessas linhas. Sobra o quê?</p>
+</section>
+
+<section id="aula">
+  <div class="label">4 · Sequência de aulas</div>
+  <h2>Três aulas de 50 minutos</h2>
+  <p>Objetivo: ao fim da sequência, a turma explica, com versos e momentos da faixa, como uma leitura cantada interpreta o soneto, e produz a sua. Com menos tempo, faça as Aulas 1 e 2 e passe a tarefa para casa.</p>
+  <h3>Aula 1 · O soneto</h3>
+  <ol class="steps">
+    <li><span class="min">0–5 min</span><span><strong>Escuta às cegas.</strong> Tocar a faixa de 1:03 a 1:34, sem mostrar o texto. Pergunta única: a voz fala com alguém? O que você fica sabendo dessa pessoa?</span></li>
+    <li><span class="min">5–20 min</span><span><strong>Leitura e contagem.</strong> Dois estudantes leem: um os quartetos, outro os tercetos. Com o glossário (seção 5) à mão, ligar “Ouvir a métrica” e contar juntos só dois versos, o 4 e o 10.</span></li>
+    <li><span class="min">20–42 min</span><span><strong>Leitura cerrada.</strong> Em duplas, as duas primeiras perguntas do nível Médio (seção 6): o que o soneto conta do “tu”, e o que muda com o “Mas eu” do verso 12. Correção oral.</span></li>
+    <li><span class="min">42–50 min</span><span><strong>Fecho.</strong> Voltar à pergunta inicial: cada dupla responde em uma frase, agora com um verso. Passar a tarefa de casa: o esquema de rimas e as quatro questões de múltipla escolha (seção 6).</span></li>
+  </ol>
+  <h3>Aula 2 · A canção</h3>
+  <ol class="steps">
+    <li><span class="min">0–8 min</span><span><strong>Correção rápida.</strong> Projetar o gabarito da múltipla escolha e o esquema de rimas (estão no guia). Discutir só a alternativa tentadora: a (a) da questão 2.</span></li>
+    <li><span class="min">8–30 min</span><span><strong>Canção com o mapa.</strong> Ouvir a faixa de 1:03 a 4:25, com o texto na tela (3 min 22 s). Marcar o que a canção repete, onde fica sem versos e como termina (seção 3). Discutir as três decisões e fechar com a questão de múltipla escolha sobre o final (seção 6).</span></li>
+    <li><span class="min">30–45 min</span><span><strong>Escuta comparada.</strong> Duas colunas: uma leitura falada do soneto e esta faixa (seção 8). Preencher a tabela da ficha. A leitura falada pode ser a de um estudante ou a sua.</span></li>
+    <li><span class="min">45–50 min</span><span><strong>Grupos e roteiro.</strong> Formar grupos de quatro a cinco. Cada grupo escolhe o trecho sem versos em que vai ler e começa a marcação do roteiro: ao menos uma pausa e uma ênfase.</span></li>
+  </ol>
+  <h3>Aula 3 · A leitura da turma e a autoria</h3>
+  <ol class="steps">
+    <li><span class="min">0–15 min</span><span><strong>Roteiro e ensaio.</strong> Os grupos terminam a marcação, com uma frase que justifica cada escolha, e ensaiam sem a faixa ou com fones. Um grupo por vez testa a entrada na caixa de som, no trecho escolhido.</span></li>
+    <li><span class="min">15–35 min</span><span><strong>Leituras.</strong> Cada grupo lê o soneto ao vivo sobre o seu trecho, em cerca de 1 minuto. A turma comenta um único critério da rubrica por grupo.</span></li>
+    <li><span class="min">35–50 min</span><span><strong>Quem viu esta vida?</strong> Debate com o apoio das seções 5 e 9: quem foi Cruz e Sousa e por que ele está no currículo; quem é o “eu” que viu o que ninguém viu; e quem fez o quê na canção, feita com uma ferramenta de IA sob direção humana. No fim, passar a tarefa individual (seção 7), para casa.</span></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Material: projetor e caixa de som, a ficha do estudante impressa ou no celular. Sem internet, use o MP3 e os PDFs da seção 13.</p>
+  <p class="note"><strong>Protocolo de leitura em grupo.</strong> Quatro passos, com um papel para cada pessoa. (1) O grupo escolhe o trecho da faixa e anota o tempo de entrada. (2) Divide os versos por momentos do poema (o que ninguém sentiu, a travessia, o que ninguém viu, a testemunha), e não em partes iguais. (3) Distribui os papéis: vozes, quem marca o roteiro no papel, quem opera o som e dá a entrada, quem apresenta à turma a justificativa. (4) Ensaia duas vezes: uma sem a faixa, para acertar pausas e ênfases, e uma com ela, para acertar a entrada e o volume.</p>
+  <p class="note"><strong>Como dividir o soneto no grupo.</strong> Para não virar coro mecânico, o grupo escolhe um formato e o justifica: vozes alternadas por momento do poema; solo com eco (uma voz lê, o grupo repete só a palavra-chave, como “Ninguém” ou “profundo”); ou uníssono apenas nos versos que o grupo quer pôr em destaque.</p>
+  <p class="note"><strong>Acessibilidade.</strong> Para estudantes surdos ou com deficiência auditiva, a escuta às cegas vira leitura silenciosa acompanhando o karaokê (seção 1), em que a letra acende no tempo em que é cantada. O mapa da canção e a métrica são visuais, e os trechos sem versos aparecem na linha do tempo. Na escuta comparada, esses estudantes comparam as escolhas textuais (o que a canção repete, troca e parte, e como termina) a partir da letra, sem depender de timbre e instrumentos. A tarefa pode ser entregue como roteiro de direção. Para estudantes cegos ou com baixa visão, use a ficha em fonte ampliada ou esta página, que aceita zoom e leitor de tela; o roteiro de direção pode ser oral ou ditado a um colega.</p>
+  <p class="note"><strong>Variante em quatro aulas.</strong> Se a turma precisar de mais tempo, a Aula 3 fica só para roteiro e ensaio e a Aula 4 recebe as leituras e o debate de autoria.</p>
+  <p class="note"><strong>Turmas grandes (mais de 30).</strong> Leituras de 1 minuto, ou sorteio de quatro grupos para ler ao vivo; os demais entregam a gravação e recebem comentário escrito de outro grupo, em rodízio. O guia traz também uma grade de oralidade para o debate.</p>
+</section>
+
+<section id="glossario">
+  <div class="label">5 · Contexto e glossário</div>
+  <h2>Onde o soneto está, e as palavras para falar dele</h2>
+  <h3>Contexto</h3>
+  <p>João da Cruz e Sousa nasceu em 1861 em Nossa Senhora do Desterro, hoje Florianópolis. Era filho de Guilherme da Cruz, mestre pedreiro, e de Carolina Eva da Conceição, lavadeira, negros que tinham sido escravizados e foram alforriados. Estudou no Ateneu Provincial Catarinense, fez conferências abolicionistas e, em 1884, foi nomeado promotor em Laguna, mas a nomeação foi barrada pelos políticos locais. Mudou-se para o Rio de Janeiro, onde trabalhou na Estrada de Ferro Central do Brasil. Morreu de tuberculose em 1898, em Minas Gerais, aos 36 anos.</p>
+  <p>Em 1893 publicou <em>Missal</em> e <em>Broquéis</em>, os livros que marcam o começo do Simbolismo no Brasil. O Simbolismo prefere sugerir a descrever: busca a música das palavras, as imagens vagas, o mistério, a vida interior. “Vida Obscura” saiu em <em>Últimos Sonetos</em>, livro publicado em Paris em 1905, sete anos depois da morte do poeta, por iniciativa do amigo Nestor Vítor.</p>
+  <p>O soneto fala a um “tu” sem nome: um “ser humilde entre os humildes seres”, que sofreu sem que ninguém percebesse e se tornou “mais simples e mais puro”. Só no fim aparece um “eu” que viu tudo. O poema não diz quem é esse “tu”. Há quem leia ali um retrato do próprio poeta, ou de alguém próximo; são hipóteses de leitura, e não fatos. O que o texto dá é a relação: uma vida que passou sem testemunha, menos uma.</p>
+  <p>Cruz e Sousa é um dos grandes poetas negros da literatura brasileira, e isso importa para a escola. A Lei 10.639, de 2003, tornou obrigatório o ensino de história e cultura afro-brasileira e diz que esses conteúdos devem ser dados “no âmbito de todo o currículo escolar, em especial nas áreas de Educação Artística e de Literatura e História Brasileiras”. Ler Cruz e Sousa na aula de Simbolismo é uma forma de cumprir a lei sem reduzir o poeta à biografia: ele entra como autor central de um movimento, e a turma discute o que a sua trajetória mostra do Brasil do fim do século XIX.</p>
+  <h3>Ferramentas de análise</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Soneto</span>Poema de forma fixa, com catorze versos em dois quartetos e dois tercetos. A ideia costuma virar entre os quartetos e os tercetos, ou no último terceto, e fechar no último verso, a “chave de ouro”.</div>
+    <div class="card"><span class="label">Decassílabo</span>Verso de dez sílabas poéticas, contadas até a última tônica. Heroico: tônicas na 6ª e na 10ª. Sáfico: tônicas na 4ª, na 8ª e na 10ª. Este soneto usa os dois.</div>
+    <div class="card"><span class="label">Sinalefa (ou elisão)</span>Sinalefa é a fusão, numa só sílaba, da vogal final de uma palavra com a inicial da seguinte: “negro e”, <em>groe</em>. Elisão é a queda de uma vogal átona nesse encontro. Na contagem, o efeito é o mesmo.</div>
+    <div class="card"><span class="label">Sinérese e hiato</span>Sinérese é a fusão de duas vogais dentro da palavra: “Magoado”, <em>Ma-goa-do</em>. Hiato é o contrário: as vogais ficam em sílabas separadas, como em “Em-bri-a-ga-do”.</div>
+    <div class="card"><span class="label">Apóstrofe</span>Chamar diretamente alguém ou alguma coisa dentro do poema: “Ó ser humilde entre os humildes seres”.</div>
+    <div class="card"><span class="label">Anáfora</span>Repetição no começo de versos ou de estrofes: “Ninguém sentiu...” (verso 1) e “Ninguém te viu...” (verso 9).</div>
+    <div class="card"><span class="label">Antítese</span>Aproximação de ideias opostas: “Ninguém” e “Mas eu”; o mundo “negro e duro” e o ser “mais simples e mais puro”.</div>
+    <div class="card"><span class="label">Metáfora</span>Dizer uma coisa com o nome de outra, por semelhança: o sentimento que “apunhalou” o coração; a “cruz infernal” que prende os braços.</div>
+  </div>
+  <h3>Palavras do soneto</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Espasmo</span>Contração brusca do corpo; aqui, um abalo de dor ou de emoção.</div>
+    <div class="card"><span class="label">Obscuro</span>Escuro, sem luz; também desconhecido, sem fama. O título joga com os dois sentidos.</div>
+    <div class="card"><span class="label">Humilde</span>Modesto, pobre, de condição simples.</div>
+    <div class="card"><span class="label">Embriagado</span>Bêbado; aqui, tonto, fora de si.</div>
+    <div class="card"><span class="label">Trágicos deveres</span>Obrigações pesadas, que trazem sofrimento.</div>
+    <div class="card"><span class="label">Aterrador</span>Que causa terror.</div>
+    <div class="card"><span class="label">Cruz</span>Instrumento de suplício; por extensão, sofrimento que alguém carrega. É também o primeiro sobrenome do poeta.</div>
+  </div>
+  <h3>Universo de Cruz e Sousa</h3>
+  <div class="cards">
+    <div class="card"><span class="label">Simbolismo</span>Movimento do fim do século XIX que prefere sugerir a descrever e valoriza a música do verso, o mistério e a vida interior. No Brasil, começa em 1893, com <em>Missal</em> e <em>Broquéis</em>.</div>
+    <div class="card"><span class="label">Últimos Sonetos</span>Livro póstumo, publicado em Paris em 1905. “Vida Obscura” é um dos primeiros poemas do volume.</div>
+    <div class="card"><span class="label">Nestor Vítor</span>Crítico e amigo de Cruz e Sousa, que cuidou da publicação dos livros póstumos.</div>
+    <div class="card"><span class="label">Lei 10.639</span>Lei de 2003 que tornou obrigatório o ensino de história e cultura afro-brasileira nas escolas, “em especial” nas aulas de arte, literatura e história.</div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="label">6 · Perguntas</div>
+  <h2>Três níveis, o mesmo soneto</h2>
+  <div class="levels" role="group" aria-label="Nível">
+    <button class="chip" data-q="ef" aria-pressed="true">Fundamental II · 3.º ciclo</button>
+    <button class="chip" data-q="em" aria-pressed="false">Médio e vestibular · Secundário</button>
+    <button class="chip" data-q="sup" aria-pressed="false">Superior</button>
+  </div>
+  <div class="qset on" id="q-ef"><ol>
+    <li>Com quem o poema fala? Copie o verso em que o poeta chama essa pessoa e diga o que ficamos sabendo dela.</li>
+    <li>Encontre, nos dois quartetos, as palavras que rimam com “obscuro” e as que rimam com “seres”. Em que ordem elas aparecem?</li>
+    <li>A palavra “Ninguém” começa dois versos. Quais? E que palavras, no verso 12, vêm responder a esse “ninguém”?</li>
+    <li>A canção só começa a cantar depois de um minuto, e termina com “Silêncio escuro” e “Tão profundo”. Por que alguém escolheria começar e terminar assim uma canção sobre este poema?</li>
+  </ol></div>
+  <div class="qset" id="q-em"><ol>
+    <li><strong>Leitura cerrada.</strong> O que o soneto conta do “tu”? Reconstitua o percurso dessa vida com versos dos quartetos e do primeiro terceto.</li>
+    <li><strong>Leitura cerrada.</strong> O verso 12 começa com “Mas eu”. O que muda no soneto a partir daí? Relacione com a palavra “Ninguém” dos versos 1 e 9.</li>
+    <li>Faça a lista das palavras do campo do escuro e do escondido. O que elas têm a ver com o título?</li>
+    <li>O verso 3 diz “Embriagado, tonto dos prazeres”. A quem se refere: ao “tu” ou ao “mundo”? Proponha uma leitura e justifique com a pontuação e com o sentido do resto do poema.</li>
+    <li>Conte as sílabas dos versos 4 e 10. Em cada um há fusões de vogais; no verso 10 há também uma sinérese. Relacione o ritmo de cada verso com o que ele diz.</li>
+    <li>No soneto, o último terceto vem logo depois do primeiro. A canção põe 30 segundos sem versos antes de “Mas eu”, com a energia subindo, e o ponto mais forte da faixa cai em “Como foi profundo!”. Essa escolha muda o modo de entender o final? Argumente com o texto e com a faixa.</li>
+    <li>A edição de 1905 traz “no silêncio escuro”; a canção canta “num silêncio escuro”. Compare as duas formas: o que o artigo muda? A métrica ajuda a escolher?</li>
+  </ol>
+  <h3>Questão discursiva (formato de segunda fase)</h3>
+  <p>O soneto fala a um ser que sofreu sem ser notado. <strong>a)</strong> Identifique o metro e o esquema de rimas. <strong>b)</strong> Explique como os quartetos e os tercetos organizam o poema (o que ninguém sentiu, a travessia, o que ninguém viu, a testemunha) e que papel tem a conjunção “Mas” do verso 12.</p>
+  <h3>Múltipla escolha (tarefa de casa da Aula 1)</h3>
+  <ol>
+    <li>No soneto, o “tu” a quem a voz fala é apresentado como: (a) um herói famoso, celebrado por todos; (b) um ser humilde, que sofreu sem que ninguém percebesse; (c) um poeta que escreve sobre a própria dor; (d) um homem rico, que perdeu tudo nos prazeres; (e) alguém que a voz acaba de conhecer.</li>
+    <li>Os versos 7 e 8, “E chegaste ao saber de altos saberes / Tornando-te mais simples e mais puro”, afirmam que o “tu”: (a) estudou muito e ficou famoso pela sua ciência; (b) desistiu de aprender, porque a vida era dura; (c) alcançou um conhecimento elevado, que o deixou mais simples e mais puro; (d) ficou orgulhoso do que sabia; (e) perdeu a pureza ao conhecer o mundo.</li>
+    <li>No verso 12, a expressão “Mas eu” serve para: (a) mostrar que a voz também sofreu a mesma dor; (b) acusar o “tu” de ter-se escondido; (c) pedir desculpas por não ter ajudado; (d) opor a “ninguém” uma testemunha: alguém que acompanhou e sabe; (e) mudar de assunto e falar de outra pessoa.</li>
+    <li>As palavras “obscuro”, “escuro”, “oculto”, “secreto” e “profundo”, ao longo do soneto: (a) formam um campo de sentido do escuro e do escondido, ligado ao título; (b) descrevem a paisagem em que o “tu” vivia; (c) mostram que o “tu” era uma pessoa má; (d) são usadas só para completar as rimas; (e) contrastam com um final alegre.</li>
+  </ol>
+  <h3>Questão da Aula 2 (depois da escuta com o mapa)</h3>
+  <p>Depois do último verso do soneto, a canção ainda canta “Cruz infernal prendeu-te os braços!”, “Como foi profundo!” (duas vezes), “Silêncio escuro” e “Tão profundo”. Com isso, a canção: (a) acrescenta uma estrofe nova, com palavras que não estão no poema; (b) retoma pedaços dos versos 5, 13 e 14 e monta com eles um final que o soneto não tem; (c) canta o soneto de trás para a frente; (d) repete o primeiro quarteto; (e) mantém intacto o sentido, porque repetir não interfere na interpretação.</p>
+</div>
+  <div class="qset" id="q-sup"><ol>
+    <li>Discuta os limites da leitura biográfica de “Vida Obscura”. O que o texto autoriza a dizer sobre o “tu”, e o que depende de informação externa? Como tratar, em aula, a condição de poeta negro de Cruz e Sousa sem transformar o poema em documento?</li>
+    <li>Analise a escansão do soneto: a mistura de heroicos e sáficos, a compressão do verso 10, o hiato de “Embriagado”. Onde o ritmo faz o que o verso diz?</li>
+    <li>O Simbolismo brasileiro costuma ser apresentado ao lado do Parnasianismo. Com base neste soneto, discuta o que Cruz e Sousa conserva da forma parnasiana e o que desloca. Trabalhe com os versos.</li>
+    <li>Uma canção que faz esperar um minuto pelo primeiro verso, trata o último terceto como refrão e fecha com duas linhas montadas com palavras do poema é tradução intersemiótica, adaptação ou outro texto? Fundamente e discuta quem ocupa a função de autor em cada camada da faixa.</li>
+  </ol></div>
+  <p class="note">O gabarito comentado de todas as perguntas está no guia do professor.</p>
+</section>
+
+<section id="tarefa">
+  <div class="label">7 · Tarefa e avaliação</div>
+  <h2>Uma leitura sua, dentro da faixa</h2>
+  <p>Na Aula 3, cada grupo lê o soneto ao vivo. A entrega avaliada é <strong>individual</strong>, feita em casa depois da Aula 3: um parágrafo de cinco a oito linhas e uma gravação de um a dois minutos lendo o soneto sobre um trecho sem versos da faixa (a introdução ou um dos interlúdios; os tempos estão no mapa). Quem preferir não gravar a própria voz entrega, no lugar da gravação, um <strong>roteiro de direção</strong>: o soneto anotado com sinais de pausa, ênfase e entonação, como se fosse dirigir outra pessoa na leitura. O parágrafo explica duas escolhas suas (uma pausa, uma ênfase, uma repetição, o trecho da faixa) com versos do poema e comenta uma decisão da canção que você seguiu ou recusou.</p>
+  <h3>Exemplo de roteiro de direção (versos 12–14)</h3>
+  <p class="note">Sinais: / = pausa curta; // = pausa longa; <u>sublinhado</u> = ênfase; ↗ = entonação que sobe; ↘ = entonação que desce.</p>
+  <div class="card" aria-hidden="true">Mas <u>eu</u> // que <u>sem</u>pre te segui os passos ↗<br><u>Sei</u> / que cruz infer<u>nal</u> prendeu-te os braços ↗ /<br>E o teu sus<u>pi</u>ro // como foi pro<u>fun</u>do! ↘ //</div>
+  <p class="sr">Descrição do exemplo. Verso 12: ênfase em “eu”, pausa longa, ênfase em “sempre”, entonação que sobe, sem pausa. Verso 13: ênfase em “Sei”, pausa curta, ênfase na sílaba “nal” de “infernal”, entonação que sobe, pausa curta. Verso 14: ênfase em “suspiro”, pausa longa, ênfase na sílaba “fun” de “profundo”, entonação que desce, pausa longa.</p>
+  <p class="note" style="margin-top:12px">Por quê: a pausa depois de “eu” separa a testemunha de todos os outros; o verso 12 sobe e não para, porque a frase só continua em “Sei”; a pausa depois de “suspiro” imita o suspiro antes de dizer como ele foi. O guia do professor traz um parágrafo-modelo comentado.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o soneto com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
+      <tr><td><strong>Escolha de leitura</strong></td><td>Gravação ou roteiro: nenhuma escolha perceptível.</td><td>Gravação ou roteiro: uma escolha perceptível (uma pausa, uma ênfase, o trecho da faixa).</td><td>Gravação ou roteiro: escolhas claras e coerentes entre si, do primeiro ao último verso.</td></tr>
+      <tr><td><strong>Expressividade</strong></td><td>Gravação: mesmo tom e ritmo do começo ao fim. Roteiro: quase sem sinais.</td><td>Gravação: varia a entonação na pontuação (“seres.”, “profundo!”) e faz ao menos uma pausa marcada. Roteiro: sinais em parte dos versos.</td><td>Gravação: cumpre as pausas e ênfases planejadas e entra na faixa num ponto escolhido. Roteiro: sinais verso a verso e indicação do trecho da faixa (o tempo exato é opcional).</td></tr>
+      <tr><td><strong>Evidência no texto</strong></td><td>Parágrafo: opina sem citar.</td><td>Parágrafo: cita um verso.</td><td>Parágrafo: cita e explica como o verso sustenta a escolha.</td></tr>
+      <tr><td><strong>Leitura da canção</strong></td><td>Parágrafo: não comenta a versão cantada.</td><td>Parágrafo: aponta uma decisão da canção (repetição, trecho sem versos, final).</td><td>Parágrafo: explica o que a decisão faz com o sentido do soneto e compara com a própria leitura.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">A rubrica vale para os dois formatos. Os três primeiros critérios olham a gravação ou o roteiro; os dois últimos olham o parágrafo, que é igual para todos. No roteiro, nenhum critério depende de ouvir a faixa.</p>
+</section>
+
+<section id="comparar">
+  <div class="label">8 · Escuta comparada</div>
+  <h2>O mesmo soneto dito e cantado</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Leitura falada</span><strong>Uma voz, sem música.</strong> A de um estudante ou a do professor.</div>
+    <div class="card"><span class="label">Canção · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>.</div>
+    </div>
+  <p class="note" style="margin-top:14px">A comparação da Aula 2 é entre a palavra dita e a palavra cantada, com a tabela abaixo (a mesma do guia e da ficha). Não procuramos outras versões cantadas deste soneto; se a turma conhecer alguma, ela entra como terceira coluna.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>O que observar</th><th>Leitura falada</th><th>Esta faixa</th></tr></thead>
+    <tbody>
+      <tr><td>Duração total</td><td></td><td></td></tr>
+      <tr><td>Andamento e ritmo da fala ou do canto</td><td></td><td></td></tr>
+      <tr><td>Voz: timbre, registro, como diz o texto</td><td></td><td></td></tr>
+      <tr><td>Palavras que troca ou acrescenta</td><td></td><td></td></tr>
+      <tr><td>Versos que parte ou repete</td><td></td><td></td></tr>
+      <tr><td>Onde respira (pausas, trechos sem versos)</td><td></td><td></td></tr>
+      <tr><td>Como diz “Mas eu” (verso 12)</td><td></td><td></td></tr>
+      <tr><td>Como termina</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px"><strong>Depois da tarefa</strong>, as leituras da turma entram como terceira coluna, num fechamento: o que cada uma fez que nem a leitura falada nem a canção fizeram?</p>
+</section>
+
+<section id="autoria">
+  <div class="label">9 · Autoria e uso de IA</div>
+  <h2>Quem fez o quê</h2>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th>Poema</th><td>Cruz e Sousa (1861–1898). Publicado em <em>Últimos Sonetos</em> (Paris, 1905), livro póstumo. Domínio público.</td></tr>
+      <tr><th>Adaptação</th><td>NyoCult Studios: escolha do soneto, “num” no verso 5, a espera antes do primeiro verso, o último terceto como refrão, as repetições e as duas linhas finais (“Silêncio escuro”, “Tão profundo”), gênero, direção da voz e seleção entre versões.</td></tr>
+      <tr><th>Voz, melodia, arranjo</th><td>Gerados no Suno, ferramenta de IA, sob direção humana, com várias rodadas de escolha e correção.</td></tr>
+      <tr><th>Este material</th><td>NyoCult Studios. Tempos medidos por análise de áudio; textos revisados por pessoas.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Dizer “a IA fez a canção” apaga as decisões humanas; dizer “nós compusemos tudo” apaga a ferramenta. O soneto fala de uma vida que ninguém viu e de uma única testemunha. Vale perguntar o mesmo da canção: o que aparece, e o que fica obscuro, quando se diz quem fez cada parte?</p>
+  <h3>Para apoiar o debate</h3>
+  <ol>
+    <li><strong>O poeta e o livro póstumo.</strong> Cruz e Sousa morreu em 1898; <em>Últimos Sonetos</em> saiu em 1905, organizado por um amigo. Quem decide a forma final de um livro que o autor não viu impresso? Isso muda de quem é o poema?</li>
+    <li><strong>A ferramenta.</strong> O Suno gera voz, melodia e arranjo a partir de texto e instruções. Quem escolheu o soneto, a espera inicial, o refrão, as repetições e a versão final foi uma pessoa. Que decisões são de quem?</li>
+    <li><strong>A leitura.</strong> No poema, uma voz diz “Mas eu... sei”. Ao ler em voz alta, a turma também se torna testemunha, e escolheu pausas, ênfases e um trecho da faixa. Uma leitura é uma autoria?</li>
+  </ol>
+</section>
+
+<section id="curriculo">
+  <div class="label">10 · Currículo</div>
+  <h2>Onde o kit entra</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Brasil · BNCC, Ensino Médio</span>EM13LP52 (obras significativas das literaturas brasileiras e de outros países, com atenção às “inserções em movimentos estéticos e culturais”), EM13LP48 (a constituição da literatura brasileira), EM13LP03 e EM13LP50 (relações intertextuais entre obras), EM13LP47 e EM13LP53 (saraus, playlists comentadas), EM13LP54 (produções derivadas, “fanclipes”). A BNCC não lista autores nem escolas literárias; Cruz e Sousa costuma entrar no estudo do Simbolismo, em geral na 2.ª série do Ensino Médio. O kit também serve ao cumprimento da Lei 10.639/2003 (história e cultura afro-brasileira “no âmbito de todo o currículo escolar, em especial nas áreas de Educação Artística e de Literatura e História Brasileiras”).</div>
+    <div class="card"><span class="label">Portugal · literatura em língua portuguesa</span>Para turmas portuguesas, o soneto entra como literatura em língua portuguesa: um poeta brasileiro do Simbolismo, que pode ser lido ao lado dos autores do fim do século XIX estudados no Ensino Secundário. Serve a projetos de leitura, a clubes de poesia e à educação literária em geral; não substitui os autores previstos nas Aprendizagens Essenciais. O guia e a ficha têm versão em português de Portugal.</div>
+  </div>
+</section>
+
+<section id="alem">
+  <div class="label">11 · Para ir além</div>
+  <h2>Três propostas para mais aulas</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Anotação na faixa</span>Cada estudante ancora um comentário num tempo exato da canção (“aos 3:26, entra o Mas eu...”). Juntas, as notas viram uma edição anotada do soneto cantado, que pode ser publicada como playlist comentada.</div>
+    <div class="card"><span class="label">Vidas obscuras</span>Cada estudante escolhe alguém cuja vida “ninguém viu” (da família, do bairro, da história local) e escreve um terceto que comece com “Mas eu”. A turma discute: o que muda quando alguém se declara testemunha?</div>
+    <div class="card"><span class="label">Caderno no NotebookLM</span>A pasta do kit traz poema, letra cantada, mapa com tempos, guias e fontes, com oito perguntas prontas. Os pedidos para resumo em áudio, mapa mental, cartões e teste estão na seção 12.</div>
+  </div>
+</section>
+
+<section id="ia">
+  <div class="label">12 · Estudar com IA</div>
+  <h2>A IA confere. Quem lê é você.</h2>
+  <p>Pedidos prontos para copiar e colar. As ferramentas mudam de nome, e nem todo recurso aparece em toda conta: use cada um quando disponível na sua conta. Nenhum deles substitui a leitura do soneto.</p>
+  <h3>No NotebookLM</h3>
+  <p>Baixe o pacote do kit (seção 13), descompacte e envie os arquivos como fontes de um caderno. Depois, abra o recurso indicado, quando disponível na sua conta, e cole o pedido.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Resumo em áudio</span><div class="pedido" id="ped-audio">Faça um resumo em áudio em português do Brasil, de cerca de 8 minutos, para estudantes do Ensino Médio, sobre o soneto “Vida Obscura”, de Cruz e Sousa, e a canção deste kit. Use só as fontes do caderno. Explique quem foi Cruz e Sousa e o que é o Simbolismo, sem tratar o poema como biografia, cite o tempo da faixa em que entra “Mas eu que sempre te segui os passos” e termine lendo o último terceto, sem resumir o sentido dele.</div><button class="copiar" data-copia="ped-audio">Copiar</button></div>
+    <div class="card"><span class="label">Resumo em vídeo</span><div class="pedido" id="ped-video">Faça um resumo em vídeo em português, para estudantes do Ensino Médio, que mostre o soneto “Vida Obscura” estrofe a estrofe e, ao lado, o que a canção faz com ele: a espera de um minuto antes do primeiro verso, a palavra trocada no verso 5, o último terceto tratado como refrão e as linhas finais “Silêncio escuro” e “Tão profundo”. Use só as fontes do caderno e mostre os tempos da faixa.</div><button class="copiar" data-copia="ped-video">Copiar</button></div>
+    <div class="card"><span class="label">Mapa mental</span><div class="pedido" id="ped-mapa">Monte um mapa mental deste kit com quatro ramos: a forma do soneto (decassílabos heroicos e sáficos, rimas, figuras), o percurso do “tu” e a entrada do “eu” no verso 12, o mapa da canção (seções e tempos) e o contexto (Cruz e Sousa, Simbolismo, Lei 10.639, autoria da canção). Use só as fontes do caderno.</div><button class="copiar" data-copia="ped-mapa">Copiar</button></div>
+    <div class="card"><span class="label">Cartões de estudo</span><div class="pedido" id="ped-cartoes">Crie 20 cartões de estudo em português a partir das fontes: 8 sobre o vocabulário e as figuras do soneto (espasmo, obscuro, apóstrofe, anáfora, antítese, metáfora), 6 sobre métrica e rimas, com versos como exemplo, e 6 sobre Cruz e Sousa, o Simbolismo e as diferenças entre o poema e a letra cantada. Em cada resposta, indique o verso ou o tempo da faixa.</div><button class="copiar" data-copia="ped-cartoes">Copiar</button></div>
+    <div class="card"><span class="label">Teste</span><div class="pedido" id="ped-teste">Crie um teste de 10 questões de múltipla escolha em português, nível Ensino Médio, só com as fontes do caderno: 4 sobre o sentido dos versos, 3 sobre métrica e rimas e 3 sobre o que a canção muda no soneto. Depois de cada resposta minha, diga em que verso ou em que tempo da faixa está a prova.</div><button class="copiar" data-copia="ped-teste">Copiar</button></div>
+  </div>
+  <h3>Com um tutor que pergunta</h3>
+  <p>O Aprendizado guiado do Gemini, o modo estudo do ChatGPT e o modo de aprendizagem do Claude foram feitos para perguntar antes de explicar. Quando disponível na sua conta, ligue o modo, cole o soneto e depois um dos pedidos. Sem esse modo, o pedido serve do mesmo jeito numa conversa comum, porque já exige que você responda primeiro.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Escansão de um verso</span><div class="pedido" id="ped-escansao">Vou colar o soneto “Vida Obscura”, de Cruz e Sousa. Quero contar as sílabas poéticas do verso “Magoado, oculto e aterrador, secreto”. Não me dê a resposta. Faça-me uma pergunta de cada vez, espere a minha resposta e só então comente. Comece perguntando qual é a última sílaba tônica do verso.</div><button class="copiar" data-copia="ped-escansao">Copiar</button></div>
+    <div class="card"><span class="label">Uma figura de linguagem</span><div class="pedido" id="ped-figura">Vou colar o soneto “Vida Obscura”, de Cruz e Sousa. Faça-me uma pergunta de cada vez sobre o verso “Sei que cruz infernal prendeu-te os braços” e só comente depois da minha resposta. Quero chegar sozinho ao nome da figura de linguagem e ao efeito dela no poema. Se eu errar, não corrija: faça outra pergunta que me leve de volta ao texto.</div><button class="copiar" data-copia="ped-figura">Copiar</button></div>
+    <div class="card"><span class="label">Autoria</span><div class="pedido" id="ped-autoria">Estou estudando o soneto “Vida Obscura”, de Cruz e Sousa, publicado num livro póstumo, e uma canção feita com uma ferramenta de IA sob direção humana, que termina com duas linhas montadas com palavras do poema. Não me dê a sua opinião. Faça-me uma pergunta de cada vez sobre quem é autor de quê (o poeta, quem organizou o livro, quem adaptou, a ferramenta, quem lê em voz alta), espere a minha resposta e peça que eu a justifique com um fato antes de passar adiante.</div><button class="copiar" data-copia="ped-autoria">Copiar</button></div>
+  </div>
+  <h3>Regras de uso</h3>
+  <ul class="regras">
+    <li><strong>A IA confere, não escreve.</strong> A gravação, o roteiro e o parágrafo da tarefa (seção 7) são seus. Use a IA para testar uma resposta que você já deu.</li>
+    <li><strong>Usou, cite.</strong> Diga em uma linha qual ferramenta usou e para quê.</li>
+    <li><strong>Confira no texto.</strong> Volte ao poema para checar tudo o que a IA disser. Ela erra contagem de sílabas, datas e até versos. Quando a resposta dela não bate com o texto do kit, vale o texto.</li>
+    <li><strong>Idade e escola.</strong> Cada serviço tem idade mínima e termos de uso próprios, e a escola pode ter regras sobre IA. Respeite os dois; na dúvida, pergunte ao professor.</li>
+  </ul>
+</section>
+
+<section id="baixar">
+  <div class="label">13 · Para baixar</div>
+  <h2>Leve para a sala</h2>
+  <div class="dl">
+    <a href="guia-do-professor.pdf" download>Guia do professor <small>PDF</small></a>
+    <a href="guia-do-professor-pt.pdf" download>Guia do professor (português de Portugal) <small>PDF</small></a>
+    <a href="ficha-do-estudante.pdf" download>Ficha do estudante <small>PDF · 3 páginas</small></a>
+    <a href="ficha-do-estudante-pt.pdf" download>Ficha do estudante (português de Portugal) <small>PDF · 3 páginas</small></a>
+    <a href="faixa.mp3" download>Canção completa <small>MP3</small></a>
+  </div>
+  <p class="note" style="margin-top:14px">Pasta para o NotebookLM: poema, letra cantada, mapa com tempos, guias, fontes e os pedidos da seção 12, prontos para enviar como fontes de um caderno.</p>
+  <div class="dl" style="margin-top:8px">
+<a href="notebooklm-vida-obscura.zip" download>Pacote para o NotebookLM <small>ZIP</small>
+</a>
+</div>
+</section>
+
+<footer>
+  Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
+  NyoCult Studios · nyocult.com
+</footer>
+</div>
+
+<script>
+// Dados gerados a partir do arquivo de conteúdo. Não edite aqui: edite o conteudo.yaml e rode o gerador.
+const L=[[63.3, 71.65, "Ninguém sentiu o teu espasmo obscuro", null], [71.65, 79.6, "Ó ser humilde entre os humildes seres!", null], [79.6, 87.53, "Embriagado, tonto dos prazeres", null], [87.53, 93.55, "O mundo para ti foi negro e duro!", null], [115.74, 122.85, "Atravessaste num silêncio escuro", null], [122.85, 130.99, "A vida presa a trágicos deveres!", null], [130.99, 139.05, "E chegaste ao saber de altos saberes", null], [139.05, 148.47, "Tornando-te mais simples e mais puro!", null], [148.47, 156.1, "Ninguém te viu o sentimento inquieto", null], [156.1, 164.0, "Magoado, oculto e aterrador, secreto", null], [164.0, 174.32, "Que o coração te apunhalou no mundo", null], [174.32, 176.28, "Apunhalou", null], [206.35, 213.9, "Mas eu que sempre te segui os passos!", null], [213.9, 221.0, "Sei que cruz infernal prendeu-te os braços!", null], [221.0, 225.05, "E o teu suspiro", null], [225.05, 229.07, "Como foi profundo!", null], [229.07, 236.34, "Cruz infernal prendeu-te os braços!", null], [236.34, 244.15, "Como foi profundo!", null], [244.15, 247.77, "Como foi profundo!", null], [256.52, 260.06, "Silêncio escuro", null], [260.06, 264.13, "Tão profundo", null]];
+const POEM=["Ninguém sentiu o teu espasmo obscuro,", "Ó ser humilde entre os humildes seres.", "Embriagado, tonto dos prazeres,", "O mundo para ti foi negro e duro.", "Atravessaste no silêncio escuro", "A vida presa a trágicos deveres", "E chegaste ao saber de altos saberes", "Tornando-te mais simples e mais puro.", "Ninguém te viu o sentimento inquieto,", "Magoado, oculto e aterrador, secreto,", "Que o coração te apunhalou no mundo.", "Mas eu que sempre te segui os passos", "Sei que cruz infernal prendeu-te os braços", "E o teu suspiro como foi profundo!"];
+const FIRST=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14];
+const VERSE=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 13, 13, 12, 13, 13, 4, 13];
+const STANZAS=[[0, 4], [4, 8], [8, 11], [11, 14]];
+const SCAN=["Nin · guém · sen · <b>tiu</b> · o · teu · es · <b>pas</b> · moobs · <b>cu</b>·ro", "Ó · ser · hu · <b>mil</b> · deen · treos · hu · <b>mil</b> · des · <b>se</b>·res", "Em · bri · a · <b>ga</b> · do · <b>ton</b> · to · dos · pra · <b>ze</b>·res", "O · <b>mun</b> · do · pa · ra · <b>ti</b> · foi · ne · groe · <b>du</b>·ro", "A · tra · ves · <b>sas</b> · te · no · si · <b>lên</b> · cioes · <b>cu</b>·ro", "A · <b>vi</b> · da · pre · saa · <b>trá</b> · gi · cos · de · <b>ve</b>·res", "E · che · <b>gas</b> · teao · sa · <b>ber</b> · deal · tos · sa · <b>be</b>·res", "Tor · <b>nan</b> · do · -te · mais · <b>sim</b> · ples · e · mais · <b>pu</b>·ro", "Nin · guém · te · <b>viu</b> · o · sen · ti · <b>men</b> · toin · <b>quie</b>·to", "Ma · <b>goa</b> · doo · <b>cul</b> · toea · te · rra · <b>dor</b> · se · <b>cre</b>·to", "Queo · co · ra · <b>ção</b> · tea · pu · nha · <b>lou</b> · no · <b>mun</b>·do", "Mas · eu · que · <b>sem</b> · pre · te · se · <b>gui</b> · os · <b>pas</b>·sos", "Sei · que · <b>cruz</b> · in · fer · <b>nal</b> · pren · deu · -teos · <b>bra</b>·ços", "Eo · teu · sus · <b>pi</b> · ro · co · mo · <b>foi</b> · pro · <b>fun</b>·do"];
+const NSIL=[10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];
+const MAP=[[0, "Introdução", "Um minuto e três segundos antes do primeiro verso. Uma transcrição automática ouve vocalises, sem palavras, entre 0:33 e 1:00."], [63.3, "Verso", "1.º quarteto (versos 1–4)."], [93.55, "Interlúdio", "22 s sem versos, entre os quartetos."], [115.74, "Verso", "2.º quarteto (versos 5–8). A canção canta “num silêncio escuro”; a edição traz “no silêncio escuro”."], [148.47, "Verso", "1.º terceto (versos 9–11), logo depois do segundo quarteto. Os cinco segundos de menor energia da faixa (2:25 a 2:30) vêm imediatamente antes de “Ninguém te viu”. No fim, a voz repete “Apunhalou” (2:54)."], [176.28, "Interlúdio", "30 s sem versos, antes do último terceto. A energia sobe e não volta a baixar até 4:00."], [206.35, "Refrão", "2.º terceto (versos 12–14): “Mas eu...”. O verso 14 é cantado em dois pedaços, “E o teu suspiro” (3:41) e “Como foi profundo!” (3:45). A janela de maior energia da faixa é a de 3:45 a 3:50."], [229.07, "Final", "Voltam “Cruz infernal prendeu-te os braços!” e, duas vezes, “Como foi profundo!”. As últimas linhas são “Silêncio escuro” (4:16) e “Tão profundo” (4:20), com palavras dos versos 5 e 14; o “Tão” é da adaptação. A energia cai em dois pontos, por volta de 4:00 e de 4:20."]];
+const SECS=MAP.map(m=>[m[0],m[1]]);
+const DUR=272.5;
+const COLORS={"Introdução": "var(--line)", "Verso": "#7A5A22", "Refrão": "#C9A66B", "Pré-refrão": "#a8874f", "Ponte": "#6b5a7e", "Interlúdio": "var(--bg2)", "Clímax": "#9c3d2e", "Final": "#4a4252", "Coda": "var(--line)"};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+const audio=new Audio("faixa.mp3");audio.preload="auto";
+const $=id=>document.getElementById(id);
+// linha medida só no verso inteiro: acende de uma vez
+const WORDS=L.map(l=>l[3]||[[l[2],l[0]]]);
+let curLine=-2;
+function secAt(t){let n=SECS[0][1];for(const [s,name] of SECS){if(t>=s)n=name}return n}
+function lineAt(t){let i=-1;for(let k=0;k<L.length;k++){if(t>=L[k][0]-0.15)i=k}if(i>=0&&t>L[i][1]+2.5&&!(i+1<L.length&&t>=L[i+1][0]-0.15))return {i,gap:true};return {i,gap:false}}
+function renderLine(i){
+  const kl=$("kline");kl.innerHTML="";
+  if(i<0){kl.innerHTML="&nbsp;";return}
+  for(const [w] of WORDS[i]){const s=document.createElement("span");s.textContent=w+" ";kl.appendChild(s)}
+}
+function tick(){
+  const t=audio.currentTime;
+  $("fill").style.width=(t/DUR*100)+"%";if(document.activeElement!==$("seek")){$("seek").value=Math.round(t)}$("seek").setAttribute("aria-valuetext",fmt(t)+" de "+fmt(DUR));
+  $("time").textContent=fmt(t)+" / "+fmt(DUR);
+  $("ksec").textContent=secAt(t);
+  const {i,gap}=lineAt(t);
+  const shown=gap?-1:i;
+  if(shown!==curLine){curLine=shown;renderLine(shown);if(shown>=0)$("anuncio").textContent=L[shown][2];
+    document.querySelectorAll(".verse.now").forEach(v=>v.classList.remove("now"));
+    if(shown>=0&&VERSE[shown]!==null){const v=document.querySelector('.verse[data-i="'+VERSE[shown]+'"]');if(v)v.classList.add("now")}}
+  if(shown>=0){const spans=$("kline").children;WORDS[shown].forEach(([w,s],k)=>{if(spans[k])spans[k].classList.toggle("on",t>=s-0.05)})}
+  const nx=L.find(l=>l[0]>t+0.2);$("knext").textContent=nx?nx[2]:"";
+  if(!audio.paused)requestAnimationFrame(tick);
+}
+function setIcon(){ $("ico").innerHTML=audio.paused?'<path d="M4 2l12 7-12 7z" fill="currentColor"/>':'<rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/>'; $("play").setAttribute("aria-label",audio.paused?"Tocar":"Pausar")}
+audio.addEventListener("play",()=>{setIcon();requestAnimationFrame(tick)});
+audio.addEventListener("pause",()=>{setIcon();tick()});
+audio.addEventListener("seeked",tick);
+$("play").onclick=()=>audio.paused?audio.play():audio.pause();
+function seek(t,play=true){audio.currentTime=Math.max(0,t);tick();if(play)audio.play();document.getElementById("ouvir").scrollIntoView({behavior:"smooth",block:"start"})}
+const bar=$("bar");
+$("seek").addEventListener("input",e=>{audio.currentTime=+e.target.value;tick()});
+for(const [s] of SECS.slice(1)){const m=document.createElement("div");m.className="sec";m.style.left=(s/DUR*100)+"%";bar.appendChild(m)}
+// poema
+const poem=$("poem");
+for(const [a,b] of STANZAS){
+  const d=document.createElement("div");d.className="stanza";
+  for(let k=a;k<b;k++){
+    const t0=FIRST[k]===null?null:L[FIRST[k]][0];
+    const bt=document.createElement("button");bt.className="verse";bt.dataset.i=k;
+    bt.innerHTML='<span class="n">'+(k+1)+'</span><span class="t">'+POEM[k]+'</span><span class="scan">'+SCAN[k]+'  <span style="color:var(--fg2)">('+NSIL[k]+')</span></span><span class="ts">'+(t0===null?"":fmt(t0))+'</span>';
+    if(t0!==null)bt.onclick=()=>seek(t0-0.6);
+    d.appendChild(bt);
+  }
+  poem.appendChild(d);
+}
+$("scanbtn").onclick=e=>{const on=poem.classList.toggle("show-scan");e.currentTarget.setAttribute("aria-pressed",on)};
+// mapa
+const tl=$("tl"),lg=$("lg"),map=$("map");const seen=new Set();
+MAP.forEach(([s,name],k)=>{const e=k+1<MAP.length?MAP[k+1][0]:DUR;const d=document.createElement("div");d.style.width=((e-s)/DUR*100)+"%";d.style.background=COLORS[name];d.title=name;if(name==="Interlúdio")d.style.boxShadow="inset 0 0 0 1px var(--line)";tl.appendChild(d);
+  if(!seen.has(name)){seen.add(name);lg.insertAdjacentHTML("beforeend",'<span><i style="background:'+COLORS[name]+(name==="Interlúdio"?";box-shadow:inset 0 0 0 1px var(--line)":"")+'"></i>'+name+'</span>')}});
+for(const [s,n,txt] of MAP){map.insertAdjacentHTML("beforeend",'<dt>'+fmt(s)+'</dt><dd><button data-t="'+s+'">'+n+'</button> '+txt+'</dd>')}
+map.querySelectorAll("button").forEach(b=>b.onclick=()=>seek(+b.dataset.t-0.5));
+// perguntas
+document.querySelectorAll(".levels .chip").forEach(b=>b.onclick=()=>{document.querySelectorAll(".levels .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".qset").forEach(q=>q.classList.toggle("on",q.id==="q-"+b.dataset.q))});
+$("leitor").onclick=e=>{const on=$("anuncio").getAttribute("aria-live")==="off";$("anuncio").setAttribute("aria-live",on?"polite":"off");e.currentTarget.setAttribute("aria-pressed",on)};
+$("vol").oninput=e=>{audio.volume=e.target.value/100};
+$("mute").onclick=e=>{audio.muted=!audio.muted;e.currentTarget.setAttribute("aria-pressed",audio.muted);e.currentTarget.textContent=audio.muted?"Som":"Silenciar"};
+(function(){const r=document.documentElement;let t=null;try{t=localStorage.getItem("kit-tema")}catch(e){}if(t)r.dataset.theme=t;
+$("tema").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("kit-tema",r.dataset.theme)}catch(e){}}})();
+
+document.querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.copia).textContent;const ok=()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}});
+tick();
+</script>
+
+</body>
+</html>
