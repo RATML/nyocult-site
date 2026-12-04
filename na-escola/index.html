@@ -30,7 +30,7 @@ h1{font-weight:500;font-size:clamp(40px,8vw,64px);line-height:1.05;margin:48px 0
 .kits{display:grid;gap:14px;margin:28px 0}
 .kit{display:block;padding:22px 20px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);text-decoration:none;transition:border-color .2s}
 .kit:hover,.kit:focus-visible{border-color:var(--gold)}
-.kit h2{font-weight:500;font-size:30px;line-height:1.15;margin:6px 0 6px}
+.kit h3{font-weight:500;font-size:30px;line-height:1.15;margin:6px 0 6px}
 .kit p{margin:0;color:var(--fg2);font-size:18px}
 .kit .mais{display:inline-block;margin-top:12px;font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 ul{padding-left:20px;margin:8px 0 0}
@@ -46,10 +46,11 @@ footer{margin-top:40px;font-family:var(--sans);font-size:12px;letter-spacing:.12
 </head>
 <body>
 <div class="wrap">
-  <div class="topo">
+  <header class="topo">
     <a href="/" aria-label="NyoCult Studios, início"><img src="/img/simbolo.svg" alt="" width="26" height="26"><span>NyoCult</span></a>
     <a href="mailto:contato@nyocult.com">Contato</a>
-  </div>
+  </header>
+  <main id="conteudo">
 
   <div class="label" style="margin-top:40px">Na escola</div>
   <h1>O poema que a turma ouve antes de ler</h1>
@@ -57,137 +58,137 @@ footer{margin-top:40px;font-family:var(--sans);font-size:12px;letter-spacing:.12
 
   <nav class="periodos" aria-label="Períodos literários"><a href="#classicismo">Classicismo</a><a href="#barroco">Barroco</a><a href="#romantismo">Romantismo</a><a href="#realismo-e-parnasianismo">Realismo e Parnasianismo</a><a href="#simbolismo">Simbolismo</a><a href="#pre-modernismo">Pré-Modernismo</a><a href="#modernismo-portugues">Modernismo português</a></nav>
 
-  <h3 class="periodo" id="classicismo">Classicismo</h3>
+  <h2 class="periodo" id="classicismo">Classicismo</h2>
   <div class="kits">
     <a class="kit" href="amor-e-fogo-que-arde-sem-se-ver/">
       <div class="label">Luís de Camões</div>
-      <h2>Amor é Fogo que Arde sem se Ver</h2>
+      <h3>Amor é Fogo que Arde sem se Ver</h3>
       <p>O soneto que define o amor por contradições, cantado inteiro duas vezes. A turma conta os decassílabos, segue os paradoxos até a pergunta final e compara a página de 1666 com o texto que todo mundo sabe de cor.</p>
       <p class="serie">1.ª série do Ensino Médio; Português, 10.º ano em Portugal.</p>
     </a>
   </div>
 
-  <h3 class="periodo" id="barroco">Barroco</h3>
+  <h2 class="periodo" id="barroco">Barroco</h2>
   <div class="kits">
     <a class="kit" href="ardor-em-coracao-firme-nascido/">
       <div class="label">Gregório de Matos</div>
-      <h2>Ardor em Coração Firme Nascido</h2>
+      <h3>Ardor em Coração Firme Nascido</h3>
       <p>Um soneto barroco em que a lágrima é fogo e é neve. A turma conta os versos, compara o texto da edição com a letra cantada e discute de quem é um poema que só chegou por cópias.</p>
       <p class="serie">Ensino Médio no Brasil; Ensino Secundário em Portugal.</p>
     </a>
     <a class="kit" href="inconstancia-das-coisas-do-mundo/">
       <div class="label">Gregório de Matos</div>
-      <h2>Inconstância das Coisas do Mundo</h2>
+      <h3>Inconstância das Coisas do Mundo</h3>
       <p>Um soneto sobre o que não dura, do Sol à alegria. A turma segue o raciocínio verso a verso e ouve onde a canção parte e adia o poema.</p>
       <p class="serie">Ensino Médio no Brasil; Ensino Secundário em Portugal.</p>
     </a>
   </div>
 
-  <h3 class="periodo" id="romantismo">Romantismo</h3>
+  <h2 class="periodo" id="romantismo">Romantismo</h2>
   <div class="kits">
     <a class="kit" href="canto-de-morte/">
       <div class="label">Gonçalves Dias</div>
-      <h2>Canto de Morte</h2>
+      <h3>Canto de Morte</h3>
       <p>O canto do guerreiro tupi de “I-Juca-Pirama”, em versos de cinco sílabas. A canção fica com “Sou bravo, sou forte” e acrescenta versos novos; a turma lê o que a canção não canta e discute a imagem do indígena criada em 1851.</p>
       <p class="serie">2.ª série do Ensino Médio; Ensino Secundário em Portugal.</p>
     </a>
     <a class="kit" href="se-eu-morresse-amanha/">
       <div class="label">Álvares de Azevedo</div>
-      <h2>Se Eu Morresse Amanhã!</h2>
+      <h3>Se Eu Morresse Amanhã!</h3>
       <p>O poema que Álvares de Azevedo escreveu sobre a própria morte, em quatro quadras de decassílabos. A turma conta sílabas, compara o poema com a canção e descobre os três versos que não são do poeta.</p>
       <p class="serie">2.ª série do Ensino Médio; 11.º ano em Portugal.</p>
     </a>
     <a class="kit" href="uma-tarde-no-cuman/">
       <div class="label">Maria Firmina dos Reis</div>
-      <h2>Uma Tarde no Cuman</h2>
+      <h3>Uma Tarde no Cuman</h3>
       <p>Numa praia do Maranhão, em 1871, a poeta descreve o mar ao fim da tarde e chama alguém que não está ali. A turma separa o que é da poeta do que é da adaptação.</p>
       <p class="serie">9.º ano e 2.ª série do Ensino Médio; 3.º ciclo e Secundário em Portugal.</p>
     </a>
     <a class="kit" href="meus-amores/">
       <div class="label">Luiz Gama</div>
-      <h2>Meus Amores</h2>
+      <h3>Meus Amores</h3>
       <p>Em 1865, Luiz Gama canta a beleza de uma mulher negra e responde a Camões. A canção faz da primeira quadra um refrão e deixa dez quadras de fora: a turma compara, conta sílabas e lê as que faltam.</p>
       <p class="serie">2.ª ou 3.ª série do Ensino Médio; Ensino Secundário em Portugal.</p>
     </a>
     <a class="kit" href="adeus-teresa/">
       <div class="label">Castro Alves</div>
-      <h2>Adeus, Teresa</h2>
+      <h3>Adeus, Teresa</h3>
       <p>“O ‘adeus’ de Teresa” conta um amor em quatro despedidas. A canção parte dos três primeiros versos e segue com versos novos da adaptação, e a turma aprende a separar o que é do poeta do que não é.</p>
       <p class="serie">Ensino Médio no Brasil; Ensino Secundário em Portugal.</p>
     </a>
   </div>
 
-  <h3 class="periodo" id="realismo-e-parnasianismo">Realismo e Parnasianismo</h3>
+  <h2 class="periodo" id="realismo-e-parnasianismo">Realismo e Parnasianismo</h2>
   <div class="kits">
     <a class="kit" href="palacio-da-ventura/">
       <div class="label">Antero de Quental</div>
-      <h2>O Palácio da Ventura</h2>
+      <h3>O Palácio da Ventura</h3>
       <p>O soneto decassílabo, o cavaleiro andante e o palácio vazio. A turma lê o poema sobre os trechos instrumentais da canção.</p>
       <p class="serie">Ensino Médio no Brasil; Português, 11.º ano em Portugal.</p>
     </a>
     <a class="kit" href="velho-tema/">
       <div class="label">Vicente de Carvalho</div>
-      <h2>Velho Tema</h2>
+      <h3>Velho Tema</h3>
       <p>A felicidade existe, diz o soneto, mas está sempre onde a pomos, e nunca a pomos onde estamos. A canção termina sem o “nunca”, e a turma decide se ela desmente o poema.</p>
       <p class="serie">2.ª série do Ensino Médio; Ensino Secundário em Portugal.</p>
     </a>
   </div>
 
-  <h3 class="periodo" id="simbolismo">Simbolismo</h3>
+  <h2 class="periodo" id="simbolismo">Simbolismo</h2>
   <div class="kits">
     <a class="kit" href="para-sempre/">
       <div class="label">Cruz e Sousa</div>
-      <h2>Para Sempre</h2>
+      <h3>Para Sempre</h3>
       <p>Um soneto sobre o pacto de duas almas, cantado quase palavra por palavra. A turma compara a pontuação da edição de 1905 com a da canção e discute o minuto sem versos que divide os tercetos.</p>
       <p class="serie">2.ª série do Ensino Médio; Ensino Secundário em Portugal.</p>
     </a>
     <a class="kit" href="vozes-veladas/">
       <div class="label">Cruz e Sousa</div>
-      <h2>Vozes Veladas</h2>
+      <h3>Vozes Veladas</h3>
       <p>Uma só estrofe de “Violões que choram...”, em que dezesseis das dezenove palavras começam com v. A turma estuda aliteração e decassílabo e vê o que a canção faz ao repetir e desmontar os versos.</p>
       <p class="serie">2.ª série do Ensino Médio; Secundário e 3.º ciclo em Portugal.</p>
     </a>
     <a class="kit" href="vida-obscura/">
       <div class="label">Cruz e Sousa</div>
-      <h2>Vida Obscura</h2>
+      <h3>Vida Obscura</h3>
       <p>Um soneto dirigido a alguém que ninguém viu, até o “Mas eu” do último terceto. A turma segue o percurso dessa vida, conta decassílabos e discute o lugar de Cruz e Sousa como poeta negro no currículo.</p>
       <p class="serie">2.ª série do Ensino Médio; Ensino Secundário em Portugal.</p>
     </a>
     <a class="kit" href="noites-amadas/">
       <div class="label">Auta de Souza</div>
-      <h2>Noites Amadas</h2>
+      <h3>Noites Amadas</h3>
       <p>Um soneto de <i>Horto</i> em que a poeta fala às noites de lua como a quem se ama. A canção canta os catorze versos sem mudar palavra e volta a alguns deles.</p>
       <p class="serie">9.º ano e 2.ª série do Ensino Médio; 3.º ciclo e Secundário em Portugal.</p>
     </a>
   </div>
 
-  <h3 class="periodo" id="pre-modernismo">Pré-Modernismo</h3>
+  <h2 class="periodo" id="pre-modernismo">Pré-Modernismo</h2>
   <div class="kits">
     <a class="kit" href="o-morcego/">
       <div class="label">Augusto dos Anjos</div>
-      <h2>O Morcego</h2>
+      <h3>O Morcego</h3>
       <p>Meia-noite, um quarto trancado e um morcego que não sai do teto: só o último terceto diz o que ele é. A canção muda o corte de um verso sem trocar nenhuma palavra, e a turma discute o que isso faz com a rima.</p>
       <p class="serie">3.ª série do Ensino Médio; Ensino Secundário em Portugal.</p>
     </a>
   </div>
 
-  <h3 class="periodo" id="modernismo-portugues">Modernismo português</h3>
+  <h2 class="periodo" id="modernismo-portugues">Modernismo português</h2>
   <div class="kits">
     <a class="kit" href="nao-sei-quantas-almas/">
       <div class="label">Fernando Pessoa</div>
-      <h2>Não sei quantas almas tenho</h2>
+      <h3>Não sei quantas almas tenho</h3>
       <p>Heteronímia, escansão em redondilha maior e a pergunta “Fui eu?”. Canção, só a voz e só a base para ler por cima.</p>
       <p class="serie">Ensino Médio no Brasil; Português, 12.º ano em Portugal.</p>
     </a>
     <a class="kit" href="autopsicografia/">
       <div class="label">Fernando Pessoa</div>
-      <h2>Autopsicografia</h2>
+      <h3>Autopsicografia</h3>
       <p>O poema do “poeta fingidor” em três quadras de redondilha maior. A turma distingue as três dores do poema e discute a linha que a canção acrescenta.</p>
       <p class="serie">3.ª série do Ensino Médio; Português, 12.º ano em Portugal.</p>
     </a>
     <a class="kit" href="quase/">
       <div class="label">Mário de Sá-Carneiro</div>
-      <h2>Quase</h2>
+      <h3>Quase</h3>
       <p>“Um pouco mais de sol, eu era brasa”: trinta e dois versos sobre chegar perto e não chegar. A canção canta só os dois primeiros versos e segue com versos novos, e a turma separa o que é do poeta do que é da adaptação.</p>
       <p class="serie">3.ª série do Ensino Médio; Português, 12.º ano em Portugal.</p>
     </a>
@@ -207,6 +208,7 @@ footer{margin-top:40px;font-family:var(--sans);font-size:12px;letter-spacing:.12
 
   <p class="nota">As canções foram produzidas pela NyoCult Studios com uma ferramenta de inteligência artificial (Suno), sob direção humana; os poemas são de domínio público. Os kits estão em primeira edição, em validação com professores: retorno, correções e pedidos de parceria para <a href="mailto:contato@nyocult.com">contato@nyocult.com</a>. Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”.</p>
 
+  </main>
   <footer>© 2026 NyoCult Studios · Brasil</footer>
 </div>
 </body>

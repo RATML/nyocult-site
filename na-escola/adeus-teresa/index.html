@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
 .k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
 .k-line span.on{color:var(--fg);opacity:1}
-.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-next{color:var(--fg2);font-size:18px;opacity:.8;min-height:28px}
 .k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
 /* poem */
 .poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
@@ -114,7 +114,7 @@ footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color
 @media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
 /* celular (igual às páginas publicadas) */
 .vol{flex-wrap:wrap;row-gap:8px}
-@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+@media (max-width:640px){.tablewrap{-webkit-overflow-scrolling:touch}}
 /* estudar com IA */
 .pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
 .copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
@@ -135,6 +135,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
     <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
   </nav>
 </header>
+<main id="conteudo">
 
 <section id="ouvir">
   <div class="label">1 · Ouvir</div>
@@ -310,7 +311,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
   <div class="card" aria-hidden="true">En<u>trei</u>!... // Ela me o<u>lhou</u>, / <u>bran</u>ca... / sur<u>pre</u>sa! ↗ //<br>Foi a <u>úl</u>tima vez / que eu vi Teresa!... ↘ //<br>E ela / arque<u>jan</u>do / murmurou-me: // — A<u>deus</u>! ↘</div>
   <p class="sr">Descrição do exemplo. Verso 22: ênfase em “Entrei”, pausa longa, ênfase em “olhou”, pausa curta, ênfase em “branca”, pausa curta, ênfase na sílaba “pre” de “surpresa”, entonação que sobe, pausa longa. Verso 23: ênfase em “última”, pausa curta depois de “vez”, entonação que desce, pausa longa. Verso 24: pausa curta depois de “E ela”, ênfase na sílaba “jan” de “arquejando”, pausa curta, pausa longa depois de “murmurou-me”, ênfase em “Adeus”, entonação que desce.</p>
   <p class="note" style="margin-top:12px">Por quê: as pausas do verso 22 seguem as reticências e fazem o ouvinte ver a cena aos pedaços, como o homem a viu; o verso 23 desce, porque é a frase de quem já sabe o fim; a pausa longa antes de “Adeus” deixa a palavra sozinha, como nas outras três estrofes, mas agora sem resposta. O guia do professor traz um parágrafo-modelo comentado.</p>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela da tarefa (role para o lado no celular)"><table>
     <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
     <tbody>
       <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o poema com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
@@ -331,7 +332,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
     <div class="card"><span class="label">Rock psicodélico · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>: três versos de Castro Alves e versos novos da adaptação.</div>
     </div>
   <p class="note" style="margin-top:14px">Este kit não indica outra versão cantada do poema: não fizemos uma busca sistemática de gravações. A comparação da Aula 2 é entre o poema dito e a canção, com a tabela abaixo (a mesma do guia e da ficha). Aqui se comparam também as histórias, porque a canção conta outra. Se a turma conhecer uma gravação do poema inteiro, ela entra como terceira coluna.</p>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela da escuta comparada (role para o lado no celular)"><table>
     <thead><tr><th>O que observar</th><th>Poema lido</th><th>Esta faixa (rock)</th></tr></thead>
     <tbody>
       <tr><td>Duração total</td><td></td><td></td></tr>
@@ -350,7 +351,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
 <section id="autoria">
   <div class="label">9 · Autoria e uso de IA</div>
   <h2>Quem fez o quê</h2>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela de autoria (role para o lado no celular)"><table>
     <tbody>
       <tr><th>Poema</th><td>Castro Alves (1847–1871), “O ‘adeus’ de Teresa”, 1868. Texto do kit: <em>Espumas flutuantes</em>, edição Garnier. Domínio público. Da canção, são dele só os versos 1, 2 e 3.</td></tr>
       <tr><th>Versos novos</th><td>NyoCult Studios. Não são do poeta: todas as linhas cantadas a partir de 1:04, inclusive “Já não havia o fogo do meu céu” e o refrão “Adeus, Teresa!”. São 29 das 32 linhas cantadas.</td></tr>
@@ -454,6 +455,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
 </div>
 </section>
 
+</main>
 <footer>
   Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
   NyoCult Studios · nyocult.com

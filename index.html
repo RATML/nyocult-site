@@ -246,7 +246,12 @@
   .agora .vol{font-family:var(--sans);font-weight:300;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--suave);white-space:nowrap}
   .agora .ir,.agora .x{flex:none;font-family:var(--sans);font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--prata);text-decoration:none;background:none;border:0;cursor:pointer;padding:6px 2px}
   .agora .ir:hover,.agora .x:hover,.agora .ir:focus-visible,.agora .x:focus-visible{color:var(--papel)}
-  .agora .x{font-size:18px;letter-spacing:0;line-height:1}
+  .agora .x{font-size:18px;letter-spacing:0;line-height:1;min-width:24px;min-height:24px}
+  /* acessibilidade (auditoria WCAG 2.2, 4/12/2026) */
+  .pular{position:fixed;left:16px;top:-80px;z-index:70;padding:12px 18px;background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+  .pular:focus{top:12px}
+  main:focus{outline:none}
+  .js .rev:focus-within,.js .selos.rev .selo:focus-visible{opacity:1;transform:none}
 
   footer{border-top:1px solid var(--linha);padding:34px 28px 44px;display:flex;align-items:center;justify-content:center;gap:14px;font-family:var(--sans);font-weight:300;letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;color:var(--suave)}
   footer svg{width:24px;height:24px;opacity:.75;color:var(--prata)}
@@ -324,6 +329,7 @@
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <svg class="iris" aria-hidden="true"></svg>
 <div class="segredo" aria-hidden="true"><p><span class="verso">Entre um quadro e outro existe um escuro que ninguém vê. É nele que a imagem aprende a nascer.</span><small>Do caderno do estúdio</small></p></div>
@@ -353,7 +359,7 @@
   <button class="assina" type="button" aria-pressed="false" title="Mi, Si, Sol: uma nota para cada gesto do logo"><span class="notas" aria-hidden="true"><i></i><i></i><i></i></span>Ouvir a assinatura</button>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 <section class="estudio" id="estudio">
   <div class="wrap">
     <p class="rotulo rev">O estúdio</p>
@@ -379,19 +385,19 @@
       <div class="onda" data-audio="audio/amor-em-construcao.mp3" data-picos="0.11,0.11,0.11,0.2,0.34,0.35,0.27,0.27,0.32,0.2,0.18,0.22,0.26,0.17,0.15,0.21,0.21,0.2,0.25,0.13,0.1,0.48,0.44,0.39,0.34,0.45,0.31,0.41,0.31,0.32,0.36,0.31,0.25,0.26,0.27,0.33,0.27,0.29,0.36,0.41,0.39,0.34,0.21,0.12,0.68,0.49,0.55,0.48,0.62,0.46,0.64,0.61,0.26,0.25,0.28,0.29,0.67,0.65,0.78,0.99,0.63,0.1,0.11,0.1,0.45,0.5,0.57,0.67,0.19,0.38,0.77,0.12,0.4,0.14,0.65,0.14,0.26,0.39,1,0.59,0.7,0.6,0.72,0.38,0.52,0.45,0.1,0.1">
         <button class="onda-tp" type="button" aria-label="Tocar Amor em Construção"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-toca" d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/><path class="i-pausa" d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor" style="display:none"/></svg></button>
         <div class="onda-txt"><b>Amor em Construção</b><span>2025 · Original Composition</span></div>
-        <div class="onda-barras" role="slider" tabindex="0" aria-label="Posição em Amor em Construção" aria-valuemin="0" aria-valuemax="268" aria-valuenow="0"><canvas></canvas></div>
+        <div class="onda-barras" role="slider" tabindex="0" aria-label="Posição em Amor em Construção" aria-valuemin="0" aria-valuemax="268" aria-valuenow="0" aria-valuetext="0:00 de 4:28"><canvas></canvas></div>
         <span class="onda-tempo">4:28</span>
       </div>
       <div class="onda" data-audio="audio/palacio-da-ventura.mp3" data-picos="0.1,0.1,0.31,0.47,0.44,0.45,0.53,0.49,0.34,0.26,0.31,0.35,0.27,0.48,0.49,0.52,0.53,0.61,0.57,0.52,0.54,0.58,0.45,0.24,0.19,0.45,0.77,0.76,0.81,0.87,0.83,0.77,0.37,0.78,0.9,0.89,0.85,1,0.94,0.53,0.13,0.47,0.43,0.48,0.48,0.51,0.51,0.58,0.57,0.33,0.56,0.59,0.74,0.75,0.49,0.79,0.91,0.15,0.66,0.94,0.21,0.69,0.82,0.83,0.7,0.83,0.86,0.96,0.74,0.17,0.31,0.91,0.92,0.72,0.88,0.84,0.9,0.99,0.85,0.41,0.59,0.77,1,0.99,0.75,0.11,0.1,0.1">
         <button class="onda-tp" type="button" aria-label="Tocar O Palácio da Ventura"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-toca" d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/><path class="i-pausa" d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor" style="display:none"/></svg></button>
         <div class="onda-txt"><b>O Palácio da Ventura</b><span>2026 · Remix &amp; Interpretation</span></div>
-        <div class="onda-barras" role="slider" tabindex="0" aria-label="Posição em O Palácio da Ventura" aria-valuemin="0" aria-valuemax="478" aria-valuenow="0"><canvas></canvas></div>
+        <div class="onda-barras" role="slider" tabindex="0" aria-label="Posição em O Palácio da Ventura" aria-valuemin="0" aria-valuemax="478" aria-valuenow="0" aria-valuetext="0:00 de 7:58"><canvas></canvas></div>
         <span class="onda-tempo">7:58</span>
       </div>
       <div class="onda" data-audio="audio/quantas-almas.mp3" data-picos="0.1,0.15,0.22,0.12,0.11,0.3,0.1,0.3,0.1,0.43,0.25,0.16,0.39,0.6,0.57,0.54,0.54,0.51,0.57,0.54,0.62,0.62,0.54,0.55,0.6,0.57,0.61,0.54,0.57,0.54,0.54,0.56,0.51,0.53,0.52,0.6,0.65,0.62,0.54,0.48,0.54,0.53,0.58,0.58,0.58,0.62,0.62,0.64,0.74,0.69,0.68,0.6,0.71,0.66,0.63,0.6,0.67,0.69,0.73,0.74,0.74,0.8,1,0.19,0.13,0.12,0.14,0.23,0.4,0.11,0.1,0.1,0.4,0.69,0.79,0.73,0.83,0.6,0.77,0.72,0.48,0.17,0.2,0.95,0.98,0.56,0.8,0.1">
         <button class="onda-tp" type="button" aria-label="Tocar Não Sei Quantas Almas Tenho"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-toca" d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/><path class="i-pausa" d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor" style="display:none"/></svg></button>
         <div class="onda-txt"><b>Não Sei Quantas Almas Tenho</b><span>2026 · Remix &amp; Interpretation</span></div>
-        <div class="onda-barras" role="slider" tabindex="0" aria-label="Posição em Não Sei Quantas Almas Tenho" aria-valuemin="0" aria-valuemax="314" aria-valuenow="0"><canvas></canvas></div>
+        <div class="onda-barras" role="slider" tabindex="0" aria-label="Posição em Não Sei Quantas Almas Tenho" aria-valuemin="0" aria-valuemax="314" aria-valuenow="0" aria-valuetext="0:00 de 5:14"><canvas></canvas></div>
         <span class="onda-tempo">5:14</span>
       </div>
     </div>
@@ -451,9 +457,9 @@
       <h2 class="rev"><em>Alucinália</em></h2>
       <p class="lead rev">Versos de Portugal e do Brasil atravessados por rock psicodélico, folk e ritmos brasileiros. Três volumes publicados. A obra segue em criação.</p>
       <div class="abas rev" role="tablist" aria-label="Volumes">
-        <button class="aba" role="tab" aria-selected="true" data-album="5lCIFv4mDuWpss9tzzBogv"><span class="v">Vol. 1</span><span class="t">O Céu dos Sóis Crescentes</span></button>
-        <button class="aba" role="tab" aria-selected="false" data-album="4GScvWC8d0dFApzyyguyI4"><span class="v">Vol. 2</span><span class="t">A Noite das Luas Negras</span></button>
-        <button class="aba" role="tab" aria-selected="false" data-album="2drVewYafIxHA2lxF08Bph"><span class="v">Vol. 3</span><span class="t">Nas Terras dos Pálidos Eclipses</span></button>
+        <button class="aba" role="tab" aria-controls="tocador" aria-selected="true" data-album="5lCIFv4mDuWpss9tzzBogv"><span class="v">Vol. 1</span><span class="t">O Céu dos Sóis Crescentes</span></button>
+        <button class="aba" role="tab" aria-controls="tocador" aria-selected="false" data-album="4GScvWC8d0dFApzyyguyI4"><span class="v">Vol. 2</span><span class="t">A Noite das Luas Negras</span></button>
+        <button class="aba" role="tab" aria-controls="tocador" aria-selected="false" data-album="2drVewYafIxHA2lxF08Bph"><span class="v">Vol. 3</span><span class="t">Nas Terras dos Pálidos Eclipses</span></button>
       </div>
       <div class="lojas rev">
         <a href="https://open.spotify.com/artist/3NI0k6gN8YJKeqlPeqbBTH" target="_blank" rel="noopener">Spotify</a>
@@ -463,7 +469,7 @@
       </div>
     </div>
     <div class="toca rev">
-      <div id="tocador"><noscript><iframe title="Alucinália no Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/album/5lCIFv4mDuWpss9tzzBogv?theme=0"></iframe></noscript></div>
+      <div id="tocador" role="tabpanel" aria-label="Player do Spotify"><noscript><iframe title="Alucinália no Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/album/5lCIFv4mDuWpss9tzzBogv?theme=0"></iframe></noscript></div>
     </div>
   </div>
 </section>
@@ -731,11 +737,16 @@
   tp.addEventListener('click',function(){if(ctrl)ctrl.togglePlay()});
   barra.querySelector('.x').addEventListener('click',function(){estado.escondida=true;mostra()});
   abas.forEach(function(a,i){a.addEventListener('click',function(){
-    abas.forEach(function(b){b.setAttribute('aria-selected',b===a?'true':'false')});
+    abas.forEach(function(b){b.setAttribute('aria-selected',b===a?'true':'false');b.tabIndex=b===a?0:-1});
     raiz.setAttribute('data-reino',reinos[i]);
     if(a.dataset.album===albumAtual)return;albumAtual=a.dataset.album;
     if(ctrl)ctrl.loadUri('spotify:album:'+albumAtual);else if(caixa.querySelector('iframe'))iframeSimples();
     mostra();
+  })});
+  /* abas pelo teclado: setas, Home e End (padrão ARIA de abas) */
+  abas.forEach(function(a,i){a.tabIndex=a.getAttribute('aria-selected')==='true'?0:-1;a.addEventListener('keydown',function(e){
+    var j={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:abas.length-1}[e.key];if(j===undefined)return;
+    e.preventDefault();j=(j+abas.length)%abas.length;abas[j].focus();abas[j].click();
   })});
   var ouvir=doc.getElementById('ouvir');
   if('IntersectionObserver' in window){
@@ -764,7 +775,7 @@
       }
       if(fr>0){cx.fillStyle='#F4EEE3';cx.fillRect(Math.min(w-1,fr*w),0,1,h)}
     }
-    function laco(){desenha();if(som){tempo.textContent=fmt(som.duration-som.currentTime);barras.setAttribute('aria-valuenow',Math.round(som.currentTime))}if(som&&!som.paused)quadro=requestAnimationFrame(laco)}
+    function laco(){desenha();if(som){tempo.textContent=fmt(som.duration-som.currentTime);barras.setAttribute('aria-valuenow',Math.round(som.currentTime));barras.setAttribute('aria-valuetext',fmt(som.currentTime)+' de '+fmt(som.duration||+barras.getAttribute('aria-valuemax')))}if(som&&!som.paused)quadro=requestAnimationFrame(laco)}
     function estadoBotao(tocando){
       o.classList.toggle('tocando',tocando);botao.setAttribute('aria-label',(tocando?'Pausar':'Tocar')+' '+o.querySelector('b').textContent);
       botao.querySelector('.i-toca').style.display=tocando?'none':'';botao.querySelector('.i-pausa').style.display=tocando?'':'none';
