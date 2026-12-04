@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Depois do acorde · Alucinália</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Um jogo escondido nas canções do Alucinália.">
+<meta name="theme-color" content="#17131C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17131C;--card:#201A27;--fg:#F4EEE3;--fg2:#C9CCD3;--line:#3A3243;--gold:#C9A66B;--ok:#9DBE8A;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Josefin Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:20px;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:720px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 56px}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--sans);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.topo a{color:var(--fg2);text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.topo img{width:26px;height:26px}
+.label{font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:500;font-size:clamp(40px,8vw,60px);line-height:1.05;margin:40px 0 12px}
+.sub{color:var(--fg2);font-size:21px;margin:0 0 24px}
+.notas{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 28px;font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.nota{padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg2)}
+.nota.tem{border-color:var(--gold);color:var(--gold)}
+.etapa{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:20px;margin:14px 0}
+.etapa.feita{border-color:var(--ok)}
+.etapa h2{font-weight:500;font-size:28px;line-height:1.15;margin:4px 0 8px}
+.etapa p{margin:0 0 12px;color:var(--fg2);font-size:19px;font-style:italic}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 180px;min-height:44px;padding:8px 12px;font:inherit;font-size:19px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+input:focus{outline:none;border-color:var(--gold)}
+button{min-height:44px;padding:8px 16px;font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--gold);border:0;border-radius:6px;cursor:pointer}
+.msg{min-height:1.5em;margin-top:8px;font-family:var(--sans);font-size:13px;letter-spacing:.06em;color:var(--fg2)}
+.msg.ok{color:var(--ok)}
+.verso{white-space:pre-line;font-size:22px;line-height:1.6;margin:8px 0 16px}
+.verso b{color:var(--gold);font-weight:600}
+.teclado{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0 8px}
+.tecla{min-width:0;padding-left:0;padding-right:0;min-height:96px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;background:var(--fg);color:var(--bg);font-family:var(--sans);font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:0 0 6px 6px}
+.tecla:active,.tecla.toca{background:var(--gold)}
+.tocadas{font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);min-height:1.5em}
+.premio{display:none;border:1px solid var(--gold);border-radius:8px;padding:24px 20px;margin-top:20px}
+.premio.aberto{display:block}
+.premio .poema{white-space:pre-line;font-size:22px;line-height:1.6}
+footer{margin-top:40px;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo">
+    <a href="/" aria-label="NyoCult Studios, início"><img src="/img/simbolo.svg" alt="" width="26" height="26"><span>NyoCult</span></a>
+    <span>Alucinália</span>
+  </div>
+
+  <div class="label" style="margin-top:40px">Um jogo nas canções</div>
+  <h1>Depois do acorde</h1>
+  <p class="sub">Yishay Ór esconde a luz no nome. O resto está nas notas. Cada porta abaixo guarda uma ou duas; quem juntar as sete ouve uma canção que nunca foi publicada.</p>
+
+  <div class="notas" id="notas" aria-label="Notas encontradas"></div>
+
+  <section class="etapa" data-n="1">
+    <div class="label">Primeira porta</div>
+    <h2>O selo partido</h2>
+    <p>Três reinos, três selos. Dois se olham no espelho; o terceiro chega quebrado. Que nota canta a letra que quebrou?</p>
+    <form><input aria-label="Resposta da primeira porta" autocomplete="off"><button>Abrir</button></form>
+    <div class="msg" role="status"></div>
+  </section>
+
+  <section class="etapa" data-n="2">
+    <div class="label">Segunda porta</div>
+    <h2>O segredo dobrado</h2>
+    <p>No primeiro reino, um segredo vem dobrado. Leia o que ele esconde em outra língua, e depois cante.</p>
+    <form><input aria-label="Resposta da segunda porta" autocomplete="off"><button>Abrir</button></form>
+    <div class="msg" role="status"></div>
+  </section>
+
+  <section class="etapa" data-n="3">
+    <div class="label">Terceira porta</div>
+    <h2>Acordei dentro de um sonho</h2>
+    <p>Quem dorme repousa; quem acorda, se decompõe. Que duas notas não deixam dormir?</p>
+    <form><input aria-label="Resposta da terceira porta" autocomplete="off"><button>Abrir</button></form>
+    <div class="msg" role="status"></div>
+  </section>
+
+  <section class="etapa" data-n="4">
+    <div class="label">Quarta porta</div>
+    <h2>O berço do sol</h2>
+    <p>Aonde fica o berço do sol? Depois do fim ainda há som. Escute com os olhos.</p>
+    <form><input aria-label="Resposta da quarta porta" autocomplete="off"><button>Abrir</button></form>
+    <div class="msg" role="status"></div>
+  </section>
+
+  <section class="etapa" data-n="5">
+    <div class="label">Última porta</div>
+    <h2>Depois do acorde</h2>
+    <p>As notas que você juntou cabem neste verso. Toque-as na ordem em que ele as canta.</p>
+    <div class="verso">O seu olhar é uma canção
+Como um sorriso o acorde vem
+fez o som que um <b>_ _</b>encontro <b>_ _</b>z pra <b>_ _</b>m
+anun<b>_ _</b>an<b>_ _</b> que há <b>_ _ _</b> <b>_ _</b> também</div>
+    <div class="teclado" id="teclado" role="group" aria-label="Teclado de sete notas"></div>
+    <div class="tocadas" id="tocadas" aria-live="polite"></div>
+    <div class="premio" id="premio">
+      <div class="label">A canção inédita</div>
+      <div class="poema" id="poema"></div>
+      <p style="font-size:18px;color:var(--fg2)">Você achou o acorde. Escreva para <a id="mail" href="mailto:contato@nyocult.com?subject=Achei%20o%20acorde">contato@nyocult.com</a> com o assunto «Achei o acorde» e o nome que quer ver no encarte, entre os ouvintes que chegaram até aqui.</p>
+    </div>
+  </section>
+
+  <footer>Alucinália · NyoCult Studios</footer>
+</div>
+
+<script id="dados" type="application/json">{"h":{"1":["UMdpdAcgBGycjVNtTNyOG+csA5WTUfCkmpJHH2drGKA=","th205QZEQOylLNkWL9seGW0Xf7IceRvMPof//WFHPl8="],"2":["FwNz21njvxn+N+bvF6vUYw9FMMNiNTzWN7gNMErs3CU=","uTllcYG277ngnqSyrCZwkFhF/LhmhY7Z62Oiv9VlzOg="],"3":["xWq5S9sS3zMvdAwKeUOURADe5sH2XJx74Ex3YJxuMzM=","V+3d+K0d+QO9uCOzSWJmtKUxAYWtrXPKNkO3gRf25Eg="],"4":["N/BVp36+hkMiUyTkgcMKIL7jdxgT+HaWkp2nD9kSKoQ=","0OCb6/4qpFO0nUE4uynSZo5trTKy5LBzyr9NhWFSUBU="]},"iv":"/SfyP93KL14aXlAQ","ct":"jfejlGt/eHkv3i/kw6YW9l+bqHMbNUbKN04HK+nZfu2EEF2ht7n/ZMT1623B/LjsOlsu+XQQJqLivmWw3DdNQrF/6nq9JnHC5bW90p9KgkOdzuIIWhl/z1ziFN5KFiON5vncwxk5UGzMBimj57JokUME7qJ53HSY+ebgNU5xerf2ClKV2JqtRVZNEQb/w34FlN71ubEy5yZm5HRzUooyfj+a7IJ77dTlEnk7t03Pb3CCO2WJ9ExTLHGULJksum74nXbqf62IHeTRYsAfxa/DleaKtNPsxLmMAMRpGF9JwutZZDw6KRwAYud+SuCsx0XHuCF2LMKMhZnhFWAwD9MwTb5ni8eA+sPDR0J1tZDn2As8y7P9oQQP+R70GW6nx/i5N8Ot64Obx5j5avThDpIXNfObBThcaBSH6zaeh+iWNJT7YB7KrNqh2VHXt5a8gGeZNf0XRyR1oNVdXsAT6Ph8dJu133gYnpZt9+48LmPiHFlfIOy957/CeCvhrtsW4gb1MqQygcaRO7d/tPhFeyc1+tjPzyTtTfLsoNej+sQFIjeJ+/j6P6UO7XLGsrIzYdkPoz+B98T7NVPZ3qcT+fdqE4I+wfBxQr8vUHE46mHopEOJ5l29HHuSqqAy5I+xx3brmRDPi5Y7B4R5Z/OxPHf6OKPSYpU25G9fKwpfmMvxXEiWyp+/eWH0J3e1pD+5rR/ETdYsVYy02Bjtzb71bi2cqnJh4MBxh2sS/cUZErAcSwS//j6Kr6vuO9RHsd/f6puAjvvw24oc0Khe0EnMTbubJh4xlNNtrGL4VdZsuBi9bLgmClfMCHTOeNrlgR0wIyyT7af26eSgljinMcJ8akMClUta3JdTfmWh6239Nk6U9W0fD6aavOYCG28IQinxmTI3zMEHBnTY8O/6MAO5d2bBPcp8mVP9tS9owyz0Ty99SOfBhFMANCoh3FEmrip3jg4/ajH6MK2jYPF45FTw/AZ1I0V3jGDOq5GiNeH5nCc7RSmV5A/h+OtU/T/Rnn28kca9cL/1rtFfMdHLqEbFEljOYNQOaKCLr32HRx9GWICjkvvZbk3WK9fu5LsvMFfKYXnIrGnEWvCx"}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("dados").textContent);
+  const NOTAS = [["do","dó",261.63],["re","ré",293.66],["mi","mi",329.63],["fa","fá",349.23],["sol","sol",392.00],["la","lá",440.00],["si","si",493.88]];
+  const GANHA = {1:["mi"],2:["re","do"],3:["fa","si"],4:["sol","la"]};
+  const enc = new TextEncoder();
+  const b64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+  const sha = async s => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(s)))));
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+  const ler = () => { try { return JSON.parse(localStorage.getItem("cifras-feitas") || "[]"); } catch (e) { return []; } };
+  const gravar = v => { try { localStorage.setItem("cifras-feitas", JSON.stringify(v)); } catch (e) {} };
+  let feitas = ler();
+
+  function desenharNotas() {
+    const tem = new Set(feitas.flatMap(n => GANHA[n] || []));
+    document.getElementById("notas").innerHTML = NOTAS.map(([k, nome]) =>
+      `<span class="nota${tem.has(k) ? " tem" : ""}">${tem.has(k) ? nome : "·"}</span>`).join("");
+    document.querySelectorAll(".etapa[data-n]").forEach(sec => {
+      const n = +sec.dataset.n;
+      if (feitas.includes(n)) {
+        sec.classList.add("feita");
+        const m = sec.querySelector(".msg");
+        if (m) { m.textContent = "Aberta: " + GANHA[n].map(k => NOTAS.find(x => x[0] === k)[1]).join(", "); m.className = "msg ok"; }
+      }
+    });
+  }
+
+  document.querySelectorAll(".etapa form").forEach(form => {
+    form.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const sec = form.closest(".etapa"), n = sec.dataset.n, msg = sec.querySelector(".msg");
+      const h = await sha(`alucinalia|${n}|${norm(form.querySelector("input").value)}`);
+      if ((D.h && D.h[n] || []).includes(h)) {
+        if (!feitas.includes(+n)) feitas.push(+n);
+        gravar(feitas); desenharNotas();
+      } else { msg.textContent = "Ainda não. Volte à canção."; msg.className = "msg"; }
+    });
+  });
+
+  let ctx = null, seq = [];
+  function tocar(freq) {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      o.type = "triangle"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.3);
+    } catch (e) {}
+  }
+  async function tentar() {
+    if (seq.length < 7 || !D.ct) return;
+    try {
+      const raw = await crypto.subtle.digest("SHA-256", enc.encode("alucinalia|acorde|" + seq.slice(-7).join("-")));
+      const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+      const txt = new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(D.iv)}, key, b64(D.ct)));
+      document.getElementById("poema").textContent = txt;
+      document.getElementById("premio").classList.add("aberto");
+      feitas.includes(5) || feitas.push(5); gravar(feitas);
+    } catch (e) { /* sequência errada: segue tocando */ }
+  }
+  const tec = document.getElementById("teclado");
+  NOTAS.forEach(([k, nome, f]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tecla"; b.textContent = nome; b.setAttribute("aria-label", nome);
+    b.addEventListener("click", () => {
+      tocar(f); seq.push(k); if (seq.length > 7) seq.shift();
+      document.getElementById("tocadas").textContent = seq.map(x => NOTAS.find(n => n[0] === x)[1]).join(" · ");
+      b.classList.add("toca"); setTimeout(() => b.classList.remove("toca"), 180);
+      tentar();
+    });
+    tec.appendChild(b);
+  });
+  desenharNotas();
+})();
+</script>
+</body>
+</html>
