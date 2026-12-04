@@ -743,9 +743,9 @@
     if(ctrl)ctrl.loadUri('spotify:album:'+albumAtual);else if(caixa.querySelector('iframe'))iframeSimples();
     mostra();
   })});
-  /* abas pelo teclado: setas, Home e End (padrão ARIA de abas) */
+  /* abas pelo teclado: setas laterais, Home e End (padrão ARIA de abas) */
   abas.forEach(function(a,i){a.tabIndex=a.getAttribute('aria-selected')==='true'?0:-1;a.addEventListener('keydown',function(e){
-    var j={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:abas.length-1}[e.key];if(j===undefined)return;
+    var j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:abas.length-1}[e.key];if(j===undefined)return;
     e.preventDefault();j=(j+abas.length)%abas.length;abas[j].focus();abas[j].click();
   })});
   var ouvir=doc.getElementById('ouvir');
