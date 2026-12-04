@@ -64,9 +64,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .karaoke{margin-top:18px;min-height:150px;text-align:center}
 .k-sec{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);min-height:16px}
 .k-line{font-size:clamp(24px,4.6vw,36px);line-height:1.25;margin:10px 0 6px;min-height:46px;font-style:italic}
-.k-line span{color:var(--fg2);opacity:.45;transition:opacity .15s,color .15s}
+.k-line span{color:var(--fg2);opacity:.6;transition:opacity .15s,color .15s}
 .k-line span.on{color:var(--fg);opacity:1}
-.k-next{color:var(--fg2);font-size:18px;opacity:.7;min-height:28px}
+.k-next{color:var(--fg2);font-size:18px;opacity:.8;min-height:28px}
 .k-note{font-family:var(--sans);font-size:12px;color:var(--fg2);margin-top:10px;letter-spacing:.05em}
 /* poem */
 .poem-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
@@ -114,7 +114,7 @@ footer{padding:36px 0 max(48px,env(safe-area-inset-bottom));font-size:16px;color
 @media (max-width:560px){ol.steps li{grid-template-columns:1fr;gap:2px}.verse{font-size:19px}}
 /* celular (igual às páginas publicadas) */
 .vol{flex-wrap:wrap;row-gap:8px}
-@media (max-width:640px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+@media (max-width:640px){.tablewrap{-webkit-overflow-scrolling:touch}}
 /* estudar com IA */
 .pedido{background:var(--bg2);border-radius:4px;padding:10px 12px;margin:8px 0 6px;font-size:16px;line-height:1.4}
 .copiar{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;min-height:36px}
@@ -135,6 +135,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
     <a href="#ouvir">Ouvir</a><a href="#poema">Poema</a><a href="#mapa">Mapa</a><a href="#aula">Aulas</a><a href="#glossario">Glossário</a><a href="#perguntas">Perguntas</a><a href="#tarefa">Tarefa</a><a href="#comparar">Comparar</a><a href="#autoria">Autoria</a><a href="#curriculo">Currículo</a><a href="#alem">Ir além</a><a href="#ia">Estudar com IA</a><a href="#baixar">Baixar</a><button class="chip" id="tema" aria-label="Alternar tema claro ou escuro" style="padding:6px 12px;min-height:32px">Tema</button>
   </nav>
 </header>
+<main id="conteudo">
 
 <section id="ouvir">
   <div class="label">1 · Ouvir</div>
@@ -310,7 +311,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
   <div class="card" aria-hidden="true">Mas <u>eu</u> // que <u>sem</u>pre te segui os passos ↗<br><u>Sei</u> / que cruz infer<u>nal</u> prendeu-te os braços ↗ /<br>E o teu sus<u>pi</u>ro // como foi pro<u>fun</u>do! ↘ //</div>
   <p class="sr">Descrição do exemplo. Verso 12: ênfase em “eu”, pausa longa, ênfase em “sempre”, entonação que sobe, sem pausa. Verso 13: ênfase em “Sei”, pausa curta, ênfase na sílaba “nal” de “infernal”, entonação que sobe, pausa curta. Verso 14: ênfase em “suspiro”, pausa longa, ênfase na sílaba “fun” de “profundo”, entonação que desce, pausa longa.</p>
   <p class="note" style="margin-top:12px">Por quê: a pausa depois de “eu” separa a testemunha de todos os outros; o verso 12 sobe e não para, porque a frase só continua em “Sei”; a pausa depois de “suspiro” imita o suspiro antes de dizer como ele foi. O guia do professor traz um parágrafo-modelo comentado.</p>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela da tarefa (role para o lado no celular)"><table>
     <thead><tr><th>Critério</th><th>Em construção</th><th>Bom</th><th>Excelente</th></tr></thead>
     <tbody>
       <tr><td><strong>Precisão</strong></td><td>Gravação: troca ou pula palavras. Roteiro: copia o soneto com erros.</td><td>Gravação: texto fiel, com alguma hesitação. Roteiro: cópia fiel, com falhas de pontuação.</td><td>Gravação: texto fiel, sem hesitação que quebre o verso. Roteiro: cópia fiel, com a pontuação da edição.</td></tr>
@@ -331,7 +332,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
     <div class="card"><span class="label">Canção · 2026</span><strong>Esta faixa</strong>, do álbum <em>Alucinália</em>.</div>
     </div>
   <p class="note" style="margin-top:14px">A comparação da Aula 2 é entre a palavra dita e a palavra cantada, com a tabela abaixo (a mesma do guia e da ficha). Não procuramos outras versões cantadas deste soneto; se a turma conhecer alguma, ela entra como terceira coluna.</p>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela da escuta comparada (role para o lado no celular)"><table>
     <thead><tr><th>O que observar</th><th>Leitura falada</th><th>Esta faixa</th></tr></thead>
     <tbody>
       <tr><td>Duração total</td><td></td><td></td></tr>
@@ -350,7 +351,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
 <section id="autoria">
   <div class="label">9 · Autoria e uso de IA</div>
   <h2>Quem fez o quê</h2>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela de autoria (role para o lado no celular)"><table>
     <tbody>
       <tr><th>Poema</th><td>Cruz e Sousa (1861–1898). Publicado em <em>Últimos Sonetos</em> (Paris, 1905), livro póstumo. Domínio público.</td></tr>
       <tr><th>Adaptação</th><td>NyoCult Studios: escolha do soneto, “num” no verso 5, a espera antes do primeiro verso, o último terceto como refrão, as repetições e as duas linhas finais (“Silêncio escuro”, “Tão profundo”), gênero, direção da voz e seleção entre versões.</td></tr>
@@ -453,6 +454,7 @@ ul.regras{padding-left:22px;margin:0}ul.regras li{margin-bottom:8px}
 </div>
 </section>
 
+</main>
 <footer>
   Uso livre em sala de aula e em atividades educativas sem fins lucrativos, com crédito “NyoCult Studios”. Para outros usos: contato@nyocult.com.<br>
   NyoCult Studios · nyocult.com
